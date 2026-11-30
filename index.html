@@ -430,7 +430,7 @@
       <p>Velg profilen din og skriv inn passordet for å åpne taxi-oversikten og bingokonkurransen.</p>
 
       <div class="profile-selector">
-        <button type="button" class="profile-btn active" data-user="CasperVik" onclick="selectLoginUser('CasperVik')">CasperVik</button>
+        <button type="button" class="profile-btn active" data-user="CasperVik" onclick="selectLoginUser('CasperVik')">Casper</button>
         <button type="button" class="profile-btn" data-user="Frida" onclick="selectLoginUser('Frida')">Frida</button>
       </div>
 
@@ -457,7 +457,7 @@
       </div>
       <div class="topbar-right">
         <span class="sync-pill" id="syncStatusPill">Lokal modus</span>
-        <span class="user-pill" id="activeUserLabel">Innlogget: CasperVik</span>
+        <span class="user-pill" id="activeUserLabel">Innlogget: Casper</span>
         <button type="button" class="btn-secondary" onclick="logout()">Logg ut</button>
       </div>
     </header>
@@ -511,7 +511,7 @@
               <div>
                 <label style="display:block; font-size:11.5px; color:var(--text-muted); margin-bottom:4px;">Hvem skal kjøre med?</label>
                 <select id="tipPassenger" required>
-                  <option value="CasperVik">CasperVik</option>
+                  <option value="CasperVik">Casper</option>
                   <option value="Frida">Frida</option>
                 </select>
               </div>
@@ -546,7 +546,7 @@
             <h3 class="card-title">Tørke-teller (Siden sist)</h3>
             <select id="droughtFilter" style="width:auto; padding:5px 9px; font-size:12.5px;" onchange="renderDroughtTracker()">
               <option value="ALL">Alle turer</option>
-              <option value="CasperVik">Kun CasperVik</option>
+              <option value="CasperVik">Kun Casper</option>
               <option value="Frida">Kun Frida</option>
             </select>
           </div>
@@ -623,7 +623,7 @@
           <div>
             <label style="display:block; font-size:12px; color:var(--text-muted); margin-bottom:4px;">Hvem kjørte</label>
             <select id="fPassenger" required>
-              <option value="CasperVik">CasperVik</option>
+              <option value="CasperVik">Casper</option>
               <option value="Frida">Frida</option>
             </select>
           </div>
@@ -683,7 +683,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <select id="filterPassenger" style="width:auto; padding:6px 10px; font-size:13px;" onchange="renderLogTable()">
               <option value="ALL">Alle passasjerer</option>
-              <option value="CasperVik">Kun CasperVik</option>
+              <option value="CasperVik">Kun Casper</option>
               <option value="Frida">Kun Frida</option>
             </select>
             <input type="text" id="filterSearch" style="width:190px; padding:6px 10px; font-size:13px;" placeholder="Søk sjåfør, bil, gullkorn..." oninput="renderLogTable()" />
@@ -821,6 +821,10 @@
       return String(str || "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function displayName(u) {
+      return u === "CasperVik" ? "Casper" : (u || "");
     }
 
     function normalizeKey(str) {
@@ -983,7 +987,7 @@
     function enterApp() {
       document.getElementById("loginView").style.display = "none";
       document.getElementById("appView").style.display = "block";
-      document.getElementById("activeUserLabel").textContent = "Innlogget: " + currentUser;
+      document.getElementById("activeUserLabel").textContent = "Innlogget: " + displayName(currentUser);
       document.getElementById("fPassenger").value = currentUser;
       document.getElementById("tipPassenger").value = currentUser;
       setDefaultFormDate();
@@ -1210,7 +1214,7 @@
         return `
           <div class="pred-item ${s.cls}" ${sIdx === 3 ? 'style="margin-bottom:0;"' : ''}>
             <div class="pred-top">
-              <span class="pred-role">${s.passenger} · ${s.direction}</span>
+              <span class="pred-role">${displayName(s.passenger)} · ${s.direction}</span>
               <span class="pred-badge">${leadCar}</span>
             </div>
             <div class="pred-top3">${rowsHtml}</div>
@@ -1248,7 +1252,7 @@
         driver
       });
       saveState();
-      showToast(`Tips låst inn: ${driver} (${passenger}, ${direction} ${formatDateNO(date)})`);
+      showToast(`Tips låst inn: ${driver} (${displayName(passenger)}, ${direction} ${formatDateNO(date)})`);
     }
 
     function deleteTip(tipId) {
@@ -1295,7 +1299,7 @@
 
       document.getElementById("tipScoreRow").innerHTML = `
         <div class="tip-score-box ${cPts > fPts ? 'leader' : ''}">
-          <div><div class="tip-score-name" style="color:var(--accent);">CasperVik</div><div class="tip-score-sub">${cHist.length} tips · ${cPct}% treff</div></div>
+          <div><div class="tip-score-name" style="color:var(--accent);">Casper</div><div class="tip-score-sub">${cHist.length} tips · ${cPct}% treff</div></div>
           <div class="tip-score-pts">${cPts} p</div>
         </div>
         <div class="tip-score-box ${fPts > cPts ? 'leader' : ''}">
@@ -1310,9 +1314,9 @@
         html += appState.tips.map(t => `
           <div class="tip-chip">
             <div>
-              <span class="tag ${t.tipper === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${t.tipper}</span>
+              <span class="tag ${t.tipper === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${displayName(t.tipper)}</span>
               tipper <strong>${escapeHtml(t.driver)}</strong>
-              <span style="color:var(--text-muted);">(${t.passenger} · ${t.direction} · ${formatDateNO(t.date)})</span>
+              <span style="color:var(--text-muted);">(${displayName(t.passenger)} · ${t.direction} · ${formatDateNO(t.date)})</span>
             </div>
             ${t.tipper === currentUser ? `<button type="button" class="btn-danger" style="padding:3px 7px;" onclick="deleteTip('${t.id}')">Fjern</button>` : ''}
           </div>
@@ -1325,7 +1329,7 @@
         html += recentSettled.map(h => `
           <div class="tip-chip">
             <div>
-              <strong>${h.tipper}</strong> tippet ${escapeHtml(h.guessed)} (ble ${escapeHtml(h.actual)})
+              <strong>${displayName(h.tipper)}</strong> tippet ${escapeHtml(h.guessed)} (ble ${escapeHtml(h.actual)})
               <span style="color:var(--text-muted);">· ${formatDateNO(h.date)}</span>
             </div>
             <span class="${h.hit ? 'tip-hit' : 'tip-miss'}">${h.hit ? '+1 poeng!' : 'Bom'}</span>
@@ -1427,7 +1431,7 @@
       // Quotes / Notes
       const notes = rides.filter(r => r.note && r.note.trim());
       document.getElementById("dmQuotesList").innerHTML = notes.length
-        ? notes.map(r => `<div class="quote-item">«${escapeHtml(r.note)}»<div class="quote-meta">${formatDateNO(r.date)} · ${r.passenger} (${r.direction})</div></div>`).join("")
+        ? notes.map(r => `<div class="quote-item">«${escapeHtml(r.note)}»<div class="quote-meta">${formatDateNO(r.date)} · ${displayName(r.passenger)} (${r.direction})</div></div>`).join("")
         : `<p style="font-size:13px; color:var(--text-muted);">Ingen gullkorn registrert på denne sjåføren ennå.</p>`;
 
       document.getElementById("driverModal").classList.add("open");
@@ -1454,7 +1458,7 @@
       document.getElementById("subtitleStats").textContent = `${uniqueDates} skoledager logget · ${rides.length} enkeltturer totalt`;
       document.getElementById("kpiRow").innerHTML = `
         <div class="stat-card"><div class="stat-label">Registrerte turer</div><div class="stat-value">${rides.length}</div><div class="stat-sub">Fordelt på ${uniqueDates} skoledager</div></div>
-        <div class="stat-card"><div class="stat-label">CasperVik</div><div class="stat-value" style="color: var(--accent);">${casperRides}</div><div class="stat-sub">${rides.filter(r => r.passenger==="CasperVik" && r.direction==="Til skolen").length} til · ${rides.filter(r => r.passenger==="CasperVik" && r.direction==="Hjem igjen").length} hjem</div></div>
+        <div class="stat-card"><div class="stat-label">Casper</div><div class="stat-value" style="color: var(--accent);">${casperRides}</div><div class="stat-sub">${rides.filter(r => r.passenger==="CasperVik" && r.direction==="Til skolen").length} til · ${rides.filter(r => r.passenger==="CasperVik" && r.direction==="Hjem igjen").length} hjem</div></div>
         <div class="stat-card"><div class="stat-label">Frida</div><div class="stat-value" style="color: var(--blue);">${fridaRides}</div><div class="stat-sub">${rides.filter(r => r.passenger==="Frida" && r.direction==="Til skolen").length} til · ${rides.filter(r => r.passenger==="Frida" && r.direction==="Hjem igjen").length} hjem</div></div>
         <div class="stat-card"><div class="stat-label">Bingo-ledelse</div><div class="stat-value" style="color: var(--green);">${getBingoLeaderText()}</div><div class="stat-sub">Klikk på BINGO-fanen for brett</div></div>
       `;
@@ -1497,7 +1501,7 @@
       document.getElementById("recentRidesBody").innerHTML = sorted.map(r => `
         <tr>
           <td>${formatDateNO(r.date)}</td><td>${r.day}</td>
-          <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${r.passenger}</span></td>
+          <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${displayName(r.passenger)}</span></td>
           <td>${r.direction}</td>
           <td><span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span></td>
           <td>${escapeHtml(r.brand) || '-'}</td><td>${escapeHtml(r.taxinr) || '-'}</td><td>${escapeHtml(r.plate) || '-'}</td>
@@ -1531,7 +1535,7 @@
 
     function getBingoLeaderText() {
       const c = evaluateBoard("CasperVik"), f = evaluateBoard("Frida");
-      if (c.count !== f.count) return c.count > f.count ? `CasperVik (${c.count}/25 ruter)` : `Frida (${f.count}/25 ruter)`;
+      if (c.count !== f.count) return c.count > f.count ? `Casper (${c.count}/25 ruter)` : `Frida (${f.count}/25 ruter)`;
       return `Uavgjort (${c.count}/25 ruter)`;
     }
 
@@ -1657,7 +1661,7 @@
 
     function triggerFullBoardCelebration(winnerName) {
       const totalRides = appState.rides.filter(r => r.passenger === winnerName).length;
-      document.getElementById("celebWinnerTitle").textContent = `${winnerName.toUpperCase()} VANT!`;
+      document.getElementById("celebWinnerTitle").textContent = `${displayName(winnerName).toUpperCase()} VANT!`;
       document.getElementById("celebSubText").textContent = `FULLT BINGOBRETT — ALLE 25 AV 25 RUTER KRYSSET AV!`;
       document.getElementById("celebMetaText").textContent = `Historisk seier i Bø Taxi! BINGO etter ${totalRides} loggede turer.`;
       document.getElementById("celebrationOverlay").classList.add("open");
@@ -1687,8 +1691,8 @@
       const banner = document.getElementById("bingoBanner");
       const alerts = [];
       let fullWinner = null;
-      if (cEval.count === 25) { alerts.push("FULLT BRETT TIL CASPERVIK (25/25)!"); fullWinner = "CasperVik"; }
-      else if (cEval.linesCount > 0) alerts.push(`CasperVik: ${cEval.count}/25 ruter (${cEval.linesCount} rad${cEval.linesCount === 1 ? '' : 'er'})`);
+      if (cEval.count === 25) { alerts.push("FULLT BRETT TIL CASPER (25/25)!"); fullWinner = "CasperVik"; }
+      else if (cEval.linesCount > 0) alerts.push(`Casper: ${cEval.count}/25 ruter (${cEval.linesCount} rad${cEval.linesCount === 1 ? '' : 'er'})`);
       if (fEval.count === 25) { alerts.push("FULLT BRETT TIL FRIDA (25/25)!"); fullWinner = fullWinner || "Frida"; }
       else if (fEval.linesCount > 0) alerts.push(`Frida: ${fEval.count}/25 ruter (${fEval.linesCount} rad${fEval.linesCount === 1 ? '' : 'er'})`);
 
@@ -1704,7 +1708,7 @@
       const fLeads = fEval.count > cEval.count;
 
       document.getElementById("bingoScorebar").innerHTML = `
-        <div class="score-box ${cLeads ? 'leading' : ''}">${cLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3>CasperVik</h3><div class="score-metrics"><div class="metric"><span class="num">${cEval.count} / 25</span><span class="lbl">Krysset av</span></div><div class="metric"><span class="num">${cEval.linesCount}</span><span class="lbl">Rader / Bingo</span></div><div class="metric"><span class="num">${25 - cEval.count}</span><span class="lbl">Igjen til fullt</span></div></div></div>
+        <div class="score-box ${cLeads ? 'leading' : ''}">${cLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3>Casper</h3><div class="score-metrics"><div class="metric"><span class="num">${cEval.count} / 25</span><span class="lbl">Krysset av</span></div><div class="metric"><span class="num">${cEval.linesCount}</span><span class="lbl">Rader / Bingo</span></div><div class="metric"><span class="num">${25 - cEval.count}</span><span class="lbl">Igjen til fullt</span></div></div></div>
         <div class="score-box ${fLeads ? 'leading' : ''}">${fLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3>Frida</h3><div class="score-metrics"><div class="metric"><span class="num">${fEval.count} / 25</span><span class="lbl">Krysset av</span></div><div class="metric"><span class="num">${fEval.linesCount}</span><span class="lbl">Rader / Bingo</span></div><div class="metric"><span class="num">${25 - fEval.count}</span><span class="lbl">Igjen til fullt</span></div></div></div>
       `;
 
@@ -1717,7 +1721,7 @@
         `).join("");
         return `
           <div class="bingo-card-wrap">
-            <div class="bingo-header-row"><h4>Bø Taxi! BINGO — ${u}</h4><span class="tag ${u === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${ev.count}/25 kryss</span></div>
+            <div class="bingo-header-row"><h4>Bø Taxi! BINGO — ${displayName(u)}</h4><span class="tag ${u === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${ev.count}/25 kryss</span></div>
             <div class="bingo-letters"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div>
             <div class="bingo-grid">${cellsHtml}</div>
           </div>
@@ -1782,7 +1786,7 @@
         appState.rides.push(rideObj);
         const tipWinners = settleTipsForRide(rideObj);
         if (tipWinners.length) {
-          showToast(`Ny tur lagret! Tippetreff til: ${tipWinners.join(" & ")} (+1 poeng)!`);
+          showToast(`Ny tur lagret! Tippetreff til: ${tipWinners.map(displayName).join(" & ")} (+1 poeng)!`);
         } else {
           showToast("Ny tur lagret!");
         }
@@ -1845,7 +1849,7 @@
       document.getElementById("fullLogBody").innerHTML = filtered.map(r => `
         <tr>
           <td>${formatDateNO(r.date)}</td><td>${r.day}</td>
-          <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${r.passenger}</span></td>
+          <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${displayName(r.passenger)}</span></td>
           <td>${r.direction}</td>
           <td><span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span></td>
           <td>${escapeHtml(r.brand) || '-'}</td><td>${escapeHtml(r.taxinr) || '-'}</td><td>${escapeHtml(r.plate) || '-'}</td>
@@ -1907,7 +1911,7 @@
       // 3) Most unique drivers
       const casperUnique = new Set(rides.filter(r => r.passenger === "CasperVik").map(r => r.driver)).size;
       const fridaUnique = new Set(rides.filter(r => r.passenger === "Frida").map(r => r.driver)).size;
-      const uniqueWinner = casperUnique > fridaUnique ? `CasperVik (${casperUnique})` : (fridaUnique > casperUnique ? `Frida (${fridaUnique})` : `Uavgjort (${casperUnique})`);
+      const uniqueWinner = casperUnique > fridaUnique ? `Casper (${casperUnique})` : (fridaUnique > casperUnique ? `Frida (${fridaUnique})` : `Uavgjort (${casperUnique})`);
 
       // 4) Top driver & top car
       const topDrv = sortedDrivers.length ? sortedDrivers[0] : ["-", 0];
@@ -1917,12 +1921,12 @@
         <div class="hof-card">
           <span class="hof-kicker">Lengste rekke på rad</span>
           <span class="hof-main">${bestStreak.len} ganger · <span class="driver-link" onclick="openDriverModal('${escapeHtml(bestStreak.driver)}')">${escapeHtml(bestStreak.driver)}</span></span>
-          <span class="hof-sub">Passasjer: ${bestStreak.passenger}</span>
+          <span class="hof-sub">Passasjer: ${displayName(bestStreak.passenger)}</span>
         </div>
         <div class="hof-card">
           <span class="hof-kicker">Flest ulike sjåfører</span>
           <span class="hof-main">${uniqueWinner}</span>
-          <span class="hof-sub">CasperVik: ${casperUnique} · Frida: ${fridaUnique}</span>
+          <span class="hof-sub">Casper: ${casperUnique} · Frida: ${fridaUnique}</span>
         </div>
         <div class="hof-card">
           <span class="hof-kicker">Sjeldneste sjåfør</span>
@@ -1953,7 +1957,7 @@
             <div class="quote-item">
               «${escapeHtml(r.note)}»
               <div class="quote-meta">
-                ${formatDateNO(r.date)} · <span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span> · ${r.passenger} (${r.direction})
+                ${formatDateNO(r.date)} · <span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span> · ${displayName(r.passenger)} (${r.direction})
               </div>
             </div>
           `).join("")
