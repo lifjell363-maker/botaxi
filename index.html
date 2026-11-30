@@ -354,6 +354,70 @@
       .note-col { grid-column: span 1; }
       .bingo-cell { font-size: 10px; padding: 3px; }
     }
+  
+    /* --- FULLT BRETT FEIRING --- */
+    .celeb-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.86) 0%, rgba(2, 6, 23, 0.96) 100%);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+      overflow: hidden;
+    }
+    .celeb-overlay.open { display: flex; }
+    #confettiCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2001;
+    }
+    .celeb-card {
+      position: relative; z-index: 2002;
+      width: 100%; max-width: 480px; text-align: center;
+      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid var(--accent);
+      border-radius: 22px; padding: 36px 28px;
+      box-shadow: 0 0 60px rgba(245, 158, 11, 0.35), 0 25px 50px rgba(0, 0, 0, 0.6);
+      animation: celebPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes celebPop {
+      0% { opacity: 0; transform: scale(0.65) translateY(30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .celeb-trophy {
+      font-size: 68px; line-height: 1; margin-bottom: 14px;
+      display: inline-block;
+      animation: trophyBounce 1.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.65));
+    }
+    @keyframes trophyBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+      50% { transform: translateY(-10px) rotate(3deg) scale(1.08); }
+    }
+    .celeb-kicker {
+      display: inline-block; background: var(--accent); color: #0f172a;
+      font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .celeb-title {
+      font-size: 32px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px;
+      background: linear-gradient(90deg, #fde68a, #f59e0b, #38bdf8, #fde68a);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shimmerText 2.8s linear infinite;
+    }
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
+    }
+    .celeb-sub {
+      font-size: 15px; color: var(--text); margin-bottom: 8px; font-weight: 600;
+    }
+    .celeb-meta {
+      font-size: 13px; color: var(--text-muted); margin-bottom: 24px;
+    }
+    .celeb-actions {
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+    }
+    .bingo-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
   </style>
 </head>
 <body>
@@ -692,6 +756,23 @@
     </div>
   </div>
 
+  
+  <!-- FULLT BRETT FEIRING OVERLAY -->
+  <div id="celebrationOverlay" class="celeb-overlay">
+    <canvas id="confettiCanvas"></canvas>
+    <div class="celeb-card">
+      <div class="celeb-trophy">&#127942;</div>
+      <div><span class="celeb-kicker">Bø Taxi! BINGO-MESTER</span></div>
+      <h2 class="celeb-title" id="celebWinnerTitle">FULLT BRETT!</h2>
+      <p class="celeb-sub" id="celebSubText">25 av 25 ruter krysset av!</p>
+      <p class="celeb-meta" id="celebMetaText"></p>
+      <div class="celeb-actions">
+        <button type="button" class="btn-primary" style="width:auto; padding:11px 20px;" onclick="fireCelebrationBurst()">Mer konfetti!</button>
+        <button type="button" class="btn-secondary" style="padding:11px 20px;" onclick="closeCelebration()">Tilbake til brettet</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
@@ -957,43 +1038,49 @@
     // NEDTELLING TIL SKOLESLUTT (11. JUNI 2027)
     // =========================================================================
     function isNorwegianHolidayOrBreak(dateObj) {
-      const iso = dateObj.toISOString().slice(0, 10);
-      // Juleferie 2026/2027 (ca. 21. des - 3. jan)
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      const iso = `${y}-${m}-${d}`;
+      // Høstferie Telemark 2026 (uke 41: 5.-9. okt)
+      if (iso >= "2026-10-05" && iso <= "2026-10-09") return true;
+      // Juleferie 2026/2027 (21. des - 3. jan)
       if (iso >= "2026-12-21" && iso <= "2027-01-03") return true;
       // Vinterferie Telemark 2027 (uke 8: 22.-26. feb)
       if (iso >= "2027-02-22" && iso <= "2027-02-26") return true;
       // Påskeferie 2027 (22.-29. mars)
       if (iso >= "2027-03-22" && iso <= "2027-03-29") return true;
-      // Røde dager mai 2027: Kristi himmelfart (6. mai), 17. mai (også 2. pinsedag 2027)
+      // Røde dager mai 2027: Kristi himmelfart (6. mai), inneklemt fredag (7. mai), 17. mai / 2. pinsedag
       const fixedHolidays = ["2027-05-06", "2027-05-07", "2027-05-17"];
       if (fixedHolidays.includes(iso)) return true;
       return false;
     }
 
     function renderCountdown() {
-      const startSchool = new Date("2026-08-17T08:00:00");
-      const endSchool = new Date("2027-06-11T14:00:00");
       const now = new Date();
+      const startMid = new Date(2026, 7, 17, 12, 0, 0); // 17. aug 2026
       const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
-      const endMid = new Date(2027, 5, 11, 12, 0, 0); // 11. juni 2027
+      const endMid = new Date(2027, 5, 11, 12, 0, 0);   // 11. juni 2027
 
       const msPerDay = 86400000;
       const calDaysLeft = Math.max(0, Math.ceil((endMid - todayMid) / msPerDay));
 
+      let totalSchoolDays = 0;
+      let schoolDaysDone = 0;
       let schoolDaysLeft = 0;
-      const cursor = new Date(todayMid.getTime());
+      const cursor = new Date(startMid.getTime());
       while (cursor <= endMid) {
         const dow = cursor.getDay();
         if (dow >= 1 && dow <= 5 && !isNorwegianHolidayOrBreak(cursor)) {
-          schoolDaysLeft++;
+          totalSchoolDays++;
+          if (cursor < todayMid) schoolDaysDone++;
+          else schoolDaysLeft++;
         }
         cursor.setDate(cursor.getDate() + 1);
       }
 
       const estRidesLeft = schoolDaysLeft * 2;
-      const totalSpan = endSchool - startSchool;
-      const elapsed = Math.min(totalSpan, Math.max(0, now - startSchool));
-      const pctDone = Math.round((elapsed / totalSpan) * 100);
+      const pctDone = totalSchoolDays ? Math.min(100, Math.round((schoolDaysDone / totalSchoolDays) * 100)) : 0;
 
       const banner = document.getElementById("countdownBanner");
       if (calDaysLeft === 0) {
@@ -1008,8 +1095,8 @@
       banner.innerHTML = `
         <div class="countdown-main" style="flex: 1; min-width: 220px;">
           <span class="countdown-title">Nedtelling til skoleslutt · 11. juni 2027</span>
-          <span class="countdown-text">${pctDone} % av 10. klasse unnagjort</span>
-          <span class="countdown-sub">Trekker fra helger, juleferie, vinterferie, påske og røde dager</span>
+          <span class="countdown-text">${pctDone} % av 10. klasse unnagjort (${schoolDaysDone} av ${totalSchoolDays} skoledager)</span>
+          <span class="countdown-sub">Regnet i faktiske skoledager (uten helger, høst-, jule-, vinter-, påskeferie og røde dager)</span>
           <div class="cd-progress-wrap"><div class="cd-progress-bar" style="width:${pctDone}%"></div></div>
         </div>
         <div class="countdown-stats">
@@ -1351,7 +1438,7 @@
     }
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeDriverModal();
+      if (e.key === "Escape") { closeDriverModal(); closeCelebration(); }
     });
 
     // =========================================================================
@@ -1444,30 +1531,177 @@
 
     function getBingoLeaderText() {
       const c = evaluateBoard("CasperVik"), f = evaluateBoard("Frida");
-      if (c.linesCount !== f.linesCount) return c.linesCount > f.linesCount ? `CasperVik (${c.linesCount} rad)` : `Frida (${f.linesCount} rad)`;
-      if (c.count !== f.count) return c.count > f.count ? `CasperVik (${c.count}/25)` : `Frida (${f.count}/25)`;
-      return `Uavgjort (${c.count}/25)`;
+      if (c.count !== f.count) return c.count > f.count ? `CasperVik (${c.count}/25 ruter)` : `Frida (${f.count}/25 ruter)`;
+      return `Uavgjort (${c.count}/25 ruter)`;
     }
 
     function toggleBingoCell(userKey, idx) {
+      const wasFull = appState.bingo.checked[userKey].filter(Boolean).length === 25;
       appState.bingo.checked[userKey][idx] = !appState.bingo.checked[userKey][idx];
+      const isNowFull = appState.bingo.checked[userKey].filter(Boolean).length === 25;
       saveState();
+      if (!wasFull && isNowFull) {
+        triggerFullBoardCelebration(userKey);
+      }
+    }
+
+    // =========================================================================
+    // FULLT BRETT FEIRING (KONFETTI + FYRVERKERI + FANFARE)
+    // =========================================================================
+    let confettiParticles = [];
+    let confettiAnimId = null;
+    let celebBurstTimer = null;
+
+    function playVictoryFanfare() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        // Triumphant brassy fanfare: C5 - E5 - G5 - C6 + warm chord
+        const notes = [
+          { freq: 523.25, start: 0.00, dur: 0.16, gain: 0.16 },
+          { freq: 659.25, start: 0.14, dur: 0.16, gain: 0.16 },
+          { freq: 783.99, start: 0.28, dur: 0.16, gain: 0.18 },
+          { freq: 1046.50, start: 0.44, dur: 0.65, gain: 0.22 },
+          { freq: 523.25, start: 0.44, dur: 0.65, gain: 0.10 },
+          { freq: 659.25, start: 0.44, dur: 0.65, gain: 0.10 },
+          { freq: 783.99, start: 0.44, dur: 0.65, gain: 0.10 }
+        ];
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.freq, now + n.start);
+          g.gain.setValueAtTime(0.001, now + n.start);
+          g.gain.exponentialRampToValueAtTime(n.gain, now + n.start + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + n.start);
+          osc.stop(now + n.start + n.dur + 0.05);
+        });
+      } catch (e) {}
+    }
+
+    function spawnConfettiWave(originX, originY, count) {
+      const colors = ["#f59e0b", "#fbbf24", "#38bdf8", "#22c55e", "#a78bfa", "#f8fafc", "#fb7185"];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3.5 + Math.random() * 10.5;
+        confettiParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.5,
+          size: 6 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+          life: 1.0,
+          decay: 0.006 + Math.random() * 0.006,
+          shape: Math.random() > 0.35 ? "rect" : "circle"
+        });
+      }
+    }
+
+    function animateConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22; // gravity
+        p.vx *= 0.988;
+        p.rot += p.vRot;
+        p.life -= p.decay;
+
+        if (p.life > 0) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          if (p.shape === "rect") {
+            ctx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      });
+
+      confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < canvas.height + 40);
+      if (document.getElementById("celebrationOverlay").classList.contains("open")) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      }
+    }
+
+    function fireCelebrationBurst() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      spawnConfettiWave(w * 0.5, h * 0.42, 95);
+      setTimeout(() => spawnConfettiWave(w * 0.22, h * 0.35, 65), 180);
+      setTimeout(() => spawnConfettiWave(w * 0.78, h * 0.35, 65), 340);
+      playVictoryFanfare();
+    }
+
+    function triggerFullBoardCelebration(winnerName) {
+      const totalRides = appState.rides.filter(r => r.passenger === winnerName).length;
+      document.getElementById("celebWinnerTitle").textContent = `${winnerName.toUpperCase()} VANT!`;
+      document.getElementById("celebSubText").textContent = `FULLT BINGOBRETT — ALLE 25 AV 25 RUTER KRYSSET AV!`;
+      document.getElementById("celebMetaText").textContent = `Historisk seier i Bø Taxi! BINGO etter ${totalRides} loggede turer.`;
+      document.getElementById("celebrationOverlay").classList.add("open");
+
+      confettiParticles = [];
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      if (celebBurstTimer) clearInterval(celebBurstTimer);
+
+      fireCelebrationBurst();
+      animateConfetti();
+      celebBurstTimer = setInterval(() => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        spawnConfettiWave(w * (0.2 + Math.random() * 0.6), h * (0.2 + Math.random() * 0.35), 55);
+      }, 1700);
+    }
+
+    function closeCelebration() {
+      document.getElementById("celebrationOverlay").classList.remove("open");
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      if (celebBurstTimer) clearInterval(celebBurstTimer);
+      confettiParticles = [];
     }
 
     function renderBingo() {
       const cEval = evaluateBoard("CasperVik"), fEval = evaluateBoard("Frida");
       const banner = document.getElementById("bingoBanner");
       const alerts = [];
-      if (cEval.count === 25) alerts.push("FULLT BRETT TIL CASPERVIK!");
-      else if (cEval.linesCount > 0) alerts.push(`BINGO! CasperVik har ${cEval.linesCount} fullført(e) rad(er)!`);
-      if (fEval.count === 25) alerts.push("FULLT BRETT TIL FRIDA!");
-      else if (fEval.linesCount > 0) alerts.push(`BINGO! Frida har ${fEval.linesCount} fullført(e) rad(er)!`);
+      let fullWinner = null;
+      if (cEval.count === 25) { alerts.push("FULLT BRETT TIL CASPERVIK (25/25)!"); fullWinner = "CasperVik"; }
+      else if (cEval.linesCount > 0) alerts.push(`CasperVik: ${cEval.count}/25 ruter (${cEval.linesCount} rad${cEval.linesCount === 1 ? '' : 'er'})`);
+      if (fEval.count === 25) { alerts.push("FULLT BRETT TIL FRIDA (25/25)!"); fullWinner = fullWinner || "Frida"; }
+      else if (fEval.linesCount > 0) alerts.push(`Frida: ${fEval.count}/25 ruter (${fEval.linesCount} rad${fEval.linesCount === 1 ? '' : 'er'})`);
 
-      if (alerts.length > 0) { banner.style.display = "block"; banner.textContent = alerts.join("  |  "); }
-      else banner.style.display = "none";
+      if (alerts.length > 0) {
+        banner.style.display = "flex";
+        banner.innerHTML = `<span>${alerts.join("  |  ")}</span>` +
+          (fullWinner ? `<button type="button" class="btn-primary" style="width:auto; padding:6px 14px; font-size:13px;" onclick="triggerFullBoardCelebration('${fullWinner}')">Feir fullt brett!</button>` : "");
+      } else {
+        banner.style.display = "none";
+      }
 
-      const cLeads = (cEval.linesCount > fEval.linesCount) || (cEval.linesCount === fEval.linesCount && cEval.count > fEval.count);
-      const fLeads = (fEval.linesCount > cEval.linesCount) || (fEval.linesCount === cEval.linesCount && fEval.count > cEval.count);
+      const cLeads = cEval.count > fEval.count;
+      const fLeads = fEval.count > cEval.count;
 
       document.getElementById("bingoScorebar").innerHTML = `
         <div class="score-box ${cLeads ? 'leading' : ''}">${cLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3>CasperVik</h3><div class="score-metrics"><div class="metric"><span class="num">${cEval.count} / 25</span><span class="lbl">Krysset av</span></div><div class="metric"><span class="num">${cEval.linesCount}</span><span class="lbl">Rader / Bingo</span></div><div class="metric"><span class="num">${25 - cEval.count}</span><span class="lbl">Igjen til fullt</span></div></div></div>
