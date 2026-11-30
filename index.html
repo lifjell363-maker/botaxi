@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bø Taxi! — Rullering, Oversikt &amp; Bingo</title>
-  <link rel="apple-touch-icon" href="ikon.png" />
-<meta name="apple-mobile-web-app-title" content="Bø Taxi" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lifjell363-maker.github.io/botaxi/icon.png?v=4" />
+  <link rel="icon" type="image/png" href="https://lifjell363-maker.github.io/botaxi/icon.png?v=4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Bø Taxi" />
   <style>
     :root {
       --bg: #0f172a;
@@ -23,6 +25,8 @@
       --blue-soft: rgba(56, 189, 248, 0.14);
       --green: #22c55e;
       --green-soft: rgba(34, 197, 94, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.15);
       --radius: 12px;
@@ -86,11 +90,11 @@
       padding: 9px 12px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 14px; display: none;
     }
 
-    .app-container { display: none; max-width: 1220px; margin: 0 auto; padding: 20px 16px 60px; }
+    .app-container { display: none; max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px 20px; margin-bottom: 20px;
+      padding: 16px 20px; margin-bottom: 16px;
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; }
     .taxi-logo {
@@ -108,12 +112,35 @@
       padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
     }
-    .sync-pill.online {
-      background: var(--green-soft); color: #86efac; border-color: rgba(34, 197, 94, 0.35);
+    .sync-pill.online { background: var(--green-soft); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .sync-pill.error { background: var(--red-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+
+    /* --- COUNTDOWN BANNER --- */
+    .countdown-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.10));
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
-    .sync-pill.error {
-      background: var(--red-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35);
+    .countdown-main { display: flex; flex-direction: column; gap: 2px; }
+    .countdown-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .countdown-text { font-size: 15px; font-weight: 700; color: var(--text); }
+    .countdown-sub { font-size: 12.5px; color: var(--text-muted); }
+    .countdown-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cd-pill {
+      background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 12px; text-align: center; min-width: 82px;
     }
+    .cd-pill .num { display: block; font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .cd-pill .lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .cd-progress-wrap { width: 100%; height: 6px; background: rgba(15, 23, 42, 0.7); border-radius: 999px; overflow: hidden; margin-top: 2px; }
+    .cd-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--blue)); border-radius: 999px; }
 
     .nav-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 20px; }
     .tab-btn {
@@ -126,32 +153,95 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
-    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .card-title { font-size: 15px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.04em; }
     .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
     .stat-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-    .stat-value { font-size: 26px; font-weight: 800; color: var(--text); }
-    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .stat-value { font-size: 24px; font-weight: 800; color: var(--text); }
+    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
 
+    /* --- CLICKABLE DRIVER LINKS --- */
+    .driver-link {
+      color: var(--text); font-weight: 700; cursor: pointer; text-decoration: none;
+      border-bottom: 1px dashed rgba(245, 158, 11, 0.55); transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .driver-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* --- PREDICTION BOXES (TOP 3) --- */
     .pred-item {
       background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--accent);
-      border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 12px;
+      border-radius: var(--radius-sm); padding: 13px 15px; margin-bottom: 12px;
     }
     .pred-item.frida { border-left-color: var(--blue); }
-    .pred-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .pred-role { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .pred-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+    .pred-role { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
     .pred-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .pred-item.frida .pred-badge { background: var(--blue-soft); color: var(--blue); }
-    .pred-driver { font-size: 19px; font-weight: 800; margin-bottom: 3px; }
-    .pred-reason { font-size: 13px; color: var(--text-muted); }
+    .pred-top3 { display: flex; flex-direction: column; gap: 6px; }
+    .pred-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+    .pred-rank { width: 20px; font-size: 11px; font-weight: 800; color: var(--text-muted); }
+    .pred-drv-name { width: 92px; flex-shrink: 0; font-weight: 700; }
+    .pred-bar-bg { flex: 1; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .pred-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .pred-item.frida .pred-bar-fill { background: var(--blue); }
+    .pred-row.rank-2 .pred-bar-fill, .pred-row.rank-3 .pred-bar-fill { opacity: 0.55; }
+    .pred-pct { width: 38px; text-align: right; font-weight: 800; font-size: 12.5px; color: var(--text); }
+    .accuracy-pill {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);
+    }
 
-    .status-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    /* --- TIPPEKONKURRANSE --- */
+    .tip-score-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .tip-score-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .tip-score-box.leader { border-color: var(--accent); }
+    .tip-score-name { font-size: 14px; font-weight: 800; }
+    .tip-score-sub { font-size: 11.5px; color: var(--text-muted); }
+    .tip-score-pts { font-size: 22px; font-weight: 900; color: var(--accent); }
+    .tip-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .tip-active-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .tip-chip {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 9px 12px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .tip-hit { color: #86efac; font-weight: 700; }
+    .tip-miss { color: #fca5a5; font-weight: 700; }
+
+    /* --- DROUGHT / TØRKE-TELLER --- */
+    .drought-list { display: flex; flex-direction: column; gap: 8px; }
+    .drought-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 9px 12px; font-size: 13px;
+    }
+    .drought-badge {
+      font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .drought-high { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .drought-mid { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .drought-low { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+
+    /* --- HALL OF FAME CARDS --- */
+    .hof-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 15px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .hof-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .hof-main { font-size: 18px; font-weight: 800; color: var(--text); }
+    .hof-sub { font-size: 12.5px; color: var(--text-muted); }
+
+    /* --- DRIVER STATUS PILLS --- */
+    .status-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
     .status-row {
       display: flex; align-items: center; justify-content: space-between; background: var(--surface-2);
       border: 1px solid var(--border); padding: 10px 12px; border-radius: var(--radius-sm); gap: 8px;
@@ -160,6 +250,7 @@
     .status-info span { font-size: 12px; color: var(--text-muted); }
     .status-select { width: auto; padding: 5px 8px; font-size: 12px; font-weight: 600; }
 
+    /* --- BINGO --- */
     .bingo-scorebar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
     .score-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; position: relative; }
     .score-box.leading { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
@@ -200,38 +291,74 @@
     }
     .bingo-cell.bingo-line { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 
-    .ride-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+    /* --- TABLES & FORMS --- */
+    .ride-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; align-items: end; }
+    .note-col { grid-column: span 2; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th { background: var(--surface-2); color: var(--text-muted); font-weight: 700; text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     td { padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td.note-cell { white-space: normal; min-width: 150px; max-width: 260px; color: var(--text-muted); font-size: 12.5px; }
     tr:hover td { background: rgba(255, 255, 255, 0.02); }
     .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
     .tag-casper { background: var(--accent-soft); color: var(--accent); }
     .tag-frida { background: var(--blue-soft); color: var(--blue); }
 
     .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 13px; }
-    .bar-name { width: 95px; font-weight: 600; flex-shrink: 0; }
+    .bar-name { width: 105px; font-weight: 600; flex-shrink: 0; }
     .bar-track { flex: 1; height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
     .bar-fill.blue { background: var(--blue); }
     .bar-count { width: 32px; text-align: right; font-weight: 700; color: var(--text-muted); }
 
+    /* --- DRIVER MODAL --- */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border-light); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .modal-close {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      width: 34px; height: 34px; border-radius: 8px; font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .modal-close:hover { background: var(--surface-hover); }
+    .modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .modal-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+    .modal-stat .num { display: block; font-size: 19px; font-weight: 800; color: var(--text); }
+    .modal-stat .lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+    .modal-section-title {
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--accent); margin: 14px 0 8px;
+    }
+    .quote-item {
+      background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 6px;
+      padding: 9px 12px; margin-bottom: 8px; font-size: 13px;
+    }
+    .quote-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: var(--surface-2); border: 1px solid var(--accent);
       color: var(--text); padding: 12px 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
-      box-shadow: var(--shadow); z-index: 999; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+      box-shadow: var(--shadow); z-index: 1100; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 640px) {
-      .bingo-scorebar { grid-template-columns: 1fr; }
+      .bingo-scorebar, .tip-form-grid, .modal-grid { grid-template-columns: 1fr; }
+      .note-col { grid-column: span 1; }
       .bingo-cell { font-size: 10px; padding: 3px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- LOGIN VIEW -->
   <div id="loginView" class="login-wrapper">
     <div class="login-card">
       <div class="brand-badge">Bø Taxi! Portal</div>
@@ -254,6 +381,7 @@
     </div>
   </div>
 
+  <!-- MAIN APP VIEW -->
   <div id="appView" class="app-container">
     <header class="topbar">
       <div class="topbar-left">
@@ -270,37 +398,107 @@
       </div>
     </header>
 
+    <!-- NEDTELLING TIL SKOLESLUTT -->
+    <div class="countdown-banner" id="countdownBanner"></div>
+
     <nav class="nav-tabs">
       <button class="tab-btn active" onclick="switchTab('oversikt', this)">Oversikt &amp; Neste tur</button>
       <button class="tab-btn" onclick="switchTab('bingo', this)">Bø Taxi! BINGO</button>
       <button class="tab-btn" onclick="switchTab('logg', this)">Turlogg &amp; Rediger</button>
-      <button class="tab-btn" onclick="switchTab('statistikk', this)">Statistikk &amp; Biler</button>
+      <button class="tab-btn" onclick="switchTab('statistikk', this)">Statistikk &amp; Rekorder</button>
     </nav>
 
+    <!-- TAB 1: OVERSIKT -->
     <section id="tab-oversikt" class="tab-panel active">
       <div class="grid-4" id="kpiRow"></div>
 
       <div class="grid-2">
+        <!-- PROGNOSE TOPP 3 -->
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Prognose: Neste skoledag (<span id="nextDayName">Mandag</span>)</h3>
-            <select id="forecastDaySelect" style="width: auto; padding: 6px 10px; font-size: 13px;" onchange="renderPredictions()">
-              <option value="Mandag">Mandag</option>
-              <option value="Tirsdag">Tirsdag</option>
-              <option value="Onsdag">Onsdag</option>
-              <option value="Torsdag">Torsdag</option>
-              <option value="Fredag">Fredag</option>
-            </select>
+            <div>
+              <h3 class="card-title">Prognose: <span id="nextDayName">Mandag</span> (Topp 3)</h3>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="accuracy-pill" id="predictionAccuracyPill">Treff: --%</span>
+              <select id="forecastDaySelect" style="width: auto; padding: 6px 10px; font-size: 13px;" onchange="renderPredictions()">
+                <option value="Mandag">Mandag</option>
+                <option value="Tirsdag">Tirsdag</option>
+                <option value="Onsdag">Onsdag</option>
+                <option value="Torsdag">Torsdag</option>
+                <option value="Fredag">Fredag</option>
+              </select>
+            </div>
           </div>
           <div id="predictionsContainer"></div>
         </div>
 
+        <!-- TIPPEKONKURRANSE -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Tippekonkurranse — Gjett neste sjåfør</h3>
+          </div>
+          <div class="tip-score-row" id="tipScoreRow"></div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;">
+            Lås inn ditt tips før turen! Når turen registreres i turloggen, sjekkes tipset automatisk og gir +1 poeng ved treff.
+          </p>
+          <form onsubmit="submitTip(event)">
+            <div class="tip-form-grid">
+              <div>
+                <label style="display:block; font-size:11.5px; color:var(--text-muted); margin-bottom:4px;">Hvem skal kjøre med?</label>
+                <select id="tipPassenger" required>
+                  <option value="CasperVik">CasperVik</option>
+                  <option value="Frida">Frida</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:11.5px; color:var(--text-muted); margin-bottom:4px;">Retning</label>
+                <select id="tipDirection" required>
+                  <option value="Til skolen">Til skolen</option>
+                  <option value="Hjem igjen">Hjem igjen</option>
+                </select>
+              </div>
+            </div>
+            <div class="tip-form-grid">
+              <div>
+                <label style="display:block; font-size:11.5px; color:var(--text-muted); margin-bottom:4px;">Dato for turen</label>
+                <input type="date" id="tipDate" required />
+              </div>
+              <div>
+                <label style="display:block; font-size:11.5px; color:var(--text-muted); margin-bottom:4px;">Ditt sjåførtips</label>
+                <select id="tipDriver" required></select>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" style="padding: 10px;">Lås inn tips</button>
+          </form>
+          <div class="tip-active-list" id="activeTipsList"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- TØRKE-TELLER -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Tørke-teller (Siden sist)</h3>
+            <select id="droughtFilter" style="width:auto; padding:5px 9px; font-size:12.5px;" onchange="renderDroughtTracker()">
+              <option value="ALL">Alle turer</option>
+              <option value="CasperVik">Kun CasperVik</option>
+              <option value="Frida">Kun Frida</option>
+            </select>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px;">
+            Antall loggede skoledager siden hver aktive sjåfør sist dukket opp. Trykk på et navn for sjåførkort.
+          </p>
+          <div class="drought-list" id="droughtList"></div>
+        </div>
+
+        <!-- SJÅFØRSTATUS -->
         <div class="card">
           <div class="card-header">
             <h3 class="card-title">Sjåførstatus (Ferie / Syk / Aktiv)</h3>
           </div>
-          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
-            Endre status hvis noen er borte – prognosen og bilfordelingen tar hensyn til dette automatisk.
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;">
+            Endre status hvis noen er borte – prognosen og tørke-telleren oppdateres automatisk. Klikk på navnet for fullt sjåførkort.
           </p>
           <div class="status-list" id="driverStatusList"></div>
         </div>
@@ -316,7 +514,7 @@
             <thead>
               <tr>
                 <th>Dato</th><th>Dag</th><th>Passasjer</th><th>Retning</th>
-                <th>Sjåfør</th><th>Bilmerke</th><th>Bilnr. (Taxinr.)</th><th>Skiltnr.</th>
+                <th>Sjåfør</th><th>Bilmerke</th><th>Bilnr. (Taxinr.)</th><th>Skiltnr.</th><th>Gullkorn / Notat</th>
               </tr>
             </thead>
             <tbody id="recentRidesBody"></tbody>
@@ -325,6 +523,7 @@
       </div>
     </section>
 
+    <!-- TAB 2: BINGO -->
     <section id="tab-bingo" class="tab-panel">
       <div id="bingoBanner" class="bingo-banner"></div>
       <div class="bingo-scorebar" id="bingoScorebar"></div>
@@ -334,6 +533,7 @@
       <div class="bingo-boards-grid" id="bingoBoardsGrid"></div>
     </section>
 
+    <!-- TAB 3: TURLOGG & REDIGER -->
     <section id="tab-logg" class="tab-panel">
       <div class="card" style="margin-bottom: 20px;">
         <div class="card-header">
@@ -377,7 +577,7 @@
               <option value="Vidar"></option><option value="Torgeir"></option><option value="Torbjørn"></option>
               <option value="Jonas"></option><option value="Linda"></option><option value="Elin"></option>
               <option value="Geir Olaf"></option><option value="Margit"></option><option value="Andreas S"></option>
-              <option value="Olav 2"></option><option value="Omar"></option><option value="Geir Arne"></option>
+              <option value="Olav 2"></option><option value="Omar"></option>
             </datalist>
           </div>
           <div>
@@ -403,6 +603,10 @@
               <option value="VT-347"></option><option value="VT 3092"></option><option value="TE59"></option>
             </datalist>
           </div>
+          <div class="note-col">
+            <label style="display:block; font-size:12px; color:var(--text-muted); margin-bottom:4px;">Gullkorn / turnotat (valgfritt)</label>
+            <input type="text" id="fNote" placeholder="F.eks. Spilte Billy Joel, møtte elg, 10 over grensa..." />
+          </div>
           <div>
             <button type="submit" class="btn-primary" id="saveRideBtn">Lagre tur</button>
           </div>
@@ -418,7 +622,7 @@
               <option value="CasperVik">Kun CasperVik</option>
               <option value="Frida">Kun Frida</option>
             </select>
-            <input type="text" id="filterSearch" style="width:180px; padding:6px 10px; font-size:13px;" placeholder="Søk sjåfør eller bil..." oninput="renderLogTable()" />
+            <input type="text" id="filterSearch" style="width:190px; padding:6px 10px; font-size:13px;" placeholder="Søk sjåfør, bil, gullkorn..." oninput="renderLogTable()" />
             <button class="btn-secondary" onclick="exportBackupJSON()">Last ned sikkerhetskopi</button>
           </div>
         </div>
@@ -427,7 +631,7 @@
             <thead>
               <tr>
                 <th>Dato</th><th>Dag</th><th>Passasjer</th><th>Retning</th>
-                <th>Sjåfør</th><th>Bilmerke</th><th>Bilnr. (Taxinr.)</th><th>Skiltnr.</th><th>Handling</th>
+                <th>Sjåfør</th><th>Bilmerke</th><th>Bilnr. (Taxinr.)</th><th>Skiltnr.</th><th>Gullkorn / Notat</th><th>Handling</th>
               </tr>
             </thead>
             <tbody id="fullLogBody"></tbody>
@@ -436,10 +640,20 @@
       </div>
     </section>
 
+    <!-- TAB 4: STATISTIKK & REKORDER -->
     <section id="tab-statistikk" class="tab-panel">
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <h3 class="card-title">Rekorder &amp; Hall of Fame</h3>
+        </div>
+        <div class="grid-3" id="hallOfFameGrid" style="margin-bottom: 0;"></div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
-          <div class="card-header"><h3 class="card-title">Turer per sjåfør (Totalt)</h3></div>
+          <div class="card-header">
+            <h3 class="card-title">Turer per sjåfør (Klikk for sjåførkort)</h3>
+          </div>
           <div id="driverChartContainer"></div>
         </div>
         <div class="card">
@@ -447,7 +661,35 @@
           <div id="carChartContainer"></div>
         </div>
       </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Siste gullkorn &amp; turnotater</h3>
+        </div>
+        <div id="quotesWallContainer"></div>
+      </div>
     </section>
+  </div>
+
+  <!-- KLIKKBART SJÅFØRKORT MODAL -->
+  <div id="driverModal" class="modal-backdrop" onclick="if(event.target === this) closeDriverModal()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="brand-badge" style="margin-bottom: 6px;" id="dmStatusBadge">Aktiv</span>
+          <h2 id="dmName" style="font-size: 24px; font-weight: 900;">Sjåførnavn</h2>
+          <p id="dmSub" style="font-size: 13px; color: var(--text-muted);"></p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeDriverModal()">&times;</button>
+      </div>
+      <div class="modal-grid" id="dmStatsGrid"></div>
+      <div class="modal-section-title">Biler denne sjåføren kjører</div>
+      <div id="dmCarsList"></div>
+      <div class="modal-section-title">Ukedagsfordeling</div>
+      <div id="dmDaysList"></div>
+      <div class="modal-section-title">Gullkorn &amp; turnotater</div>
+      <div id="dmQuotesList"></div>
+    </div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -455,17 +697,15 @@
   <script>
     // =========================================================================
     // AUTOMATISK SYNKRONISERING (FIREBASE REALTIME DATABASE)
-    // Lim inn din Firebase Realtime Database-URL mellom anførselstegnene under,
-    // f.eks: "https://bo-taxi-12345-default-rtdb.europe-west1.firebasedatabase.app"
     // =========================================================================
-    const FIREBASE_DB_URL = "https://botaxibingo-default-rtdb.europe-west1.firebasedatabase.app/";
+    const FIREBASE_DB_URL = "https://botaxibingo-default-rtdb.europe-west1.firebasedatabase.app";
 
-    const USERS = { "CasperVik": "Bosse!", "Frida": "Bosse!" };
-    const INITIAL_RIDES = [{"id": "r1", "date": "2026-09-29", "day": "Tirsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Linda", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r2", "date": "2026-09-30", "day": "Onsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Elin", "brand": "Tesla", "plate": "", "taxinr": ""}, {"id": "r3", "date": "2026-09-30", "day": "Onsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r4", "date": "2026-10-01", "day": "Torsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Jonas", "brand": "Hyundai", "plate": "TE59", "taxinr": "EN 92253"}, {"id": "r5", "date": "2026-10-01", "day": "Torsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Geir Olaf", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r6", "date": "2026-10-02", "day": "Fredag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r7", "date": "2026-10-02", "day": "Fredag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Jonas", "brand": "Hyundai", "plate": "TE59", "taxinr": "EN 92253"}, {"id": "r8", "date": "2026-10-12", "day": "Mandag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Geir Olaf", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r9", "date": "2026-10-12", "day": "Mandag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Linda", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r10", "date": "2026-10-13", "day": "Tirsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Geir Olaf", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r11", "date": "2026-10-13", "day": "Tirsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Torgeir", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r12", "date": "2026-10-14", "day": "Onsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Torbjørn", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r13", "date": "2026-10-15", "day": "Torsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Andreas S", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r14", "date": "2026-10-16", "day": "Fredag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r15", "date": "2026-10-16", "day": "Fredag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r16", "date": "2026-10-19", "day": "Mandag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Margit", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r17", "date": "2026-10-19", "day": "Mandag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r18", "date": "2026-10-20", "day": "Tirsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Geir Olaf", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r19", "date": "2026-10-26", "day": "Mandag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Jonas", "brand": "Hyundai", "plate": "TE59", "taxinr": "EN 92253"}, {"id": "r20", "date": "2026-10-26", "day": "Mandag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Margit", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r21", "date": "2026-10-26", "day": "Mandag", "passenger": "Frida", "direction": "Til skolen", "driver": "Jonas", "brand": "Hyundai", "plate": "TE59", "taxinr": "EN 92253"}, {"id": "r22", "date": "2026-10-26", "day": "Mandag", "passenger": "Frida", "direction": "Hjem igjen", "driver": "Andreas S", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r23", "date": "2026-10-27", "day": "Tirsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Margit", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r24", "date": "2026-10-27", "day": "Tirsdag", "passenger": "Frida", "direction": "Til skolen", "driver": "Margit", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r25", "date": "2026-10-28", "day": "Onsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Geir Olaf", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r26", "date": "2026-10-28", "day": "Onsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Linda", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r27", "date": "2026-10-28", "day": "Onsdag", "passenger": "Frida", "direction": "Til skolen", "driver": "Geir Olaf", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r28", "date": "2026-10-28", "day": "Onsdag", "passenger": "Frida", "direction": "Hjem igjen", "driver": "Jonas", "brand": "Hyundai", "plate": "TE59", "taxinr": "EN 92253"}, {"id": "r29", "date": "2026-10-29", "day": "Torsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Torbjørn", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r30", "date": "2026-10-29", "day": "Torsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r31", "date": "2026-10-29", "day": "Torsdag", "passenger": "Frida", "direction": "Til skolen", "driver": "Torgeir", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r32", "date": "2026-10-30", "day": "Fredag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r33", "date": "2026-10-30", "day": "Fredag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Torgeir", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r34", "date": "2026-10-30", "day": "Fredag", "passenger": "Frida", "direction": "Til skolen", "driver": "Torbjørn", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r35", "date": "2026-10-30", "day": "Fredag", "passenger": "Frida", "direction": "Hjem igjen", "driver": "Omar", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r36", "date": "2026-11-02", "day": "Mandag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Torgeir", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r37", "date": "2026-11-02", "day": "Mandag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Torgeir", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r38", "date": "2026-11-02", "day": "Mandag", "passenger": "Frida", "direction": "Til skolen", "driver": "Torgeir", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r39", "date": "2026-11-02", "day": "Mandag", "passenger": "Frida", "direction": "Hjem igjen", "driver": "Jonas", "brand": "Hyundai", "plate": "TE59", "taxinr": "EN 92253"}, {"id": "r40", "date": "2026-11-03", "day": "Tirsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Torbjørn", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r41", "date": "2026-11-04", "day": "Onsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Linda", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r42", "date": "2026-11-04", "day": "Onsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r43", "date": "2026-11-05", "day": "Torsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Torbjørn", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r44", "date": "2026-11-05", "day": "Torsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Torgeir", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r45", "date": "2026-11-06", "day": "Fredag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r46", "date": "2026-11-06", "day": "Fredag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Margit", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r47", "date": "2026-11-09", "day": "Mandag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Elin", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r48", "date": "2026-11-09", "day": "Mandag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r49", "date": "2026-11-09", "day": "Mandag", "passenger": "Frida", "direction": "Til skolen", "driver": "Linda", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r50", "date": "2026-11-09", "day": "Mandag", "passenger": "Frida", "direction": "Hjem igjen", "driver": "Linda", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r51", "date": "2026-11-10", "day": "Tirsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Torbjørn", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r52", "date": "2026-11-10", "day": "Tirsdag", "passenger": "Frida", "direction": "Til skolen", "driver": "Elin", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r53", "date": "2026-11-11", "day": "Onsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Jonas", "brand": "Hyundai", "plate": "TE59", "taxinr": "EN 92253"}, {"id": "r54", "date": "2026-11-11", "day": "Onsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Linda", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r55", "date": "2026-11-11", "day": "Onsdag", "passenger": "Frida", "direction": "Til skolen", "driver": "Jonas", "brand": "Hyundai", "plate": "TE59", "taxinr": "EN 92253"}, {"id": "r56", "date": "2026-11-11", "day": "Onsdag", "passenger": "Frida", "direction": "Hjem igjen", "driver": "Olav 2", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r57", "date": "2026-11-12", "day": "Torsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Torbjørn", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r58", "date": "2026-11-12", "day": "Torsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Torgeir", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r59", "date": "2026-11-12", "day": "Torsdag", "passenger": "Frida", "direction": "Til skolen", "driver": "Margit", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r60", "date": "2026-11-13", "day": "Fredag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Elin", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r61", "date": "2026-11-13", "day": "Fredag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Linda", "brand": "Škoda", "plate": "VT 3092", "taxinr": "LJ 74828"}, {"id": "r62", "date": "2026-11-13", "day": "Fredag", "passenger": "Frida", "direction": "Hjem igjen", "driver": "Torgeir", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r63", "date": "2026-11-16", "day": "Mandag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r64", "date": "2026-11-16", "day": "Mandag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Torbjørn", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r65", "date": "2026-11-16", "day": "Mandag", "passenger": "Frida", "direction": "Til skolen", "driver": "Elin", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r66", "date": "2026-11-16", "day": "Mandag", "passenger": "Frida", "direction": "Hjem igjen", "driver": "Olav 2", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r67", "date": "2026-11-17", "day": "Tirsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Torbjørn", "brand": "Tesla", "plate": "VT 355", "taxinr": "EH 34013"}, {"id": "r68", "date": "2026-11-17", "day": "Tirsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Torgeir", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r69", "date": "2026-11-17", "day": "Tirsdag", "passenger": "Frida", "direction": "Til skolen", "driver": "Jonas", "brand": "Hyundai", "plate": "TE59", "taxinr": "EN 92253"}, {"id": "r70", "date": "2026-11-17", "day": "Tirsdag", "passenger": "Frida", "direction": "Hjem igjen", "driver": "Jonas", "brand": "Hyundai", "plate": "TE59", "taxinr": "EN 92253"}, {"id": "r71", "date": "2026-11-19", "day": "Torsdag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Torgeir", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}, {"id": "r72", "date": "2026-11-19", "day": "Torsdag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r73", "date": "2026-11-19", "day": "Torsdag", "passenger": "Frida", "direction": "Til skolen", "driver": "Elin", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r74", "date": "2026-11-20", "day": "Fredag", "passenger": "CasperVik", "direction": "Til skolen", "driver": "Torbjørn", "brand": "Tesla", "plate": "VT-347", "taxinr": "EN 80428"}, {"id": "r75", "date": "2026-11-20", "day": "Fredag", "passenger": "CasperVik", "direction": "Hjem igjen", "driver": "Vidar", "brand": "Ford", "plate": "H- 15", "taxinr": "EN 90373"}, {"id": "r76", "date": "2026-11-20", "day": "Fredag", "passenger": "Frida", "direction": "Hjem igjen", "driver": "Andreas S", "brand": "Tesla", "plate": "TE 45", "taxinr": "EN 32016"}];
+    const USERS = { "CasperVik": "Bosse!", "Frida": "112918" };
+    const INITIAL_RIDES = [{"brand": "Škoda", "date": "2026-09-29", "day": "Tirsdag", "direction": "Til skolen", "driver": "Linda", "id": "r1", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-09-30", "day": "Onsdag", "direction": "Til skolen", "driver": "Elin", "id": "r2", "passenger": "CasperVik", "plate": "", "taxinr": "", "note": ""}, {"brand": "Ford", "date": "2026-09-30", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r3", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Hyundai", "date": "2026-10-01", "day": "Torsdag", "direction": "Til skolen", "driver": "Jonas", "id": "r4", "passenger": "CasperVik", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-10-01", "day": "Torsdag", "direction": "Hjem igjen", "driver": "Geir Olaf", "id": "r5", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Ford", "date": "2026-10-02", "day": "Fredag", "direction": "Til skolen", "driver": "Vidar", "id": "r6", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Hyundai", "date": "2026-10-02", "day": "Fredag", "direction": "Hjem igjen", "driver": "Jonas", "id": "r7", "passenger": "CasperVik", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-10-12", "day": "Mandag", "direction": "Til skolen", "driver": "Geir Olaf", "id": "r8", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Škoda", "date": "2026-10-12", "day": "Mandag", "direction": "Hjem igjen", "driver": "Linda", "id": "r9", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-10-13", "day": "Tirsdag", "direction": "Til skolen", "driver": "Geir Olaf", "id": "r10", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-10-13", "day": "Tirsdag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r11", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-10-14", "day": "Onsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r12", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Tesla", "date": "2026-10-15", "day": "Torsdag", "direction": "Til skolen", "driver": "Andreas S", "id": "r13", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Ford", "date": "2026-10-16", "day": "Fredag", "direction": "Til skolen", "driver": "Vidar", "id": "r14", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Ford", "date": "2026-10-16", "day": "Fredag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r15", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-10-19", "day": "Mandag", "direction": "Til skolen", "driver": "Margit", "id": "r16", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Ford", "date": "2026-10-19", "day": "Mandag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r17", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-10-20", "day": "Tirsdag", "direction": "Til skolen", "driver": "Geir Olaf", "id": "r18", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Hyundai", "date": "2026-10-26", "day": "Mandag", "direction": "Til skolen", "driver": "Jonas", "id": "r19", "passenger": "CasperVik", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-10-26", "day": "Mandag", "direction": "Hjem igjen", "driver": "Margit", "id": "r20", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Hyundai", "date": "2026-10-26", "day": "Mandag", "direction": "Til skolen", "driver": "Jonas", "id": "r21", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-10-26", "day": "Mandag", "direction": "Hjem igjen", "driver": "Andreas S", "id": "r22", "passenger": "Frida", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Tesla", "date": "2026-10-27", "day": "Tirsdag", "direction": "Til skolen", "driver": "Margit", "id": "r23", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-10-27", "day": "Tirsdag", "direction": "Til skolen", "driver": "Margit", "id": "r24", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-10-28", "day": "Onsdag", "direction": "Til skolen", "driver": "Geir Olaf", "id": "r25", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Škoda", "date": "2026-10-28", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Linda", "id": "r26", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-10-28", "day": "Onsdag", "direction": "Til skolen", "driver": "Geir Olaf", "id": "r27", "passenger": "Frida", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Hyundai", "date": "2026-10-28", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Jonas", "id": "r28", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Škoda", "date": "2026-10-29", "day": "Torsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r29", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Ford", "date": "2026-10-29", "day": "Torsdag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r30", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-10-29", "day": "Torsdag", "direction": "Til skolen", "driver": "Torgeir", "id": "r31", "passenger": "Frida", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Ford", "date": "2026-10-30", "day": "Fredag", "direction": "Til skolen", "driver": "Vidar", "id": "r32", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-10-30", "day": "Fredag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r33", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Škoda", "date": "2026-10-30", "day": "Fredag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r34", "passenger": "Frida", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-10-30", "day": "Fredag", "direction": "Hjem igjen", "driver": "Omar", "id": "r35", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-02", "day": "Mandag", "direction": "Til skolen", "driver": "Torgeir", "id": "r36", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-02", "day": "Mandag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r37", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-02", "day": "Mandag", "direction": "Til skolen", "driver": "Torgeir", "id": "r38", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Hyundai", "date": "2026-11-02", "day": "Mandag", "direction": "Hjem igjen", "driver": "Jonas", "id": "r39", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-11-03", "day": "Tirsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r40", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Škoda", "date": "2026-11-04", "day": "Onsdag", "direction": "Til skolen", "driver": "Linda", "id": "r41", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Ford", "date": "2026-11-04", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r42", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-11-05", "day": "Torsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r43", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-11-05", "day": "Torsdag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r44", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Ford", "date": "2026-11-06", "day": "Fredag", "direction": "Til skolen", "driver": "Vidar", "id": "r45", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-11-06", "day": "Fredag", "direction": "Hjem igjen", "driver": "Margit", "id": "r46", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-09", "day": "Mandag", "direction": "Til skolen", "driver": "Elin", "id": "r47", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Ford", "date": "2026-11-09", "day": "Mandag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r48", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Škoda", "date": "2026-11-09", "day": "Mandag", "direction": "Til skolen", "driver": "Linda", "id": "r49", "passenger": "Frida", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Škoda", "date": "2026-11-09", "day": "Mandag", "direction": "Hjem igjen", "driver": "Linda", "id": "r50", "passenger": "Frida", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-11-10", "day": "Tirsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r51", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-11-10", "day": "Tirsdag", "direction": "Til skolen", "driver": "Elin", "id": "r52", "passenger": "Frida", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Hyundai", "date": "2026-11-11", "day": "Onsdag", "direction": "Til skolen", "driver": "Jonas", "id": "r53", "passenger": "CasperVik", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Škoda", "date": "2026-11-11", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Linda", "id": "r54", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Hyundai", "date": "2026-11-11", "day": "Onsdag", "direction": "Til skolen", "driver": "Jonas", "id": "r55", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Ford", "date": "2026-11-11", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Olav 2", "id": "r56", "passenger": "Frida", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Škoda", "date": "2026-11-12", "day": "Torsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r57", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-11-12", "day": "Torsdag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r58", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Tesla", "date": "2026-11-12", "day": "Torsdag", "direction": "Til skolen", "driver": "Margit", "id": "r59", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-13", "day": "Fredag", "direction": "Til skolen", "driver": "Elin", "id": "r60", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Škoda", "date": "2026-11-13", "day": "Fredag", "direction": "Hjem igjen", "driver": "Linda", "id": "r61", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-11-13", "day": "Fredag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r62", "passenger": "Frida", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Ford", "date": "2026-11-16", "day": "Mandag", "direction": "Til skolen", "driver": "Vidar", "id": "r63", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-11-16", "day": "Mandag", "direction": "Hjem igjen", "driver": "Torbjørn", "id": "r64", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-11-16", "day": "Mandag", "direction": "Til skolen", "driver": "Elin", "id": "r65", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-16", "day": "Mandag", "direction": "Hjem igjen", "driver": "Olav 2", "id": "r66", "passenger": "Frida", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Tesla", "date": "2026-11-17", "day": "Tirsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r67", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-11-17", "day": "Tirsdag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r68", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Hyundai", "date": "2026-11-17", "day": "Tirsdag", "direction": "Til skolen", "driver": "Jonas", "id": "r69", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Hyundai", "date": "2026-11-17", "day": "Tirsdag", "direction": "Hjem igjen", "driver": "Jonas", "id": "r70", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-11-19", "day": "Torsdag", "direction": "Til skolen", "driver": "Torgeir", "id": "r71", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Ford", "date": "2026-11-19", "day": "Torsdag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r72", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-11-19", "day": "Torsdag", "direction": "Til skolen", "driver": "Elin", "id": "r73", "passenger": "Frida", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Tesla", "date": "2026-11-20", "day": "Fredag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r74", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Ford", "date": "2026-11-20", "day": "Fredag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r75", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-11-20", "day": "Fredag", "direction": "Hjem igjen", "driver": "Andreas S", "id": "r76", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Škoda", "date": "2026-11-23", "day": "Mandag", "direction": "Til skolen", "driver": "Linda", "id": "r_1795417802720", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-11-23", "day": "Mandag", "direction": "Hjem igjen", "driver": "Margit", "id": "r_1795439686178", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Ford", "date": "2026-11-23", "day": "Mandag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r_1795453654939", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Škoda", "date": "2026-11-24", "day": "Tirsdag", "direction": "Til skolen", "driver": "Linda", "id": "r_1795502924010", "passenger": "Frida", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-11-24", "day": "Tirsdag", "direction": "Til skolen", "driver": "Omar", "id": "r_1795504626203", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}];
     const DEFAULT_BOARDS = { "CasperVik": ["Drikker energi drikk", "Omar", "Billy Joel!", "Samme sjåfør to ganger på rad", "Sjåføren klager på trafikken", "Åpner Bakluka", "Sjåføren nyser", "Andreas S", "Olav", "Linda", "Vidar", "Jonas", "Free!", "Se sin egen sjåfør på utsiden av bilen", "Sette seg framme", "Har på musikk", "Møte dyr", "Telefon samtale", "10 over grensa", "Torbjørn", "Elin", "Torgeir", "Se Vidar ha på beltet", "Geir Olaf", "Margit"], "Frida": ["Møte dyr", "Har på musikk", "Sjåføren klager på trafikken", "Linda", "Åpner Bakluka", "Omar", "Billy Joel!", "Sette seg framme", "Torbjørn", "Geir Olaf", "Andreas S", "Samme sjåfør to ganger på rad", "Free!", "10 over grensa", "Jonas", "Se sin egen sjåfør på utsiden av bilen", "Sjåføren nyser", "Margit", "Elin", "Telefon samtale", "Torgeir", "Se Vidar ha på beltet", "Drikker energi drikk", "Vidar", "Olav"] };
     const DEFAULT_STATUSES = {
       "Vidar": "Aktiv", "Torgeir": "Aktiv", "Torbjørn": "Aktiv", "Jonas": "Aktiv",
-      "Linda": "Aktiv", "Elin": "Aktiv", "Geir Olaf": "Aktiv", "Margit": "Ferie",
+      "Linda": "Aktiv", "Elin": "Aktiv", "Geir Olaf": "Aktiv", "Margit": "Aktiv",
       "Andreas S": "Aktiv", "Olav 2": "Aktiv", "Omar": "Aktiv"
     };
 
@@ -490,11 +730,17 @@
       "Torbjørn":  { brand: "Tesla",   taxinr: "EH 34013", plate: "VT 355" }
     };
 
-    const STORAGE_KEY = "bo_taxi_portal_state_v2";
+    const STORAGE_KEY = "bo_taxi_portal_state_v3";
     let selectedLoginUser = "CasperVik";
     let currentUser = null;
     let pollTimer = null;
     let isSavingRemote = false;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
 
     function normalizeKey(str) {
       return (str || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -527,13 +773,27 @@
         rides: JSON.parse(JSON.stringify(INITIAL_RIDES)),
         statuses: JSON.parse(JSON.stringify(DEFAULT_STATUSES)),
         bingo: { boards: JSON.parse(JSON.stringify(DEFAULT_BOARDS)), checked: { "CasperVik": casperChecked, "Frida": fridaChecked } },
+        tips: [],
+        tipHistory: [],
         updatedAt: Date.now()
       };
     }
 
+    function normalizeState(st) {
+      const def = getDefaultState();
+      if (!st || typeof st !== "object") return def;
+      if (!Array.isArray(st.rides)) st.rides = def.rides;
+      st.rides.forEach(r => { if (typeof r.note !== "string") r.note = ""; });
+      if (!st.statuses || typeof st.statuses !== "object") st.statuses = def.statuses;
+      if (!st.bingo || !st.bingo.boards || !st.bingo.checked) st.bingo = def.bingo;
+      if (!Array.isArray(st.tips)) st.tips = [];
+      if (!Array.isArray(st.tipHistory)) st.tipHistory = [];
+      return st;
+    }
+
     function loadLocalState() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) { try { return JSON.parse(saved); } catch (e) { return getDefaultState(); } }
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("bo_taxi_portal_state_v2");
+      if (saved) { try { return normalizeState(JSON.parse(saved)); } catch (e) { return getDefaultState(); } }
       return getDefaultState();
     }
 
@@ -553,24 +813,20 @@
 
     async function pullFromCloud(silent = false) {
       const url = getCloudEndpoint();
-      if (!url) {
-        setSyncPill("Lokal lagring", "");
-        return;
-      }
+      if (!url) { setSyncPill("Lokal lagring", ""); return; }
       if (isSavingRemote) return;
       try {
         const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const remote = await res.json();
         if (remote && remote.rides && remote.bingo) {
-         if (remote.updatedAt && remote.updatedAt !== appState.updatedAt) {
-            appState = remote;
+          if (remote.updatedAt && remote.updatedAt !== appState.updatedAt) {
+            appState = normalizeState(remote);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             renderAll();
           }
           setSyncPill("Synkronisert", "online");
         } else {
-          // Database is empty on first run -> seed it with initial state
           await pushToCloud();
         }
       } catch (err) {
@@ -582,10 +838,7 @@
 
     async function pushToCloud() {
       const url = getCloudEndpoint();
-      if (!url) {
-        setSyncPill("Lokal lagring", "");
-        return;
-      }
+      if (!url) { setSyncPill("Lokal lagring", ""); return; }
       isSavingRemote = true;
       setSyncPill("Lagrer...", "");
       try {
@@ -614,9 +867,7 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && currentUser) {
-        pullFromCloud(true);
-      }
+      if (document.visibilityState === "visible" && currentUser) pullFromCloud(true);
     });
 
     function saveState() {
@@ -626,6 +877,7 @@
       pushToCloud();
     }
 
+    // --- LOGIN & SESSION ---
     function selectLoginUser(user) {
       selectedLoginUser = user;
       document.querySelectorAll(".profile-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.user === user));
@@ -652,7 +904,9 @@
       document.getElementById("appView").style.display = "block";
       document.getElementById("activeUserLabel").textContent = "Innlogget: " + currentUser;
       document.getElementById("fPassenger").value = currentUser;
+      document.getElementById("tipPassenger").value = currentUser;
       setDefaultFormDate();
+      setDefaultForecastDay();
       renderAll();
       startCloudSync();
     }
@@ -687,7 +941,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3200);
+      setTimeout(() => t.classList.remove("show"), 3400);
     }
 
     function exportBackupJSON() {
@@ -699,7 +953,412 @@
       showToast("Sikkerhetskopi lastet ned.");
     }
 
+    // =========================================================================
+    // NEDTELLING TIL SKOLESLUTT (11. JUNI 2027)
+    // =========================================================================
+    function isNorwegianHolidayOrBreak(dateObj) {
+      const iso = dateObj.toISOString().slice(0, 10);
+      // Juleferie 2026/2027 (ca. 21. des - 3. jan)
+      if (iso >= "2026-12-21" && iso <= "2027-01-03") return true;
+      // Vinterferie Telemark 2027 (uke 8: 22.-26. feb)
+      if (iso >= "2027-02-22" && iso <= "2027-02-26") return true;
+      // Påskeferie 2027 (22.-29. mars)
+      if (iso >= "2027-03-22" && iso <= "2027-03-29") return true;
+      // Røde dager mai 2027: Kristi himmelfart (6. mai), 17. mai (også 2. pinsedag 2027)
+      const fixedHolidays = ["2027-05-06", "2027-05-07", "2027-05-17"];
+      if (fixedHolidays.includes(iso)) return true;
+      return false;
+    }
+
+    function renderCountdown() {
+      const startSchool = new Date("2026-08-17T08:00:00");
+      const endSchool = new Date("2027-06-11T14:00:00");
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      const endMid = new Date(2027, 5, 11, 12, 0, 0); // 11. juni 2027
+
+      const msPerDay = 86400000;
+      const calDaysLeft = Math.max(0, Math.ceil((endMid - todayMid) / msPerDay));
+
+      let schoolDaysLeft = 0;
+      const cursor = new Date(todayMid.getTime());
+      while (cursor <= endMid) {
+        const dow = cursor.getDay();
+        if (dow >= 1 && dow <= 5 && !isNorwegianHolidayOrBreak(cursor)) {
+          schoolDaysLeft++;
+        }
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      const estRidesLeft = schoolDaysLeft * 2;
+      const totalSpan = endSchool - startSchool;
+      const elapsed = Math.min(totalSpan, Math.max(0, now - startSchool));
+      const pctDone = Math.round((elapsed / totalSpan) * 100);
+
+      const banner = document.getElementById("countdownBanner");
+      if (calDaysLeft === 0) {
+        banner.innerHTML = `
+          <div class="countdown-main">
+            <span class="countdown-title">10. klasse fullført!</span>
+            <span class="countdown-text">Sommerferie! Siste skoledag 11. juni er her!</span>
+          </div>`;
+        return;
+      }
+
+      banner.innerHTML = `
+        <div class="countdown-main" style="flex: 1; min-width: 220px;">
+          <span class="countdown-title">Nedtelling til skoleslutt · 11. juni 2027</span>
+          <span class="countdown-text">${pctDone} % av 10. klasse unnagjort</span>
+          <span class="countdown-sub">Trekker fra helger, juleferie, vinterferie, påske og røde dager</span>
+          <div class="cd-progress-wrap"><div class="cd-progress-bar" style="width:${pctDone}%"></div></div>
+        </div>
+        <div class="countdown-stats">
+          <div class="cd-pill"><span class="num" style="color:var(--accent);">${schoolDaysLeft}</span><span class="lbl">Skoledager</span></div>
+          <div class="cd-pill"><span class="num" style="color:var(--blue);">~${estRidesLeft}</span><span class="lbl">Taxiturer</span></div>
+          <div class="cd-pill"><span class="num">${calDaysLeft}</span><span class="lbl">Kalenderdager</span></div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PROGNOSE: TOPP 3 I PROSENT + TREFFSIKKERHET
+    // =========================================================================
+    function setDefaultForecastDay() {
+      const d = new Date();
+      const dow = d.getDay(); // 0 Sun, 1 Mon ... 6 Sat
+      // Next school day
+      const map = { 0: "Mandag", 1: "Tirsdag", 2: "Onsdag", 3: "Torsdag", 4: "Fredag", 5: "Mandag", 6: "Mandag" };
+      document.getElementById("forecastDaySelect").value = map[dow] || "Mandag";
+    }
+
+    function computeTop3Drivers(passenger, direction, targetDay, ridesSource, statusesSource) {
+      const sorted = [...ridesSource].sort((a, b) => b.date.localeCompare(a.date));
+      const allDrivers = Object.keys(statusesSource).filter(d => statusesSource[d] === "Aktiv");
+      if (!allDrivers.length) return [];
+
+      const slotRides = sorted.filter(r => r.passenger === passenger && r.direction === direction);
+      const daySlotRides = slotRides.filter(r => r.day === targetDay);
+      const recentDrivers = slotRides.slice(0, 3).map(r => r.driver);
+
+      const scored = allDrivers.map(drv => {
+        const totalInSlot = slotRides.filter(r => r.driver === drv).length;
+        const onThisDay = daySlotRides.filter(r => r.driver === drv).length;
+        let score = onThisDay * 3.0 + totalInSlot * 0.7;
+        const recIdx = recentDrivers.indexOf(drv);
+        if (recIdx === 0) score -= 4.5;
+        else if (recIdx === 1) score -= 2.2;
+        else if (recIdx === 2) score -= 1.0;
+        return { driver: drv, score, onThisDay, totalInSlot };
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      const top3 = scored.slice(0, 3);
+
+      // Softmax to clean percentages summing to 100%
+      const maxS = top3[0].score;
+      const exps = top3.map(item => Math.exp((item.score - maxS) * 0.45));
+      const sumExp = exps.reduce((a, b) => a + b, 0);
+      const pcts = exps.map(e => Math.round((e / sumExp) * 100));
+      const diff = 100 - pcts.reduce((a, b) => a + b, 0);
+      pcts[0] += diff;
+
+      return top3.map((item, idx) => {
+        const carObj = DRIVER_DEFAULT_CARS[item.driver];
+        let carText = carObj ? `${carObj.brand} (${carObj.plate})` : "Tesla";
+        return { driver: item.driver, pct: pcts[idx], car: carText };
+      });
+    }
+
+    function computeModelAccuracy() {
+      const chrono = [...appState.rides].sort((a, b) => a.date.localeCompare(b.date));
+      const allActive = {};
+      Object.keys(appState.statuses).forEach(d => allActive[d] = "Aktiv");
+      let totalEval = 0, top1Hits = 0, top3Hits = 0;
+
+      for (let i = 15; i < chrono.length; i++) {
+        const history = chrono.slice(0, i);
+        const actual = chrono[i];
+        const preds = computeTop3Drivers(actual.passenger, actual.direction, actual.day, history, allActive);
+        if (!preds.length) continue;
+        totalEval++;
+        if (preds[0].driver === actual.driver) top1Hits++;
+        if (preds.some(p => p.driver === actual.driver)) top3Hits++;
+      }
+
+      if (!totalEval) return { top1Pct: 0, top3Pct: 0, totalEval: 0 };
+      return {
+        top1Pct: Math.round((top1Hits / totalEval) * 100),
+        top3Pct: Math.round((top3Hits / totalEval) * 100),
+        totalEval
+      };
+    }
+
+    function renderPredictions() {
+      const targetDay = document.getElementById("forecastDaySelect").value;
+      document.getElementById("nextDayName").textContent = targetDay;
+
+      const acc = computeModelAccuracy();
+      document.getElementById("predictionAccuracyPill").textContent =
+        `Treff: ${acc.top3Pct}% topp 3 (${acc.top1Pct}% på 1. valg)`;
+
+      const slots = [
+        { passenger: "CasperVik", direction: "Til skolen", cls: "" },
+        { passenger: "CasperVik", direction: "Hjem igjen", cls: "" },
+        { passenger: "Frida", direction: "Til skolen", cls: "frida" },
+        { passenger: "Frida", direction: "Hjem igjen", cls: "frida" }
+      ];
+
+      document.getElementById("predictionsContainer").innerHTML = slots.map((s, sIdx) => {
+        const top3 = computeTop3Drivers(s.passenger, s.direction, targetDay, appState.rides, appState.statuses);
+        const leadCar = top3.length ? top3[0].car : "-";
+        const rowsHtml = top3.map((item, idx) => `
+          <div class="pred-row rank-${idx + 1}">
+            <span class="pred-rank">#${idx + 1}</span>
+            <span class="pred-drv-name"><span class="driver-link" onclick="openDriverModal('${escapeHtml(item.driver)}')">${escapeHtml(item.driver)}</span></span>
+            <div class="pred-bar-bg"><div class="pred-bar-fill" style="width:${item.pct}%"></div></div>
+            <span class="pred-pct">${item.pct}%</span>
+          </div>
+        `).join("");
+
+        return `
+          <div class="pred-item ${s.cls}" ${sIdx === 3 ? 'style="margin-bottom:0;"' : ''}>
+            <div class="pred-top">
+              <span class="pred-role">${s.passenger} · ${s.direction}</span>
+              <span class="pred-badge">${leadCar}</span>
+            </div>
+            <div class="pred-top3">${rowsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // TIPPEKONKURRANSE
+    // =========================================================================
+    function populateTipDriverDropdown() {
+      const sel = document.getElementById("tipDriver");
+      const currentVal = sel.value;
+      const drivers = Object.keys(appState.statuses).sort();
+      sel.innerHTML = drivers.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+      if (currentVal && drivers.includes(currentVal)) sel.value = currentVal;
+    }
+
+    function submitTip(e) {
+      e.preventDefault();
+      const passenger = document.getElementById("tipPassenger").value;
+      const direction = document.getElementById("tipDirection").value;
+      const date = document.getElementById("tipDate").value;
+      const driver = document.getElementById("tipDriver").value;
+
+      // Replace existing open tip by same user for same slot+date
+      appState.tips = appState.tips.filter(t => !(t.tipper === currentUser && t.passenger === passenger && t.direction === direction && t.date === date));
+      appState.tips.push({
+        id: "tip_" + Date.now(),
+        tipper: currentUser,
+        passenger,
+        direction,
+        date,
+        driver
+      });
+      saveState();
+      showToast(`Tips låst inn: ${driver} (${passenger}, ${direction} ${formatDateNO(date)})`);
+    }
+
+    function deleteTip(tipId) {
+      appState.tips = appState.tips.filter(t => t.id !== tipId);
+      saveState();
+      showToast("Tips fjernet.");
+    }
+
+    function settleTipsForRide(ride) {
+      let hits = [];
+      const remaining = [];
+      appState.tips.forEach(t => {
+        if (t.passenger === ride.passenger && t.direction === ride.direction && t.date === ride.date) {
+          const isHit = normalizeKey(t.driver) === normalizeKey(ride.driver);
+          appState.tipHistory.unshift({
+            id: t.id,
+            tipper: t.tipper,
+            passenger: t.passenger,
+            direction: t.direction,
+            date: t.date,
+            guessed: t.driver,
+            actual: ride.driver,
+            hit: isHit
+          });
+          if (isHit) hits.push(t.tipper);
+        } else {
+          remaining.push(t);
+        }
+      });
+      appState.tips = remaining;
+      // Keep last 40 settled tips in history
+      if (appState.tipHistory.length > 40) appState.tipHistory = appState.tipHistory.slice(0, 40);
+      return hits;
+    }
+
+    function renderTipping() {
+      populateTipDriverDropdown();
+      const cHist = appState.tipHistory.filter(h => h.tipper === "CasperVik");
+      const fHist = appState.tipHistory.filter(h => h.tipper === "Frida");
+      const cPts = cHist.filter(h => h.hit).length;
+      const fPts = fHist.filter(h => h.hit).length;
+      const cPct = cHist.length ? Math.round((cPts / cHist.length) * 100) : 0;
+      const fPct = fHist.length ? Math.round((fPts / fHist.length) * 100) : 0;
+
+      document.getElementById("tipScoreRow").innerHTML = `
+        <div class="tip-score-box ${cPts > fPts ? 'leader' : ''}">
+          <div><div class="tip-score-name" style="color:var(--accent);">CasperVik</div><div class="tip-score-sub">${cHist.length} tips · ${cPct}% treff</div></div>
+          <div class="tip-score-pts">${cPts} p</div>
+        </div>
+        <div class="tip-score-box ${fPts > cPts ? 'leader' : ''}">
+          <div><div class="tip-score-name" style="color:var(--blue);">Frida</div><div class="tip-score-sub">${fHist.length} tips · ${fPct}% treff</div></div>
+          <div class="tip-score-pts" style="color:var(--blue);">${fPts} p</div>
+        </div>
+      `;
+
+      let html = "";
+      if (appState.tips.length) {
+        html += `<div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-top:4px;">Aktive tips</div>`;
+        html += appState.tips.map(t => `
+          <div class="tip-chip">
+            <div>
+              <span class="tag ${t.tipper === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${t.tipper}</span>
+              tipper <strong>${escapeHtml(t.driver)}</strong>
+              <span style="color:var(--text-muted);">(${t.passenger} · ${t.direction} · ${formatDateNO(t.date)})</span>
+            </div>
+            ${t.tipper === currentUser ? `<button type="button" class="btn-danger" style="padding:3px 7px;" onclick="deleteTip('${t.id}')">Fjern</button>` : ''}
+          </div>
+        `).join("");
+      }
+
+      const recentSettled = appState.tipHistory.slice(0, 4);
+      if (recentSettled.length) {
+        html += `<div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-top:6px;">Siste avgjorte tips</div>`;
+        html += recentSettled.map(h => `
+          <div class="tip-chip">
+            <div>
+              <strong>${h.tipper}</strong> tippet ${escapeHtml(h.guessed)} (ble ${escapeHtml(h.actual)})
+              <span style="color:var(--text-muted);">· ${formatDateNO(h.date)}</span>
+            </div>
+            <span class="${h.hit ? 'tip-hit' : 'tip-miss'}">${h.hit ? '+1 poeng!' : 'Bom'}</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("activeTipsList").innerHTML = html || `<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">Ingen aktive tips ennå – legg inn det første over!</div>`;
+    }
+
+    // =========================================================================
+    // TØRKE-TELLER (SIDEN SIST)
+    // =========================================================================
+    function renderDroughtTracker() {
+      const filter = document.getElementById("droughtFilter").value;
+      const rides = filter === "ALL" ? appState.rides : appState.rides.filter(r => r.passenger === filter);
+      const uniqueDatesDesc = [...new Set(appState.rides.map(r => r.date))].sort((a, b) => b.localeCompare(a));
+      const activeDrivers = Object.keys(appState.statuses).filter(d => appState.statuses[d] === "Aktiv");
+
+      const rows = activeDrivers.map(drv => {
+        const drvRides = rides.filter(r => r.driver === drv).sort((a, b) => b.date.localeCompare(a.date));
+        if (!drvRides.length) {
+          return { driver: drv, daysSince: 999, lastDate: null };
+        }
+        const lastDate = drvRides[0].date;
+        const idx = uniqueDatesDesc.indexOf(lastDate);
+        return { driver: drv, daysSince: idx === -1 ? uniqueDatesDesc.length : idx, lastDate };
+      });
+
+      rows.sort((a, b) => b.daysSince - a.daysSince);
+
+      document.getElementById("droughtList").innerHTML = rows.map(row => {
+        let cls = "drought-low";
+        let label = row.daysSince === 0 ? "I dag / sist logget" : `${row.daysSince} skoledager siden`;
+        if (row.daysSince === 999) { cls = "drought-high"; label = "Aldri kjørt ennå"; }
+        else if (row.daysSince >= 7) cls = "drought-high";
+        else if (row.daysSince >= 3) cls = "drought-mid";
+
+        return `
+          <div class="drought-row">
+            <div>
+              <span class="driver-link" onclick="openDriverModal('${escapeHtml(row.driver)}')">${escapeHtml(row.driver)}</span>
+              <span style="font-size:12px; color:var(--text-muted); margin-left:6px;">${row.lastDate ? 'Sist: ' + formatDateNO(row.lastDate) : ''}</span>
+            </div>
+            <span class="drought-badge ${cls}">${label}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // KLIKKBARE SJÅFØRKORT (MODAL)
+    // =========================================================================
+    function openDriverModal(driverName) {
+      const rides = appState.rides.filter(r => r.driver === driverName).sort((a, b) => b.date.localeCompare(a.date));
+      const status = appState.statuses[driverName] || "Aktiv";
+      const casperCnt = rides.filter(r => r.passenger === "CasperVik").length;
+      const fridaCnt = rides.filter(r => r.passenger === "Frida").length;
+      const mornCnt = rides.filter(r => r.direction === "Til skolen").length;
+      const aftCnt = rides.filter(r => r.direction === "Hjem igjen").length;
+
+      const uniqueDatesDesc = [...new Set(appState.rides.map(r => r.date))].sort((a, b) => b.localeCompare(a));
+      const lastDate = rides.length ? rides[0].date : null;
+      const daysSince = lastDate ? uniqueDatesDesc.indexOf(lastDate) : null;
+
+      document.getElementById("dmStatusBadge").textContent = "Status: " + status;
+      document.getElementById("dmName").textContent = driverName;
+      document.getElementById("dmSub").textContent = lastDate
+        ? `Sist sett ${formatDateNO(lastDate)} (${daysSince === 0 ? 'siste skoledag' : daysSince + ' skoledager siden'})`
+        : "Ingen registrerte turer ennå";
+
+      document.getElementById("dmStatsGrid").innerHTML = `
+        <div class="modal-stat"><span class="num">${rides.length}</span><span class="lbl">Turer totalt</span></div>
+        <div class="modal-stat"><span class="num" style="color:var(--accent);">${casperCnt} / <span style="color:var(--blue);">${fridaCnt}</span></span><span class="lbl">Casper / Frida</span></div>
+        <div class="modal-stat"><span class="num">${mornCnt} / ${aftCnt}</span><span class="lbl">Til / Hjem</span></div>
+      `;
+
+      // Cars driven
+      const carMap = {};
+      rides.forEach(r => {
+        const key = r.plate ? `${r.brand || 'Bil'} · ${r.plate} (${r.taxinr || '-'})` : (r.brand || "Ukjent bil");
+        carMap[key] = (carMap[key] || 0) + 1;
+      });
+      const sortedCars = Object.entries(carMap).sort((a, b) => b[1] - a[1]);
+      document.getElementById("dmCarsList").innerHTML = sortedCars.length
+        ? sortedCars.map(([car, cnt]) => `<div class="drought-row" style="margin-bottom:6px;"><span>${escapeHtml(car)}</span><strong>${cnt} tur${cnt===1?'':'er'}</strong></div>`).join("")
+        : `<p style="font-size:13px; color:var(--text-muted);">Ingen biler registrert.</p>`;
+
+      // Weekdays
+      const dayOrder = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag"];
+      const dayMap = {};
+      rides.forEach(r => { dayMap[r.day] = (dayMap[r.day] || 0) + 1; });
+      const maxDay = Math.max(1, ...Object.values(dayMap));
+      document.getElementById("dmDaysList").innerHTML = dayOrder.map(d => {
+        const c = dayMap[d] || 0;
+        return `<div class="bar-row"><div class="bar-name" style="width:72px;">${d}</div><div class="bar-track"><div class="bar-fill" style="width:${(c/maxDay)*100}%"></div></div><div class="bar-count">${c}</div></div>`;
+      }).join("");
+
+      // Quotes / Notes
+      const notes = rides.filter(r => r.note && r.note.trim());
+      document.getElementById("dmQuotesList").innerHTML = notes.length
+        ? notes.map(r => `<div class="quote-item">«${escapeHtml(r.note)}»<div class="quote-meta">${formatDateNO(r.date)} · ${r.passenger} (${r.direction})</div></div>`).join("")
+        : `<p style="font-size:13px; color:var(--text-muted);">Ingen gullkorn registrert på denne sjåføren ennå.</p>`;
+
+      document.getElementById("driverModal").classList.add("open");
+    }
+
+    function closeDriverModal() {
+      document.getElementById("driverModal").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeDriverModal();
+    });
+
+    // =========================================================================
+    // OVERVIEW, STATUS & RECENT RIDES
+    // =========================================================================
     function renderOverview() {
+      renderCountdown();
       const rides = appState.rides;
       const uniqueDates = new Set(rides.map(r => r.date)).size;
       const casperRides = rides.filter(r => r.passenger === "CasperVik").length;
@@ -714,6 +1373,8 @@
       `;
       renderDriverStatuses();
       renderPredictions();
+      renderTipping();
+      renderDroughtTracker();
       renderRecentRides();
     }
 
@@ -724,8 +1385,11 @@
         const car = DRIVER_DEFAULT_CARS[drv] ? `${DRIVER_DEFAULT_CARS[drv].brand} (${DRIVER_DEFAULT_CARS[drv].plate})` : "Varierer bil";
         return `
           <div class="status-row">
-            <div class="status-info"><strong>${drv}</strong><span>${car}</span></div>
-            <select class="status-select" onchange="updateDriverStatus('${drv}', this.value)">
+            <div class="status-info">
+              <strong><span class="driver-link" onclick="openDriverModal('${escapeHtml(drv)}')">${escapeHtml(drv)}</span></strong>
+              <span>${car}</span>
+            </div>
+            <select class="status-select" onchange="updateDriverStatus('${escapeHtml(drv)}', this.value)">
               <option value="Aktiv" ${st === "Aktiv" ? "selected" : ""}>Aktiv</option>
               <option value="Ferie" ${st === "Ferie" ? "selected" : ""}>Ferie</option>
               <option value="Syk" ${st === "Syk" ? "selected" : ""}>Syk / Borte</option>
@@ -741,65 +1405,23 @@
       showToast(`${driver} er nå satt til: ${status}`);
     }
 
-    function computeBestDriver(passenger, direction, targetDay) {
-      const sorted = [...appState.rides].sort((a, b) => b.date.localeCompare(a.date));
-      const allDrivers = Object.keys(appState.statuses).filter(d => appState.statuses[d] === "Aktiv");
-      const slotRides = sorted.filter(r => r.passenger === passenger && r.direction === direction);
-      const daySlotRides = slotRides.filter(r => r.day === targetDay);
-      const recentDrivers = slotRides.slice(0, 3).map(r => r.driver);
-
-      let bestDriver = "Torbjørn", bestScore = -999, reason = "";
-      allDrivers.forEach(drv => {
-        const totalInSlot = slotRides.filter(r => r.driver === drv).length;
-        const onThisDay = daySlotRides.filter(r => r.driver === drv).length;
-        let score = onThisDay * 3.0 + totalInSlot * 0.7;
-        const recIdx = recentDrivers.indexOf(drv);
-        if (recIdx === 0) score -= 4.5;
-        else if (recIdx === 1) score -= 2.2;
-        else if (recIdx === 2) score -= 1.0;
-
-        if (score > bestScore) {
-          bestScore = score; bestDriver = drv;
-          if (onThisDay >= 2 && recIdx !== 0) reason = `Har tatt ${onThisDay} av ${daySlotRides.length} registrerte ${targetDay.toLowerCase()}er og står fint til i rulleringen.`;
-          else if (recIdx === -1 && totalInSlot >= 2) reason = `Har ikke kjørt denne ruten de siste dagene og står langt fremme i rulleringen (${totalInSlot} turer tidligere).`;
-          else reason = `Mest sannsynlig ut fra ukedagsmønster og rullering blant aktive sjåfører.`;
-        }
-      });
-
-      const carObj = DRIVER_DEFAULT_CARS[bestDriver];
-      let carText = carObj ? `${carObj.brand} (${carObj.plate})` : "Tesla";
-      if (appState.statuses["Margit"] !== "Aktiv" && (bestDriver === "Torgeir" || bestDriver === "Elin")) carText += " (kan også bruke Margits TE 45)";
-      return { driver: bestDriver, car: carText, reason };
-    }
-
-    function renderPredictions() {
-      const targetDay = document.getElementById("forecastDaySelect").value;
-      document.getElementById("nextDayName").textContent = targetDay;
-      const cMorn = computeBestDriver("CasperVik", "Til skolen", targetDay);
-      const cAft = computeBestDriver("CasperVik", "Hjem igjen", targetDay);
-      const fMorn = computeBestDriver("Frida", "Til skolen", targetDay);
-      const fAft = computeBestDriver("Frida", "Hjem igjen", targetDay);
-
-      document.getElementById("predictionsContainer").innerHTML = `
-        <div class="pred-item"><div class="pred-top"><span class="pred-role">CasperVik · Til skolen</span><span class="pred-badge">${cMorn.car}</span></div><div class="pred-driver">${cMorn.driver}</div><div class="pred-reason">${cMorn.reason}</div></div>
-        <div class="pred-item"><div class="pred-top"><span class="pred-role">CasperVik · Hjem igjen</span><span class="pred-badge">${cAft.car}</span></div><div class="pred-driver">${cAft.driver}</div><div class="pred-reason">${cAft.reason}</div></div>
-        <div class="pred-item frida"><div class="pred-top"><span class="pred-role">Frida · Til skolen</span><span class="pred-badge">${fMorn.car}</span></div><div class="pred-driver">${fMorn.driver}</div><div class="pred-reason">${fMorn.reason}</div></div>
-        <div class="pred-item frida" style="margin-bottom:0;"><div class="pred-top"><span class="pred-role">Frida · Hjem igjen</span><span class="pred-badge">${fAft.car}</span></div><div class="pred-driver">${fAft.driver}</div><div class="pred-reason">${fAft.reason}</div></div>
-      `;
-    }
-
     function renderRecentRides() {
       const sorted = [...appState.rides].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
       document.getElementById("recentRidesBody").innerHTML = sorted.map(r => `
         <tr>
           <td>${formatDateNO(r.date)}</td><td>${r.day}</td>
           <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${r.passenger}</span></td>
-          <td>${r.direction}</td><td><strong>${r.driver}</strong></td>
-          <td>${r.brand || '-'}</td><td>${r.taxinr || '-'}</td><td>${r.plate || '-'}</td>
+          <td>${r.direction}</td>
+          <td><span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span></td>
+          <td>${escapeHtml(r.brand) || '-'}</td><td>${escapeHtml(r.taxinr) || '-'}</td><td>${escapeHtml(r.plate) || '-'}</td>
+          <td class="note-cell">${r.note ? '«' + escapeHtml(r.note) + '»' : '-'}</td>
         </tr>
       `).join("");
     }
 
+    // =========================================================================
+    // BINGO
+    // =========================================================================
     const WIN_LINES = [
       [0,1,2,3,4], [5,6,7,8,9], [10,11,12,13,14], [15,16,17,18,19], [20,21,22,23,24],
       [0,5,10,15,20], [1,6,11,16,21], [2,7,12,17,22], [3,8,13,18,23], [4,9,14,19,24],
@@ -857,7 +1479,7 @@
         const board = appState.bingo.boards[u], checked = appState.bingo.checked[u];
         const ev = u === "CasperVik" ? cEval : fEval;
         const cellsHtml = board.map((label, idx) => `
-          <div class="bingo-cell ${checked[idx] ? 'checked' : ''} ${ev.winningCells.has(idx) ? 'bingo-line' : ''}" onclick="toggleBingoCell('${u}', ${idx})">${label}</div>
+          <div class="bingo-cell ${checked[idx] ? 'checked' : ''} ${ev.winningCells.has(idx) ? 'bingo-line' : ''}" onclick="toggleBingoCell('${u}', ${idx})">${escapeHtml(label)}</div>
         `).join("");
         return `
           <div class="bingo-card-wrap">
@@ -869,8 +1491,13 @@
       }).join("");
     }
 
+    // =========================================================================
+    // TURLOGG & REDIGER
+    // =========================================================================
     function setDefaultFormDate() {
-      document.getElementById("fDate").value = new Date().toISOString().slice(0, 10);
+      const todayIso = new Date().toISOString().slice(0, 10);
+      document.getElementById("fDate").value = todayIso;
+      document.getElementById("tipDate").value = todayIso;
       autoFillDayFromDate();
     }
 
@@ -903,8 +1530,15 @@
         driver: document.getElementById("fDriver").value.trim(),
         brand: document.getElementById("fBrand").value.trim(),
         taxinr: document.getElementById("fTaxinr").value.trim(),
-        plate: document.getElementById("fPlate").value.trim()
+        plate: document.getElementById("fPlate").value.trim(),
+        note: document.getElementById("fNote").value.trim()
       };
+
+      // Auto-register any new driver in statuses
+      if (rideObj.driver && !appState.statuses[rideObj.driver]) {
+        appState.statuses[rideObj.driver] = "Aktiv";
+      }
+
       if (editId) {
         const idx = appState.rides.findIndex(r => r.id === editId);
         if (idx !== -1) appState.rides[idx] = rideObj;
@@ -912,11 +1546,17 @@
         cancelEdit();
       } else {
         appState.rides.push(rideObj);
-        showToast("Ny tur lagret!");
+        const tipWinners = settleTipsForRide(rideObj);
+        if (tipWinners.length) {
+          showToast(`Ny tur lagret! Tippetreff til: ${tipWinners.join(" & ")} (+1 poeng)!`);
+        } else {
+          showToast("Ny tur lagret!");
+        }
         document.getElementById("fDriver").value = "";
         document.getElementById("fBrand").value = "";
         document.getElementById("fTaxinr").value = "";
         document.getElementById("fPlate").value = "";
+        document.getElementById("fNote").value = "";
       }
       saveState();
     }
@@ -933,6 +1573,7 @@
       document.getElementById("fBrand").value = r.brand;
       document.getElementById("fTaxinr").value = r.taxinr;
       document.getElementById("fPlate").value = r.plate;
+      document.getElementById("fNote").value = r.note || "";
       document.getElementById("formCardTitle").textContent = "Rediger registrert tur";
       document.getElementById("saveRideBtn").textContent = "Oppdater tur";
       document.getElementById("cancelEditBtn").style.display = "inline-block";
@@ -948,6 +1589,7 @@
       document.getElementById("fBrand").value = "";
       document.getElementById("fTaxinr").value = "";
       document.getElementById("fPlate").value = "";
+      document.getElementById("fNote").value = "";
     }
 
     function deleteRide(id) {
@@ -962,7 +1604,7 @@
       const q = document.getElementById("filterSearch").value.trim().toLowerCase();
       const filtered = [...appState.rides].sort((a, b) => b.date.localeCompare(a.date)).filter(r => {
         if (passFilter !== "ALL" && r.passenger !== passFilter) return false;
-        if (q && !`${r.driver} ${r.brand} ${r.taxinr} ${r.plate} ${r.day}`.toLowerCase().includes(q)) return false;
+        if (q && !`${r.driver} ${r.brand} ${r.taxinr} ${r.plate} ${r.day} ${r.note || ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
       document.getElementById("filteredCount").textContent = filtered.length;
@@ -970,8 +1612,10 @@
         <tr>
           <td>${formatDateNO(r.date)}</td><td>${r.day}</td>
           <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${r.passenger}</span></td>
-          <td>${r.direction}</td><td><strong>${r.driver}</strong></td>
-          <td>${r.brand || '-'}</td><td>${r.taxinr || '-'}</td><td>${r.plate || '-'}</td>
+          <td>${r.direction}</td>
+          <td><span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span></td>
+          <td>${escapeHtml(r.brand) || '-'}</td><td>${escapeHtml(r.taxinr) || '-'}</td><td>${escapeHtml(r.plate) || '-'}</td>
+          <td class="note-cell">${r.note ? '«' + escapeHtml(r.note) + '»' : '-'}</td>
           <td>
             <button class="btn-secondary" style="padding:4px 8px; font-size:12px;" onclick="editRide('${r.id}')">Rediger</button>
             <button class="btn-danger" onclick="deleteRide('${r.id}')">Slett</button>
@@ -980,24 +1624,106 @@
       `).join("");
     }
 
+    // =========================================================================
+    // STATISTIKK, REKORDER & HALL OF FAME
+    // =========================================================================
     function renderStats() {
+      const rides = appState.rides;
       const driverCounts = {}, carCounts = {};
-      appState.rides.forEach(r => {
+      rides.forEach(r => {
         driverCounts[r.driver] = (driverCounts[r.driver] || 0) + 1;
         const carKey = r.plate ? `${r.plate} (${r.brand})` : `${r.brand} (uten skilt)`;
         carCounts[carKey] = (carCounts[carKey] || 0) + 1;
       });
+
       const sortedDrivers = Object.entries(driverCounts).sort((a, b) => b[1] - a[1]);
       const maxDrv = sortedDrivers.length ? sortedDrivers[0][1] : 1;
       document.getElementById("driverChartContainer").innerHTML = sortedDrivers.map(([name, cnt]) => `
-        <div class="bar-row"><div class="bar-name">${name}</div><div class="bar-track"><div class="bar-fill" style="width:${(cnt / maxDrv) * 100}%"></div></div><div class="bar-count">${cnt}</div></div>
+        <div class="bar-row">
+          <div class="bar-name"><span class="driver-link" onclick="openDriverModal('${escapeHtml(name)}')">${escapeHtml(name)}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(cnt / maxDrv) * 100}%"></div></div>
+          <div class="bar-count">${cnt}</div>
+        </div>
       `).join("");
 
       const sortedCars = Object.entries(carCounts).sort((a, b) => b[1] - a[1]);
       const maxCar = sortedCars.length ? sortedCars[0][1] : 1;
       document.getElementById("carChartContainer").innerHTML = sortedCars.map(([label, cnt]) => `
-        <div class="bar-row"><div class="bar-name" style="width:145px;">${label}</div><div class="bar-track"><div class="bar-fill blue" style="width:${(cnt / maxCar) * 100}%"></div></div><div class="bar-count">${cnt}</div></div>
+        <div class="bar-row"><div class="bar-name" style="width:145px;">${escapeHtml(label)}</div><div class="bar-track"><div class="bar-fill blue" style="width:${(cnt / maxCar) * 100}%"></div></div><div class="bar-count">${cnt}</div></div>
       `).join("");
+
+      // Hall of Fame calculations
+      // 1) Longest streak of same driver for a passenger
+      let bestStreak = { len: 0, driver: "-", passenger: "-" };
+      ["CasperVik", "Frida"].forEach(p => {
+        const pRides = rides.filter(r => r.passenger === p).sort((a, b) => a.date.localeCompare(b.date) || (a.direction === "Til skolen" ? -1 : 1));
+        let curDrv = "", curLen = 0;
+        pRides.forEach(r => {
+          if (r.driver === curDrv) curLen++;
+          else { curDrv = r.driver; curLen = 1; }
+          if (curLen > bestStreak.len) bestStreak = { len: curLen, driver: curDrv, passenger: p };
+        });
+      });
+
+      // 2) Rarest driver & rarest car (excluding blank plate)
+      const rarestDrv = sortedDrivers.length ? sortedDrivers[sortedDrivers.length - 1] : ["-", 0];
+      const validCars = sortedCars.filter(([k]) => !k.includes("uten skilt"));
+      const rarestCar = validCars.length ? validCars[validCars.length - 1] : ["-", 0];
+
+      // 3) Most unique drivers
+      const casperUnique = new Set(rides.filter(r => r.passenger === "CasperVik").map(r => r.driver)).size;
+      const fridaUnique = new Set(rides.filter(r => r.passenger === "Frida").map(r => r.driver)).size;
+      const uniqueWinner = casperUnique > fridaUnique ? `CasperVik (${casperUnique})` : (fridaUnique > casperUnique ? `Frida (${fridaUnique})` : `Uavgjort (${casperUnique})`);
+
+      // 4) Top driver & top car
+      const topDrv = sortedDrivers.length ? sortedDrivers[0] : ["-", 0];
+      const topCar = validCars.length ? validCars[0] : ["-", 0];
+
+      document.getElementById("hallOfFameGrid").innerHTML = `
+        <div class="hof-card">
+          <span class="hof-kicker">Lengste rekke på rad</span>
+          <span class="hof-main">${bestStreak.len} ganger · <span class="driver-link" onclick="openDriverModal('${escapeHtml(bestStreak.driver)}')">${escapeHtml(bestStreak.driver)}</span></span>
+          <span class="hof-sub">Passasjer: ${bestStreak.passenger}</span>
+        </div>
+        <div class="hof-card">
+          <span class="hof-kicker">Flest ulike sjåfører</span>
+          <span class="hof-main">${uniqueWinner}</span>
+          <span class="hof-sub">CasperVik: ${casperUnique} · Frida: ${fridaUnique}</span>
+        </div>
+        <div class="hof-card">
+          <span class="hof-kicker">Sjeldneste sjåfør</span>
+          <span class="hof-main"><span class="driver-link" onclick="openDriverModal('${escapeHtml(rarestDrv[0])}')">${escapeHtml(rarestDrv[0])}</span></span>
+          <span class="hof-sub">Kun ${rarestDrv[1]} registrert${rarestDrv[1]===1?'':'e'} tur${rarestDrv[1]===1?'':'er'}</span>
+        </div>
+        <div class="hof-card">
+          <span class="hof-kicker">Sjeldneste bil</span>
+          <span class="hof-main">${escapeHtml(rarestCar[0])}</span>
+          <span class="hof-sub">${rarestCar[1]} turer totalt</span>
+        </div>
+        <div class="hof-card">
+          <span class="hof-kicker">Mest kjørte sjåfør</span>
+          <span class="hof-main"><span class="driver-link" onclick="openDriverModal('${escapeHtml(topDrv[0])}')">${escapeHtml(topDrv[0])}</span></span>
+          <span class="hof-sub">${topDrv[1]} turer totalt</span>
+        </div>
+        <div class="hof-card">
+          <span class="hof-kicker">Mest brukte bil</span>
+          <span class="hof-main">${escapeHtml(topCar[0])}</span>
+          <span class="hof-sub">${topCar[1]} turer totalt</span>
+        </div>
+      `;
+
+      // Quotes wall
+      const allNotes = [...rides].filter(r => r.note && r.note.trim()).sort((a, b) => b.date.localeCompare(a.date));
+      document.getElementById("quotesWallContainer").innerHTML = allNotes.length
+        ? allNotes.slice(0, 12).map(r => `
+            <div class="quote-item">
+              «${escapeHtml(r.note)}»
+              <div class="quote-meta">
+                ${formatDateNO(r.date)} · <span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span> · ${r.passenger} (${r.direction})
+              </div>
+            </div>
+          `).join("")
+        : `<p style="font-size:13px; color:var(--text-muted);">Ingen gullkorn eller turnotater er lagt inn ennå. Legg til et notat neste gang dere logger en tur!</p>`;
     }
 
     function renderAll() { renderOverview(); renderBingo(); renderLogTable(); renderStats(); }
