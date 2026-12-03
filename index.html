@@ -616,17 +616,11 @@
           <input type="hidden" id="editRideId" value="" />
           <div>
             <label style="display:block; font-size:12px; color:var(--text-muted); margin-bottom:4px;">Dato</label>
-            <input type="date" id="fDate" required onchange="autoFillDayFromDate()" />
+            <input type="date" id="fDate" required oninput="autoFillDayFromDate()" onchange="autoFillDayFromDate()" />
           </div>
           <div>
-            <label style="display:block; font-size:12px; color:var(--text-muted); margin-bottom:4px;">Ukedag</label>
-            <select id="fDay" required>
-              <option value="Mandag">Mandag</option>
-              <option value="Tirsdag">Tirsdag</option>
-              <option value="Onsdag">Onsdag</option>
-              <option value="Torsdag">Torsdag</option>
-              <option value="Fredag">Fredag</option>
-            </select>
+            <label style="display:block; font-size:12px; color:var(--text-muted); margin-bottom:4px;">Ukedag (automatisk)</label>
+            <input type="text" id="fDay" readonly style="opacity:0.8; cursor:not-allowed;" />
           </div>
           <div>
             <label style="display:block; font-size:12px; color:var(--text-muted); margin-bottom:4px;">Hvem kjørte</label>
@@ -876,7 +870,7 @@
       const def = getDefaultState();
       if (!st || typeof st !== "object") return def;
       if (!Array.isArray(st.rides)) st.rides = def.rides;
-      st.rides.forEach(r => { if (typeof r.note !== "string") r.note = ""; });
+      st.rides.forEach(r => { if (typeof r.note !== "string") r.note = ""; if (r.date) { const dName = getDayFromDate(r.date); if (dName) r.day = dName; } });
       if (!st.statuses || typeof st.statuses !== "object") st.statuses = def.statuses;
       if (!st.bingo || !st.bingo.boards || !st.bingo.checked) st.bingo = def.bingo;
       if (!Array.isArray(st.tips)) st.tips = [];
@@ -1056,6 +1050,30 @@
       if (!iso) return "";
       const parts = iso.split("-");
       return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : iso;
+    }
+
+    function getDayFromDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso + "T12:00:00");
+      if (isNaN(d.getTime())) return "";
+      return ["Søndag", "Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag"][d.getDay()];
+    }
+
+    // Rekkefølge i virkeligheten (fra bunn til topp i tabellen):
+    // 0: Frida Til skolen, 1: Casper Til skolen, 2: Casper Hjem igjen, 3: Frida Hjem igjen
+    function getRideSlotOrder(r) {
+      const isFrida = r.passenger === "Frida";
+      const isToSchool = r.direction === "Til skolen";
+      if (isFrida && isToSchool) return 0;
+      if (!isFrida && isToSchool) return 1;
+      if (!isFrida && !isToSchool) return 2;
+      return 3;
+    }
+
+    function compareRidesDesc(a, b) {
+      const dateCmp = (b.date || "").localeCompare(a.date || "");
+      if (dateCmp !== 0) return dateCmp;
+      return getRideSlotOrder(b) - getRideSlotOrder(a);
     }
 
     function showToast(msg) {
@@ -1533,10 +1551,10 @@
     }
 
     function renderRecentRides() {
-      const sorted = [...appState.rides].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+      const sorted = [...appState.rides].sort(compareRidesDesc).slice(0, 6);
       document.getElementById("recentRidesBody").innerHTML = sorted.map(r => `
         <tr>
-          <td>${formatDateNO(r.date)}</td><td>${r.day}</td>
+          <td>${formatDateNO(r.date)}</td><td>${getDayFromDate(r.date) || r.day}</td>
           <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${displayName(r.passenger)}</span></td>
           <td>${r.direction}</td>
           <td><span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span></td>
@@ -1789,10 +1807,7 @@
 
     function autoFillDayFromDate() {
       const val = document.getElementById("fDate").value;
-      if (!val) return;
-      const d = new Date(val + "T12:00:00");
-      const name = ["Søndag", "Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag"][d.getDay()];
-      if (["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag"].includes(name)) document.getElementById("fDay").value = name;
+      document.getElementById("fDay").value = val ? getDayFromDate(val) : "";
     }
 
     function autoFillCarForDriver() {
@@ -1810,7 +1825,7 @@
       const rideObj = {
         id: editId || ("r_" + Date.now()),
         date: document.getElementById("fDate").value,
-        day: document.getElementById("fDay").value,
+        day: getDayFromDate(document.getElementById("fDate").value) || document.getElementById("fDay").value,
         passenger: document.getElementById("fPassenger").value,
         direction: document.getElementById("fDirection").value,
         driver: document.getElementById("fDriver").value.trim(),
@@ -1852,7 +1867,7 @@
       if (!r) return;
       document.getElementById("editRideId").value = r.id;
       document.getElementById("fDate").value = r.date;
-      document.getElementById("fDay").value = r.day;
+      document.getElementById("fDay").value = getDayFromDate(r.date) || r.day;
       document.getElementById("fPassenger").value = r.passenger;
       document.getElementById("fDirection").value = r.direction;
       document.getElementById("fDriver").value = r.driver;
@@ -1888,7 +1903,7 @@
     function renderLogTable() {
       const passFilter = document.getElementById("filterPassenger").value;
       const q = document.getElementById("filterSearch").value.trim().toLowerCase();
-      const filtered = [...appState.rides].sort((a, b) => b.date.localeCompare(a.date)).filter(r => {
+      const filtered = [...appState.rides].sort(compareRidesDesc).filter(r => {
         if (passFilter !== "ALL" && r.passenger !== passFilter) return false;
         if (q && !`${r.driver} ${r.brand} ${r.taxinr} ${r.plate} ${r.day} ${r.note || ''}`.toLowerCase().includes(q)) return false;
         return true;
@@ -1896,7 +1911,7 @@
       document.getElementById("filteredCount").textContent = filtered.length;
       document.getElementById("fullLogBody").innerHTML = filtered.map(r => `
         <tr>
-          <td>${formatDateNO(r.date)}</td><td>${r.day}</td>
+          <td>${formatDateNO(r.date)}</td><td>${getDayFromDate(r.date) || r.day}</td>
           <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${displayName(r.passenger)}</span></td>
           <td>${r.direction}</td>
           <td><span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span></td>
