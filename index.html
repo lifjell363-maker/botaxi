@@ -39,9 +39,11 @@
     body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
 
     .login-wrapper {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      padding: 20px; background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      position: fixed; inset: 0; z-index: 1500;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(2, 6, 23, 0.84); backdrop-filter: blur(6px);
     }
+    .login-wrapper.open { display: flex; }
     .login-card {
       width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 32px; box-shadow: var(--shadow);
@@ -90,7 +92,7 @@
       padding: 9px 12px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 14px; display: none;
     }
 
-    .app-container { display: none; max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
+    .app-container { display: block; max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -284,6 +286,10 @@
       cursor: pointer; user-select: none; transition: all 0.14s ease; position: relative; word-break: break-word;
     }
     .bingo-cell:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .bingo-cell.readonly { cursor: default; }
+    .bingo-cell.readonly:hover { border-color: var(--border); transform: none; }
+    .bingo-cell.readonly.checked:hover { border-color: var(--green); }
+    .bingo-cell.readonly.bingo-line:hover { border-color: var(--accent); }
     .bingo-cell.checked { background: var(--green-soft); border-color: var(--green); color: #dcfce7; font-weight: 700; }
     .bingo-cell.checked::after {
       content: "X"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -422,8 +428,8 @@
 </head>
 <body>
 
-  <!-- LOGIN VIEW -->
-  <div id="loginView" class="login-wrapper">
+  <!-- LOGIN VIEW (MODAL) -->
+  <div id="loginView" class="login-wrapper" onclick="if(event.target === this) closeLoginModal()">
     <div class="login-card">
       <div class="brand-badge">Bø Taxi! Portal</div>
       <h1>Velkommen tilbake</h1>
@@ -441,6 +447,7 @@
         </div>
         <div id="loginError" class="error-msg">Feil passord for valgt profil. Prøv igjen.</div>
         <button type="submit" class="btn-primary">Logg inn</button>
+        <button type="button" class="btn-secondary" style="width:100%; margin-top:10px;" onclick="closeLoginModal()">Tilbake til bingovisning</button>
       </form>
     </div>
   </div>
@@ -456,16 +463,17 @@
         </div>
       </div>
       <div class="topbar-right">
-        <span class="sync-pill" id="syncStatusPill">Lokal modus</span>
-        <span class="user-pill" id="activeUserLabel">Innlogget: Casper</span>
-        <button type="button" class="btn-secondary" onclick="logout()">Logg ut</button>
+        <span class="sync-pill" id="syncStatusPill">Laster...</span>
+        <span class="user-pill" id="activeUserLabel" style="display:none;">Innlogget: Casper</span>
+        <button type="button" id="loginOpenBtn" class="btn-primary" style="width:auto; padding:8px 16px; font-size:13px;" onclick="openLoginModal()">Logg inn</button>
+        <button type="button" id="logoutBtn" class="btn-secondary" style="display:none;" onclick="logout()">Logg ut</button>
       </div>
     </header>
 
     <!-- NEDTELLING TIL SKOLESLUTT -->
     <div class="countdown-banner" id="countdownBanner"></div>
 
-    <nav class="nav-tabs">
+    <nav class="nav-tabs" id="mainNavTabs" style="display:none;">
       <button class="tab-btn active" onclick="switchTab('oversikt', this)">Oversikt &amp; Neste tur</button>
       <button class="tab-btn" onclick="switchTab('bingo', this)">Bø Taxi! BINGO</button>
       <button class="tab-btn" onclick="switchTab('logg', this)">Turlogg &amp; Rediger</button>
@@ -473,7 +481,7 @@
     </nav>
 
     <!-- TAB 1: OVERSIKT -->
-    <section id="tab-oversikt" class="tab-panel active">
+    <section id="tab-oversikt" class="tab-panel">
       <div class="grid-4" id="kpiRow"></div>
 
       <div class="grid-2">
@@ -588,11 +596,11 @@
     </section>
 
     <!-- TAB 2: BINGO -->
-    <section id="tab-bingo" class="tab-panel">
+    <section id="tab-bingo" class="tab-panel active">
       <div id="bingoBanner" class="bingo-banner"></div>
       <div class="bingo-scorebar" id="bingoScorebar"></div>
-      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
-        Trykk på en rute for å krysse av eller fjerne kryss manuelt. Begge brettene er satt opp nøyaktig likt som originalarkene deres.
+      <p id="bingoHintText" style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+        Offentlig visning av Bø Taxi! BINGO. Logg inn for å krysse av ruter eller se turloggen.
       </p>
       <div class="bingo-boards-grid" id="bingoBoardsGrid"></div>
     </section>
@@ -911,7 +919,7 @@
             renderAll();
           }
           setSyncPill("Synkronisert", "online");
-        } else {
+        } else if (currentUser) {
           await pushToCloud();
         }
       } catch (err) {
@@ -952,7 +960,7 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && currentUser) pullFromCloud(true);
+      if (document.visibilityState === "visible") pullFromCloud(true);
     });
 
     function saveState() {
@@ -970,6 +978,17 @@
       document.getElementById("loginPass").focus();
     }
 
+    function openLoginModal() {
+      document.getElementById("loginError").style.display = "none";
+      document.getElementById("loginPass").value = "";
+      document.getElementById("loginView").classList.add("open");
+      setTimeout(() => document.getElementById("loginPass").focus(), 50);
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginView").classList.remove("open");
+    }
+
     function handleLogin(e) {
       e.preventDefault();
       const pass = document.getElementById("loginPass").value.trim();
@@ -978,35 +997,52 @@
         sessionStorage.setItem("bo_taxi_logged_in", currentUser);
         document.getElementById("loginError").style.display = "none";
         document.getElementById("loginPass").value = "";
-        enterApp();
+        closeLoginModal();
+        applyAuthUI(true);
       } else {
         document.getElementById("loginError").style.display = "block";
       }
     }
 
-    function enterApp() {
-      document.getElementById("loginView").style.display = "none";
-      document.getElementById("appView").style.display = "block";
-      document.getElementById("activeUserLabel").textContent = "Innlogget: " + displayName(currentUser);
-      document.getElementById("fPassenger").value = currentUser;
-      document.getElementById("tipPassenger").value = currentUser;
-      setDefaultFormDate();
-      setDefaultForecastDay();
+    function applyAuthUI(switchToOverview = false) {
+      const isLoggedIn = Boolean(currentUser);
+      document.getElementById("mainNavTabs").style.display = isLoggedIn ? "flex" : "none";
+      document.getElementById("activeUserLabel").style.display = isLoggedIn ? "inline-block" : "none";
+      document.getElementById("logoutBtn").style.display = isLoggedIn ? "inline-block" : "none";
+      document.getElementById("loginOpenBtn").style.display = isLoggedIn ? "none" : "inline-block";
+
+      if (isLoggedIn) {
+        document.getElementById("activeUserLabel").textContent = "Innlogget: " + displayName(currentUser);
+        document.getElementById("fPassenger").value = currentUser;
+        document.getElementById("tipPassenger").value = currentUser;
+        setDefaultFormDate();
+        setDefaultForecastDay();
+        if (switchToOverview) {
+          switchTab("oversikt", document.querySelectorAll(".tab-btn")[0]);
+        }
+      } else {
+        document.getElementById("subtitleStats").textContent = "Offentlig bingovisning · Live stilling";
+        switchTab("bingo", document.querySelectorAll(".tab-btn")[1]);
+      }
       renderAll();
-      startCloudSync();
     }
 
     function logout() {
       currentUser = null;
-      if (pollTimer) clearInterval(pollTimer);
       sessionStorage.removeItem("bo_taxi_logged_in");
-      document.getElementById("appView").style.display = "none";
-      document.getElementById("loginView").style.display = "flex";
+      applyAuthUI(false);
+      showToast("Logget ut – tilbake til offentlig bingovisning.");
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       const sessUser = sessionStorage.getItem("bo_taxi_logged_in");
-      if (sessUser && USERS[sessUser]) { currentUser = sessUser; enterApp(); }
+      if (sessUser && USERS[sessUser]) {
+        currentUser = sessUser;
+        applyAuthUI(true);
+      } else {
+        applyAuthUI(false);
+      }
+      startCloudSync();
     });
 
     function switchTab(tabId, btnEl) {
@@ -1442,7 +1478,7 @@
     }
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") { closeDriverModal(); closeCelebration(); }
+      if (e.key === "Escape") { closeDriverModal(); closeCelebration(); closeLoginModal(); }
     });
 
     // =========================================================================
@@ -1540,6 +1576,10 @@
     }
 
     function toggleBingoCell(userKey, idx) {
+      if (!currentUser) {
+        showToast("Logg inn for å krysse av ruter på bingobrettet.");
+        return;
+      }
       const wasFull = appState.bingo.checked[userKey].filter(Boolean).length === 25;
       appState.bingo.checked[userKey][idx] = !appState.bingo.checked[userKey][idx];
       const isNowFull = appState.bingo.checked[userKey].filter(Boolean).length === 25;
@@ -1712,12 +1752,20 @@
         <div class="score-box ${fLeads ? 'leading' : ''}">${fLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3>Frida</h3><div class="score-metrics"><div class="metric"><span class="num">${fEval.count} / 25</span><span class="lbl">Krysset av</span></div><div class="metric"><span class="num">${fEval.linesCount}</span><span class="lbl">Rader / Bingo</span></div><div class="metric"><span class="num">${25 - fEval.count}</span><span class="lbl">Igjen til fullt</span></div></div></div>
       `;
 
+      const hintEl = document.getElementById("bingoHintText");
+      if (hintEl) {
+        hintEl.textContent = currentUser
+          ? "Trykk på en rute for å krysse av eller fjerne kryss manuelt. Begge brettene er satt opp nøyaktig likt som originalarkene deres."
+          : "Offentlig visning av Bø Taxi! BINGO. Logg inn for å krysse av ruter eller se turloggen.";
+      }
+
+      const roCls = currentUser ? "" : "readonly";
       const usersOrder = currentUser === "Frida" ? ["Frida", "CasperVik"] : ["CasperVik", "Frida"];
       document.getElementById("bingoBoardsGrid").innerHTML = usersOrder.map(u => {
         const board = appState.bingo.boards[u], checked = appState.bingo.checked[u];
         const ev = u === "CasperVik" ? cEval : fEval;
         const cellsHtml = board.map((label, idx) => `
-          <div class="bingo-cell ${checked[idx] ? 'checked' : ''} ${ev.winningCells.has(idx) ? 'bingo-line' : ''}" onclick="toggleBingoCell('${u}', ${idx})">${escapeHtml(label)}</div>
+          <div class="bingo-cell ${roCls} ${checked[idx] ? 'checked' : ''} ${ev.winningCells.has(idx) ? 'bingo-line' : ''}" onclick="toggleBingoCell('${u}', ${idx})">${escapeHtml(label)}</div>
         `).join("");
         return `
           <div class="bingo-card-wrap">
@@ -1964,7 +2012,15 @@
         : `<p style="font-size:13px; color:var(--text-muted);">Ingen gullkorn eller turnotater er lagt inn ennå. Legg til et notat neste gang dere logger en tur!</p>`;
     }
 
-    function renderAll() { renderOverview(); renderBingo(); renderLogTable(); renderStats(); }
+    function renderAll() {
+      renderCountdown();
+      renderBingo();
+      if (currentUser) {
+        renderOverview();
+        renderLogTable();
+        renderStats();
+      }
+    }
   </script>
 </body>
 </html>
