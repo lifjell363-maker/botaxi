@@ -348,12 +348,37 @@
     }
     .quote-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
 
-    .toast {
-      position: fixed; bottom: 20px; right: 20px; background: var(--surface-2); border: 1px solid var(--accent);
-      color: var(--text); padding: 12px 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
-      box-shadow: var(--shadow); z-index: 1100; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+    /* --- SJÅFØR HURTIGKNAPPER --- */
+    .driver-quick-wrap { margin-bottom: 14px; }
+    .driver-quick-label {
+      display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 7px;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .driver-quick-bar { display: flex; flex-wrap: wrap; gap: 7px; }
+    .driver-chip {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .driver-chip:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .driver-chip.active {
+      background: var(--accent); color: #0f172a; border-color: var(--accent);
+    }
+    .driver-chip.inactive-drv { opacity: 0.5; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; left: auto; max-width: calc(100vw - 40px);
+      background: var(--surface-2); border: 1px solid var(--accent);
+      color: var(--text); padding: 12px 16px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
+      box-shadow: var(--shadow); z-index: 1100; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .toast-undo-btn {
+      background: var(--accent); color: #0f172a; border: none; padding: 5px 11px;
+      border-radius: 6px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .toast-undo-btn:hover { background: var(--accent-hover); }
 
     @media (max-width: 640px) {
       .bingo-scorebar, .tip-form-grid, .modal-grid { grid-template-columns: 1fr; }
@@ -474,10 +499,10 @@
     <div class="countdown-banner" id="countdownBanner"></div>
 
     <nav class="nav-tabs" id="mainNavTabs" style="display:none;">
-      <button class="tab-btn active" onclick="switchTab('oversikt', this)">Oversikt &amp; Neste tur</button>
-      <button class="tab-btn" onclick="switchTab('bingo', this)">Bø Taxi! BINGO</button>
-      <button class="tab-btn" onclick="switchTab('logg', this)">Turlogg &amp; Rediger</button>
-      <button class="tab-btn" onclick="switchTab('statistikk', this)">Statistikk &amp; Rekorder</button>
+      <button class="tab-btn active" data-tab="oversikt" onclick="switchTab('oversikt', this)">Oversikt &amp; Neste tur</button>
+      <button class="tab-btn" data-tab="bingo" onclick="switchTab('bingo', this)">Bø Taxi! BINGO</button>
+      <button class="tab-btn" data-tab="logg" onclick="switchTab('logg', this)">Turlogg &amp; Rediger</button>
+      <button class="tab-btn" data-tab="statistikk" onclick="switchTab('statistikk', this)">Statistikk &amp; Rekorder</button>
     </nav>
 
     <!-- TAB 1: OVERSIKT -->
@@ -612,6 +637,10 @@
           <h3 class="card-title" id="formCardTitle">Legg til ny taxitur</h3>
           <button type="button" id="cancelEditBtn" class="btn-secondary" style="display:none;" onclick="cancelEdit()">Avbryt redigering</button>
         </div>
+        <div class="driver-quick-wrap">
+          <span class="driver-quick-label">Velg sjåfør med ett trykk (fyller ut siste bil automatisk)</span>
+          <div class="driver-quick-bar" id="driverQuickButtons"></div>
+        </div>
         <form id="rideForm" class="ride-form" onsubmit="saveRide(event)">
           <input type="hidden" id="editRideId" value="" />
           <div>
@@ -638,7 +667,7 @@
           </div>
           <div>
             <label style="display:block; font-size:12px; color:var(--text-muted); margin-bottom:4px;">Sjåfør</label>
-            <input type="text" id="fDriver" list="driverSuggestions" placeholder="F.eks. Torbjørn" required onchange="autoFillCarForDriver()" />
+            <input type="text" id="fDriver" list="driverSuggestions" placeholder="F.eks. Torbjørn" required oninput="updateDriverQuickHighlight()" onchange="autoFillCarForDriver(true)" />
             <datalist id="driverSuggestions">
               <option value="Vidar"></option><option value="Torgeir"></option><option value="Torbjørn"></option>
               <option value="Jonas"></option><option value="Linda"></option><option value="Elin"></option>
@@ -988,7 +1017,7 @@
       const pass = document.getElementById("loginPass").value.trim();
       if (USERS[selectedLoginUser] && USERS[selectedLoginUser] === pass) {
         currentUser = selectedLoginUser;
-        sessionStorage.setItem("bo_taxi_logged_in", currentUser);
+        localStorage.setItem("bo_taxi_logged_in", currentUser);
         document.getElementById("loginError").style.display = "none";
         document.getElementById("loginPass").value = "";
         closeLoginModal();
@@ -1012,24 +1041,27 @@
         setDefaultFormDate();
         setDefaultForecastDay();
         if (switchToOverview) {
-          switchTab("oversikt", document.querySelectorAll(".tab-btn")[0]);
+          const savedTab = localStorage.getItem("bo_taxi_last_tab");
+          const validTabs = ["oversikt", "bingo", "logg", "statistikk"];
+          const targetTab = validTabs.includes(savedTab) ? savedTab : "oversikt";
+          switchTab(targetTab);
         }
       } else {
         document.getElementById("subtitleStats").textContent = "Offentlig bingovisning · Live stilling";
-        switchTab("bingo", document.querySelectorAll(".tab-btn")[1]);
+        switchTab("bingo", null, true);
       }
       renderAll();
     }
 
     function logout() {
       currentUser = null;
-      sessionStorage.removeItem("bo_taxi_logged_in");
+      localStorage.removeItem("bo_taxi_logged_in");
       applyAuthUI(false);
       showToast("Logget ut – tilbake til offentlig bingovisning.");
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      const sessUser = sessionStorage.getItem("bo_taxi_logged_in");
+      const sessUser = localStorage.getItem("bo_taxi_logged_in");
       if (sessUser && USERS[sessUser]) {
         currentUser = sessUser;
         applyAuthUI(true);
@@ -1039,11 +1071,16 @@
       startCloudSync();
     });
 
-    function switchTab(tabId, btnEl) {
+    function switchTab(tabId, btnEl, skipSave = false) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + tabId).classList.add("active");
-      if (btnEl) btnEl.classList.add("active");
+      const panel = document.getElementById("tab-" + tabId);
+      if (panel) panel.classList.add("active");
+      const targetBtn = btnEl || document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (targetBtn) targetBtn.classList.add("active");
+      if (currentUser && !skipSave) {
+        localStorage.setItem("bo_taxi_last_tab", tabId);
+      }
     }
 
     function formatDateNO(iso) {
@@ -1076,11 +1113,35 @@
       return getRideSlotOrder(b) - getRideSlotOrder(a);
     }
 
-    function showToast(msg) {
+    let toastTimer = null;
+    let currentUndoAction = null;
+
+    function triggerToastUndo() {
+      if (typeof currentUndoAction === "function") {
+        const fn = currentUndoAction;
+        currentUndoAction = null;
+        if (toastTimer) clearTimeout(toastTimer);
+        document.getElementById("toast").classList.remove("show");
+        fn();
+      }
+    }
+
+    function showToast(msg, undoCallback = null) {
       const t = document.getElementById("toast");
-      t.textContent = msg;
+      if (toastTimer) clearTimeout(toastTimer);
+      currentUndoAction = undoCallback;
+
+      if (undoCallback) {
+        t.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" class="toast-undo-btn" onclick="triggerToastUndo()">Angre</button>`;
+      } else {
+        t.textContent = msg;
+      }
+
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3400);
+      toastTimer = setTimeout(() => {
+        t.classList.remove("show");
+        currentUndoAction = null;
+      }, undoCallback ? 5500 : 3400);
     }
 
     function exportBackupJSON() {
@@ -1598,12 +1659,23 @@
         showToast("Logg inn for å krysse av ruter på bingobrettet.");
         return;
       }
+      const prevVal = Boolean(appState.bingo.checked[userKey][idx]);
+      const label = appState.bingo.boards[userKey][idx] || "rute";
       const wasFull = appState.bingo.checked[userKey].filter(Boolean).length === 25;
-      appState.bingo.checked[userKey][idx] = !appState.bingo.checked[userKey][idx];
+      appState.bingo.checked[userKey][idx] = !prevVal;
       const isNowFull = appState.bingo.checked[userKey].filter(Boolean).length === 25;
       saveState();
       if (!wasFull && isNowFull) {
         triggerFullBoardCelebration(userKey);
+      } else {
+        showToast(
+          `${!prevVal ? "Krysset av" : "Fjernet kryss på"} «${label}» (${displayName(userKey)})`,
+          () => {
+            appState.bingo.checked[userKey][idx] = prevVal;
+            saveState();
+            showToast("Bingokryss angret.");
+          }
+        );
       }
     }
 
@@ -1798,11 +1870,20 @@
     // =========================================================================
     // TURLOGG & REDIGER
     // =========================================================================
+    function getDefaultDirectionByTime() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      return mins < (11 * 60 + 30) ? "Til skolen" : "Hjem igjen";
+    }
+
     function setDefaultFormDate() {
       const todayIso = new Date().toISOString().slice(0, 10);
       document.getElementById("fDate").value = todayIso;
       document.getElementById("tipDate").value = todayIso;
       autoFillDayFromDate();
+      const autoDir = getDefaultDirectionByTime();
+      document.getElementById("fDirection").value = autoDir;
+      document.getElementById("tipDirection").value = autoDir;
     }
 
     function autoFillDayFromDate() {
@@ -1810,13 +1891,62 @@
       document.getElementById("fDay").value = val ? getDayFromDate(val) : "";
     }
 
-    function autoFillCarForDriver() {
-      const def = DRIVER_DEFAULT_CARS[document.getElementById("fDriver").value.trim()];
-      if (def) {
-        if (!document.getElementById("fBrand").value) document.getElementById("fBrand").value = def.brand;
-        if (!document.getElementById("fTaxinr").value) document.getElementById("fTaxinr").value = def.taxinr;
-        if (!document.getElementById("fPlate").value) document.getElementById("fPlate").value = def.plate;
+    function getLastCarForDriver(driverName) {
+      if (!driverName) return null;
+      const target = driverName.trim().toLowerCase();
+      const recent = [...appState.rides].sort(compareRidesDesc).find(r =>
+        (r.driver || "").trim().toLowerCase() === target && (r.plate || r.taxinr || r.brand)
+      );
+      if (recent) {
+        return { brand: recent.brand || "", taxinr: recent.taxinr || "", plate: recent.plate || "" };
       }
+      return DRIVER_DEFAULT_CARS[driverName.trim()] || null;
+    }
+
+    function autoFillCarForDriver(force = false) {
+      const drv = document.getElementById("fDriver").value.trim();
+      const car = getLastCarForDriver(drv);
+      if (car) {
+        if (force || !document.getElementById("fBrand").value) document.getElementById("fBrand").value = car.brand;
+        if (force || !document.getElementById("fTaxinr").value) document.getElementById("fTaxinr").value = car.taxinr;
+        if (force || !document.getElementById("fPlate").value) document.getElementById("fPlate").value = car.plate;
+      } else if (force) {
+        document.getElementById("fBrand").value = "";
+        document.getElementById("fTaxinr").value = "";
+        document.getElementById("fPlate").value = "";
+      }
+      updateDriverQuickHighlight();
+    }
+
+    function selectQuickDriver(drv) {
+      document.getElementById("fDriver").value = drv;
+      autoFillCarForDriver(true);
+    }
+
+    function updateDriverQuickHighlight() {
+      const currentDrv = document.getElementById("fDriver").value.trim().toLowerCase();
+      document.querySelectorAll(".driver-chip").forEach(btn => {
+        btn.classList.toggle("active", (btn.dataset.driver || "").toLowerCase() === currentDrv && currentDrv !== "");
+      });
+    }
+
+    function renderDriverQuickButtons() {
+      const container = document.getElementById("driverQuickButtons");
+      if (!container) return;
+      const counts = {};
+      appState.rides.forEach(r => { counts[r.driver] = (counts[r.driver] || 0) + 1; });
+      const drivers = Object.keys(appState.statuses).sort((a, b) => {
+        const aAct = appState.statuses[a] === "Aktiv" ? 0 : 1;
+        const bAct = appState.statuses[b] === "Aktiv" ? 0 : 1;
+        if (aAct !== bAct) return aAct - bAct;
+        return (counts[b] || 0) - (counts[a] || 0) || a.localeCompare(b, "no");
+      });
+      const currentDrv = document.getElementById("fDriver").value.trim().toLowerCase();
+      container.innerHTML = drivers.map(drv => {
+        const isInactive = appState.statuses[drv] !== "Aktiv";
+        const isActive = drv.toLowerCase() === currentDrv && currentDrv !== "";
+        return `<button type="button" class="driver-chip ${isActive ? 'active' : ''} ${isInactive ? 'inactive-drv' : ''}" data-driver="${escapeHtml(drv)}" onclick="selectQuickDriver('${escapeHtml(drv)}')">${escapeHtml(drv)}</button>`;
+      }).join("");
     }
 
     function saveRide(e) {
@@ -1846,18 +1976,36 @@
         showToast("Turen ble oppdatert!");
         cancelEdit();
       } else {
-        appState.rides.push(rideObj);
-        const tipWinners = settleTipsForRide(rideObj);
-        if (tipWinners.length) {
-          showToast(`Ny tur lagret! Tippetreff til: ${tipWinners.map(displayName).join(" & ")} (+1 poeng)!`);
+        // Dobbel-sjekk mot duplikater (samme dato, person og retning)
+        const dupIdx = appState.rides.findIndex(r =>
+          r.date === rideObj.date && r.passenger === rideObj.passenger && r.direction === rideObj.direction
+        );
+        if (dupIdx !== -1) {
+          const existing = appState.rides[dupIdx];
+          const ok = confirm(
+            `Det finnes allerede en tur for ${displayName(rideObj.passenger)} (${rideObj.direction}) den ${formatDateNO(rideObj.date)} med ${existing.driver}.
+
+Trykk OK for å oppdatere den eksisterende turen, eller Avbryt for å ikke lagre.`
+          );
+          if (!ok) return;
+          rideObj.id = existing.id;
+          appState.rides[dupIdx] = rideObj;
+          showToast("Eksisterende tur ble oppdatert!");
         } else {
-          showToast("Ny tur lagret!");
+          appState.rides.push(rideObj);
+          const tipWinners = settleTipsForRide(rideObj);
+          if (tipWinners.length) {
+            showToast(`Ny tur lagret! Tippetreff til: ${tipWinners.map(displayName).join(" & ")} (+1 poeng)!`);
+          } else {
+            showToast("Ny tur lagret!");
+          }
         }
         document.getElementById("fDriver").value = "";
         document.getElementById("fBrand").value = "";
         document.getElementById("fTaxinr").value = "";
         document.getElementById("fPlate").value = "";
         document.getElementById("fNote").value = "";
+        updateDriverQuickHighlight();
       }
       saveState();
     }
@@ -1878,6 +2026,7 @@
       document.getElementById("formCardTitle").textContent = "Rediger registrert tur";
       document.getElementById("saveRideBtn").textContent = "Oppdater tur";
       document.getElementById("cancelEditBtn").style.display = "inline-block";
+      updateDriverQuickHighlight();
       document.getElementById("rideForm").scrollIntoView({ behavior: "smooth" });
     }
 
@@ -1891,16 +2040,27 @@
       document.getElementById("fTaxinr").value = "";
       document.getElementById("fPlate").value = "";
       document.getElementById("fNote").value = "";
+      updateDriverQuickHighlight();
     }
 
     function deleteRide(id) {
-      if (!confirm("Er du sikker på at du vil slette denne turen?")) return;
-      appState.rides = appState.rides.filter(r => r.id !== id);
+      const idx = appState.rides.findIndex(r => r.id === id);
+      if (idx === -1) return;
+      const deletedRide = JSON.parse(JSON.stringify(appState.rides[idx]));
+      appState.rides.splice(idx, 1);
       saveState();
-      showToast("Turen ble slettet.");
+      showToast(
+        `Slettet tur med ${deletedRide.driver} (${formatDateNO(deletedRide.date)})`,
+        () => {
+          appState.rides.splice(Math.min(idx, appState.rides.length), 0, deletedRide);
+          saveState();
+          showToast("Turen ble gjenopprettet!");
+        }
+      );
     }
 
     function renderLogTable() {
+      renderDriverQuickButtons();
       const passFilter = document.getElementById("filterPassenger").value;
       const q = document.getElementById("filterSearch").value.trim().toLowerCase();
       const filtered = [...appState.rides].sort(compareRidesDesc).filter(r => {
