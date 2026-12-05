@@ -405,6 +405,75 @@
     .ma-bar-aft { height: 100%; background: var(--blue); }
     .ma-counts { width: 78px; text-align: right; font-size: 12px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
+    /* --- PLAIN WEEKDAY TEXT (NO BOX) --- */
+    .weekday-plain {
+      display: flex; align-items: center; min-height: 44px; padding: 0 4px;
+      font-size: 15px; font-weight: 700; color: var(--text-muted);
+    }
+
+    /* --- 3-WAY DRIVER STATUS SLIDER --- */
+    .status-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 9px; }
+    .status-seg {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      background: var(--bg); border: 1px solid var(--border-light);
+      border-radius: 9px; padding: 2px; flex-shrink: 0;
+    }
+    .status-seg-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 5px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .status-seg-btn.active-aktiv { background: var(--green-soft); color: var(--green); }
+    .status-seg-btn.active-ferie { background: var(--accent-soft); color: var(--accent); }
+    .status-seg-btn.active-syk { background: var(--red-soft); color: #ff6961; }
+
+    /* --- TIPPEKONKURRANSE CLICKABLE SCORE + STREAK --- */
+    .tip-score-box { cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .tip-score-box:hover { background: var(--surface-hover); border-color: var(--border-light); }
+    .tip-streak-line { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+    .tip-streak-hot { color: var(--accent); font-weight: 800; }
+
+    /* --- KALENDERVISNING I TURLOGG --- */
+    .cal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .cal-month-title { font-size: 15px; font-weight: 800; text-transform: capitalize; }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .cal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .cal-cell {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 4px; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      cursor: pointer; color: var(--text);
+    }
+    .cal-cell:hover { border-color: var(--accent); }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+    .cal-cell.today { border-color: var(--blue); }
+    .cal-cell.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .cal-day-num { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cal-dots { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; min-height: 7px; }
+    .cal-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .cal-dot.casper { background: var(--accent); }
+    .cal-dot.frida { background: var(--blue); }
+
+    /* --- SJÅFØR-DUELL --- */
+    .duel-select-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .duel-vs { font-size: 12px; font-weight: 900; color: var(--accent); background: var(--accent-soft); padding: 4px 9px; border-radius: 999px; }
+    .duel-table { display: flex; flex-direction: column; gap: 8px; }
+    .duel-row {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
+    }
+    .duel-val { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .duel-val.left { text-align: left; }
+    .duel-val.right { text-align: right; }
+    .duel-val.win { color: var(--green); }
+    .duel-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; text-align: center; }
+
+    /* --- SISTE BINGO-KRYSS LOGG --- */
+    .bingo-log-list { display: flex; flex-direction: column; gap: 7px; }
+    .bingo-log-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; font-size: 13px;
+    }
+
     /* --- STATS & HALL OF FAME --- */
     .hof-card {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -583,9 +652,6 @@
       </div>
     </header>
 
-    <!-- SLIM NEDTELLING -->
-    <div class="countdown-bar" id="countdownBanner" onclick="this.classList.toggle('expanded')"></div>
-
     <!-- DESKTOP NAV -->
     <nav class="nav-tabs" id="mainNavTabs" style="display:none;">
       <button class="tab-btn active" data-tab="oversikt" onclick="switchTab('oversikt', this)">Oversikt</button>
@@ -597,10 +663,16 @@
 
     <!-- TAB 1: OVERSIKT -->
     <section id="tab-oversikt" class="tab-panel">
+      <!-- SLIM NEDTELLING (KUN PÅ OVERSIKT) -->
+      <div class="countdown-bar" id="countdownBanner" onclick="this.classList.toggle('expanded')"></div>
+
       <div class="card today-card">
         <div class="card-header" style="margin-bottom: 10px;">
-          <h3 class="card-title">Dagens turer · <span id="todayDateLabel" style="color:var(--text);"></span></h3>
-          <span id="todayProgressPill" style="font-size:12px; font-weight:700; color:var(--text-muted);">0/4 logget</span>
+          <h3 class="card-title"><span id="todayCardHeading">Dagens turer</span> · <span id="todayDateLabel" style="color:var(--text);"></span></h3>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="todayProgressPill" style="font-size:12px; font-weight:700; color:var(--text-muted);">0/4 logget</span>
+            <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="shareWeeklySummary()">Del uka</button>
+          </div>
         </div>
         <div class="today-grid" id="todayCheckGrid"></div>
       </div>
@@ -633,6 +705,7 @@
           <form onsubmit="submitTip(event)">
             <input type="hidden" id="tipPassenger" value="CasperVik" />
             <input type="hidden" id="tipDirection" value="Til skolen" />
+            <input type="hidden" id="tipDriver" value="" />
             <div class="tip-form-grid">
               <div>
                 <label class="field-lbl">Passasjer</label>
@@ -652,12 +725,16 @@
             <div class="tip-form-grid">
               <div>
                 <label class="field-lbl">Dato</label>
-                <input type="date" id="tipDate" required />
+                <input type="date" id="tipDate" required oninput="autoFillTipDay()" onchange="autoFillTipDay()" />
               </div>
               <div>
-                <label class="field-lbl">Sjåførtips</label>
-                <select id="tipDriver" required></select>
+                <label class="field-lbl">Ukedag</label>
+                <div id="tipDayText" class="weekday-plain">-</div>
               </div>
+            </div>
+            <div class="driver-quick-wrap" style="margin-bottom: 12px;">
+              <span class="driver-quick-label">Velg sjåførtips</span>
+              <div class="driver-quick-bar" id="tipDriverButtons"></div>
             </div>
             <button type="submit" class="btn-primary" style="padding: 10px;">Lås inn tips</button>
           </form>
@@ -712,10 +789,31 @@
       <div class="bingo-scorebar" id="bingoScorebar"></div>
       <p id="bingoHintText" style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;"></p>
       <div class="bingo-boards-grid" id="bingoBoardsGrid"></div>
+      <div class="card" style="margin-top: 16px;">
+        <div class="card-header"><h3 class="card-title">Siste bingo-kryss</h3></div>
+        <div class="bingo-log-list" id="bingoLogList"></div>
+      </div>
     </section>
 
     <!-- TAB 3: TURLOGG -->
     <section id="tab-logg" class="tab-panel">
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="cal-header">
+          <button type="button" class="btn-secondary" style="padding:5px 11px;" onclick="shiftCalendarMonth(-1)">&lsaquo;</button>
+          <div class="cal-month-title" id="calMonthTitle">Desember 2026</div>
+          <button type="button" class="btn-secondary" style="padding:5px 11px;" onclick="shiftCalendarMonth(1)">&rsaquo;</button>
+        </div>
+        <div class="cal-weekdays"><div>Man</div><div>Tir</div><div>Ons</div><div>Tor</div><div>Fre</div></div>
+        <div class="cal-grid" id="logCalendarGrid"></div>
+        <div id="calFilterBar" style="display:none; margin-top:10px; align-items:center; justify-content:space-between; gap:8px;">
+          <span id="calFilterLabel" style="font-size:12.5px; color:var(--accent); font-weight:700;"></span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-primary" style="width:auto; padding:5px 11px; font-size:12px;" onclick="openRideSheetForDate(selectedCalDate)">+ Logg denne dagen</button>
+            <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="clearCalDateFilter()">Vis alle datoer</button>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">Turlogg (<span id="filteredCount">0</span>)</h3>
@@ -772,6 +870,16 @@
           <div class="card-header"><h3 class="card-title">Biler i drift</h3></div>
           <div id="carChartContainer"></div>
         </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-header"><h3 class="card-title">Sjåfør-duell</h3></div>
+        <div class="duel-select-row">
+          <select id="duelDriverA" onchange="renderDriverDuel()"></select>
+          <span class="duel-vs">VS</span>
+          <select id="duelDriverB" onchange="renderDriverDuel()"></select>
+        </div>
+        <div class="duel-table" id="driverDuelTable"></div>
       </div>
 
       <div class="card" style="margin-bottom: 16px;">
@@ -852,7 +960,8 @@
           </div>
           <div>
             <label class="field-lbl">Ukedag</label>
-            <input type="text" id="fDay" readonly style="opacity:0.7; cursor:not-allowed;" />
+            <input type="hidden" id="fDay" value="" />
+            <div id="fDayText" class="weekday-plain">-</div>
           </div>
           <div>
             <label class="field-lbl">Sjåfør</label>
@@ -917,6 +1026,21 @@
       <div id="dmDaysList"></div>
       <div class="modal-section-title">Gullkorn &amp; notater</div>
       <div id="dmQuotesList"></div>
+    </div>
+  </div>
+
+  <!-- FULL TIPPELOGG MODAL -->
+  <div id="tipHistoryModal" class="modal-backdrop sheet-mobile" onclick="if(event.target === this) closeTipHistoryModal()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="tag tag-casper" style="margin-bottom: 6px;" id="thModalTag">Tippelogg</span>
+          <h2 id="thModalTitle" style="font-size: 21px; font-weight: 900;">Alle tips</h2>
+          <p id="thModalSub" style="font-size: 12.5px; color: var(--text-muted);"></p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeTipHistoryModal()">&times;</button>
+      </div>
+      <div id="thModalList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
   </div>
 
@@ -1081,7 +1205,7 @@
         rides: JSON.parse(JSON.stringify(INITIAL_RIDES)),
         statuses: JSON.parse(JSON.stringify(DEFAULT_STATUSES)),
         bingo: { boards: JSON.parse(JSON.stringify(DEFAULT_BOARDS)), checked: { "CasperVik": c, "Frida": f } },
-        tips: [], tipHistory: [], updatedAt: Date.now()
+        tips: [], tipHistory: [], bingoLog: [], updatedAt: Date.now()
       };
     }
 
@@ -1097,6 +1221,7 @@
       if (!st.bingo || !st.bingo.boards || !st.bingo.checked) st.bingo = def.bingo;
       if (!Array.isArray(st.tips)) st.tips = [];
       if (!Array.isArray(st.tipHistory)) st.tipHistory = [];
+      if (!Array.isArray(st.bingoLog)) st.bingoLog = [];
       return st;
     }
 
@@ -1364,9 +1489,16 @@
 
     // --- PREDICTIONS ---
     function setDefaultForecastDay() {
-      const dow = new Date().getDay();
-      const map = { 0: "Mandag", 1: "Tirsdag", 2: "Onsdag", 3: "Torsdag", 4: "Fredag", 5: "Mandag", 6: "Mandag" };
-      document.getElementById("forecastDaySelect").value = map[dow] || "Mandag";
+      const now = new Date();
+      const dow = now.getDay();
+      const hr = now.getHours();
+      const sameDay = { 1: "Mandag", 2: "Tirsdag", 3: "Onsdag", 4: "Torsdag", 5: "Fredag" };
+      const nextDay = { 1: "Tirsdag", 2: "Onsdag", 3: "Torsdag", 4: "Fredag", 5: "Mandag" };
+      let target = "Mandag";
+      if (dow >= 1 && dow <= 5) {
+        target = hr < 15 ? sameDay[dow] : nextDay[dow];
+      }
+      document.getElementById("forecastDaySelect").value = target;
     }
 
     function computeTop3Drivers(passenger, direction, targetDay, ridesSource, statusesSource) {
@@ -1455,20 +1587,103 @@
     }
 
     // --- TIPPEKONKURRANSE ---
-    function populateTipDriverDropdown() {
-      const sel = document.getElementById("tipDriver");
-      const cur = sel.value;
-      const drivers = Object.keys(appState.statuses).sort();
-      sel.innerHTML = drivers.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
-      if (cur && drivers.includes(cur)) sel.value = cur;
+    function autoFillTipDay() {
+      const val = document.getElementById("tipDate").value;
+      const el = document.getElementById("tipDayText");
+      if (el) el.textContent = val ? getDayFromDate(val) : "-";
     }
+
+    function selectTipDriver(drv) {
+      document.getElementById("tipDriver").value = drv;
+      document.querySelectorAll("#tipDriverButtons .driver-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.driver === drv);
+      });
+    }
+
+    function renderTipDriverButtons() {
+      const container = document.getElementById("tipDriverButtons");
+      if (!container) return;
+      const counts = {};
+      appState.rides.forEach(r => { counts[r.driver] = (counts[r.driver] || 0) + 1; });
+      const drivers = Object.keys(appState.statuses).sort((a, b) => {
+        const aAct = appState.statuses[a] === "Aktiv" ? 0 : 1;
+        const bAct = appState.statuses[b] === "Aktiv" ? 0 : 1;
+        if (aAct !== bAct) return aAct - bAct;
+        return (counts[b] || 0) - (counts[a] || 0) || a.localeCompare(b, "no");
+      });
+      const cur = document.getElementById("tipDriver").value;
+      container.innerHTML = drivers.map(drv => `
+        <button type="button" class="driver-chip ${drv === cur ? 'active' : ''} ${appState.statuses[drv] !== 'Aktiv' ? 'inactive-drv' : ''}"
+          data-driver="${escapeHtml(drv)}" onclick="selectTipDriver('${escapeHtml(drv)}')">${escapeHtml(drv)}</button>
+      `).join("");
+    }
+
+    function computeTipStreaks(userKey) {
+      // tipHistory is stored newest-first; reverse for chronological streak calculation
+      const hist = appState.tipHistory.filter(h => h.tipper === userKey);
+      let cur = 0;
+      for (const h of hist) {
+        if (h.hit) cur++;
+        else break;
+      }
+      let best = 0, run = 0;
+      for (let i = hist.length - 1; i >= 0; i--) {
+        if (hist[i].hit) { run++; if (run > best) best = run; }
+        else run = 0;
+      }
+      return { cur, best };
+    }
+
+    function openTipHistoryModal(userKey) {
+      const hist = appState.tipHistory.filter(h => h.tipper === userKey);
+      const active = appState.tips.filter(t => t.tipper === userKey);
+      const pts = hist.filter(h => h.hit).length;
+      const pct = hist.length ? Math.round((pts / hist.length) * 100) : 0;
+      const st = computeTipStreaks(userKey);
+
+      const tag = document.getElementById("thModalTag");
+      tag.textContent = displayName(userKey);
+      tag.className = "tag " + (userKey === "CasperVik" ? "tag-casper" : "tag-frida");
+      document.getElementById("thModalTitle").textContent = `Alle tips · ${displayName(userKey)}`;
+      document.getElementById("thModalSub").textContent = `${pts} poeng av ${hist.length} avgjorte (${pct}%) · Nåværende streak: ${st.cur} · Rekord: ${st.best}`;
+
+      let rows = "";
+      if (active.length) {
+        rows += `<div class="modal-section-title" style="margin-top:4px;">Aktive tips (${active.length})</div>`;
+        rows += active.map(t => `
+          <div class="tip-chip">
+            <div><strong>${escapeHtml(t.driver)}</strong> <span style="color:var(--text-muted); font-size:12px;">(${displayName(t.passenger)} · ${dirShort(t.direction)} · ${formatDateNO(t.date)})</span></div>
+            <span style="font-size:11.5px; color:var(--accent); font-weight:700;">Venter</span>
+          </div>
+        `).join("");
+      }
+      rows += `<div class="modal-section-title">Avgjorte tips (${hist.length})</div>`;
+      if (hist.length) {
+        rows += hist.map(h => `
+          <div class="tip-chip">
+            <div>
+              <strong>${escapeHtml(h.guessed)}</strong> <span style="color:var(--text-muted);">→ ${escapeHtml(h.actual)}</span>
+              <div style="font-size:11.5px; color:var(--text-muted);">${formatDateNO(h.date)} · ${displayName(h.passenger)} (${dirShort(h.direction)})</div>
+            </div>
+            <span class="${h.hit ? 'tip-hit' : 'tip-miss'}">${h.hit ? '+1 p' : 'Bom'}</span>
+          </div>
+        `).join("");
+      } else {
+        rows += `<p style="font-size:13px; color:var(--text-muted);">Ingen avgjorte tips ennå.</p>`;
+      }
+      document.getElementById("thModalList").innerHTML = rows;
+      document.getElementById("tipHistoryModal").classList.add("open");
+    }
+
+    function closeTipHistoryModal() { document.getElementById("tipHistoryModal").classList.remove("open"); }
 
     function submitTip(e) {
       e.preventDefault();
       const passenger = document.getElementById("tipPassenger").value;
       const direction = document.getElementById("tipDirection").value;
       const date = document.getElementById("tipDate").value;
-      const driver = document.getElementById("tipDriver").value;
+      const driver = document.getElementById("tipDriver").value.trim();
+      if (!driver) { showToast("Velg en sjåfør først!"); return; }
 
       appState.tips = appState.tips.filter(t => !(t.tipper === currentUser && t.passenger === passenger && t.direction === direction && t.date === date));
       appState.tips.push({ id: "tip_" + Date.now(), tipper: currentUser, passenger, direction, date, driver });
@@ -1496,26 +1711,37 @@
         } else remaining.push(t);
       });
       appState.tips = remaining;
-      if (appState.tipHistory.length > 40) appState.tipHistory = appState.tipHistory.slice(0, 40);
+      if (appState.tipHistory.length > 500) appState.tipHistory = appState.tipHistory.slice(0, 500);
       return hits;
     }
 
     function renderTipping() {
-      populateTipDriverDropdown();
+      renderTipDriverButtons();
+      autoFillTipDay();
       const cHist = appState.tipHistory.filter(h => h.tipper === "CasperVik");
       const fHist = appState.tipHistory.filter(h => h.tipper === "Frida");
       const cPts = cHist.filter(h => h.hit).length;
       const fPts = fHist.filter(h => h.hit).length;
       const cPct = cHist.length ? Math.round((cPts / cHist.length) * 100) : 0;
       const fPct = fHist.length ? Math.round((fPts / fHist.length) * 100) : 0;
+      const cSt = computeTipStreaks("CasperVik");
+      const fSt = computeTipStreaks("Frida");
 
       document.getElementById("tipScoreRow").innerHTML = `
-        <div class="tip-score-box ${cPts > fPts ? 'leader' : ''}">
-          <div><div class="tip-score-name" style="color:var(--accent);">Casper</div><div class="tip-score-sub">${cHist.length} tips · ${cPct}%</div></div>
+        <div class="tip-score-box ${cPts > fPts ? 'leader' : ''}" onclick="openTipHistoryModal('CasperVik')" title="Trykk for alle tips">
+          <div>
+            <div class="tip-score-name" style="color:var(--accent);">Casper</div>
+            <div class="tip-score-sub">${cHist.length} tips · ${cPct}%</div>
+            <div class="tip-streak-line">${cSt.cur >= 2 ? `<span class="tip-streak-hot">${cSt.cur} på rad</span> · ` : ''}Rekord: ${cSt.best}</div>
+          </div>
           <div class="tip-score-pts">${cPts} p</div>
         </div>
-        <div class="tip-score-box ${fPts > cPts ? 'leader' : ''}">
-          <div><div class="tip-score-name" style="color:var(--blue);">Frida</div><div class="tip-score-sub">${fHist.length} tips · ${fPct}%</div></div>
+        <div class="tip-score-box ${fPts > cPts ? 'leader' : ''}" onclick="openTipHistoryModal('Frida')" title="Trykk for alle tips">
+          <div>
+            <div class="tip-score-name" style="color:var(--blue);">Frida</div>
+            <div class="tip-score-sub">${fHist.length} tips · ${fPct}%</div>
+            <div class="tip-streak-line">${fSt.cur >= 2 ? `<span class="tip-streak-hot">${fSt.cur} på rad</span> · ` : ''}Rekord: ${fSt.best}</div>
+          </div>
           <div class="tip-score-pts" style="color:var(--blue);">${fPts} p</div>
         </div>
       `;
@@ -1557,7 +1783,7 @@
         if (!drvRides.length) return { driver: drv, daysSince: 999, lastDate: null };
         const idx = uniqueDatesDesc.indexOf(drvRides[0].date);
         return { driver: drv, daysSince: idx === -1 ? uniqueDatesDesc.length : idx, lastDate: drvRides[0].date };
-      }).sort((a, b) => b.daysSince - a.daysSince);
+      }).sort((a, b) => a.daysSince - b.daysSince);
 
       document.getElementById("droughtList").innerHTML = rows.map(row => {
         let cls = "drought-low", label = row.daysSince === 0 ? "Sist logget" : `${row.daysSince} d siden`;
@@ -1656,17 +1882,74 @@
       `;
     }
 
-    function openRideSheetForSlot(passenger, direction) {
+    function toLocalIso(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getActiveSchoolDateIso() {
+      const d = new Date();
+      const dow = d.getDay();
+      if (dow === 6) d.setDate(d.getDate() - 1); // Lørdag -> Fredag
+      else if (dow === 0) d.setDate(d.getDate() - 2); // Søndag -> Fredag
+      return toLocalIso(d);
+    }
+
+    function openRideSheetForSlot(passenger, direction, dateIso = null) {
       openRideSheet(false);
       setRidePassenger(passenger);
       setRideDirection(direction);
+      if (dateIso) {
+        document.getElementById("fDate").value = dateIso;
+        autoFillDayFromDate();
+      }
+    }
+
+    function shareWeeklySummary() {
+      const activeIso = getActiveSchoolDateIso();
+      const ref = new Date(activeIso + "T12:00:00");
+      const dow = ref.getDay(); // 1..5
+      const monday = new Date(ref.getTime());
+      monday.setDate(ref.getDate() - (dow - 1));
+      const friday = new Date(monday.getTime());
+      friday.setDate(monday.getDate() + 4);
+      const monIso = toLocalIso(monday), friIso = toLocalIso(friday);
+
+      const weekRides = appState.rides.filter(r => r.date >= monIso && r.date <= friIso);
+      const drvMap = {};
+      weekRides.forEach(r => { drvMap[r.driver] = (drvMap[r.driver] || 0) + 1; });
+      const topDrv = Object.entries(drvMap).sort((a, b) => b[1] - a[1])[0];
+
+      const cEv = evaluateBoard("CasperVik"), fEv = evaluateBoard("Frida");
+      const cPts = appState.tipHistory.filter(h => h.tipper === "CasperVik" && h.hit).length;
+      const fPts = appState.tipHistory.filter(h => h.tipper === "Frida" && h.hit).length;
+
+      const text = [
+        `Bø Taxi — Ukesoppsummering (${formatDateNO(monIso)}–${formatDateNO(friIso)})`,
+        `Turer denne uka: ${weekRides.length}`,
+        `Ukas toppsjåfør: ${topDrv ? `${topDrv[0]} (${topDrv[1]} turer)` : "Ingen logget"}`,
+        `Bingo: Casper ${cEv.count}/25 · Frida ${fEv.count}/25`,
+        `Tipping: Casper ${cPts} p · Frida ${fPts} p`
+      ].join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Ukesoppsummering kopiert!")).catch(() => prompt("Kopier teksten:", text));
+      } else {
+        prompt("Kopier teksten:", text);
+      }
     }
 
     function renderTodayCheck() {
-      const todayIso = new Date().toISOString().slice(0, 10);
-      const dayName = getDayFromDate(todayIso);
+      const nowDow = new Date().getDay();
+      const isWeekend = nowDow === 0 || nowDow === 6;
+      const targetIso = getActiveSchoolDateIso();
+      const dayName = getDayFromDate(targetIso);
+      const head = document.getElementById("todayCardHeading");
+      if (head) head.textContent = isWeekend ? "Siste skoledag" : "Dagens turer";
       const lbl = document.getElementById("todayDateLabel");
-      if (lbl) lbl.textContent = `${dayName} ${formatDateNO(todayIso)}`;
+      if (lbl) lbl.textContent = `${dayName} ${formatDateNO(targetIso)}`;
 
       const slots = [
         { passenger: "Frida", direction: "Til skolen", label: "Frida · ↗ Til" },
@@ -1677,7 +1960,7 @@
 
       let doneCount = 0;
       const htmlSlots = slots.map(s => {
-        const match = appState.rides.find(r => r.date === todayIso && r.passenger === s.passenger && r.direction === s.direction);
+        const match = appState.rides.find(r => r.date === targetIso && r.passenger === s.passenger && r.direction === s.direction);
         if (match) {
           doneCount++;
           return `
@@ -1690,7 +1973,7 @@
             </button>`;
         }
         return `
-          <button type="button" class="today-slot" onclick="openRideSheetForSlot('${s.passenger}', '${s.direction}')">
+          <button type="button" class="today-slot" onclick="openRideSheetForSlot('${s.passenger}', '${s.direction}', '${targetIso}')">
             <div class="today-slot-info">
               <span class="today-slot-title">${s.label}</span>
               <span class="today-slot-sub">Ikke logget</span>
@@ -1734,17 +2017,18 @@
         const st = appState.statuses[drv] || "Aktiv";
         const carObj = getLastCarForDriver(drv);
         const car = carObj && carObj.plate ? `${carObj.brand} · ${carObj.plate}` : "Varierer bil";
+        const safeDrv = escapeHtml(drv);
         return `
           <div class="status-row">
             <div class="status-info">
-              <strong><span class="driver-link" onclick="openDriverModal('${escapeHtml(drv)}')">${escapeHtml(drv)}</span></strong>
+              <strong><span class="driver-link" onclick="openDriverModal('${safeDrv}')">${safeDrv}</span></strong>
               <span>${car}</span>
             </div>
-            <select class="status-select" onchange="updateDriverStatus('${escapeHtml(drv)}', this.value)">
-              <option value="Aktiv" ${st === "Aktiv" ? "selected" : ""}>Aktiv</option>
-              <option value="Ferie" ${st === "Ferie" ? "selected" : ""}>Ferie</option>
-              <option value="Syk" ${st === "Syk" ? "selected" : ""}>Syk</option>
-            </select>
+            <div class="status-seg">
+              <button type="button" class="status-seg-btn ${st === 'Aktiv' ? 'active-aktiv' : ''}" onclick="updateDriverStatus('${safeDrv}', 'Aktiv')">Aktiv</button>
+              <button type="button" class="status-seg-btn ${st === 'Ferie' ? 'active-ferie' : ''}" onclick="updateDriverStatus('${safeDrv}', 'Ferie')">Ferie</button>
+              <button type="button" class="status-seg-btn ${st === 'Syk' ? 'active-syk' : ''}" onclick="updateDriverStatus('${safeDrv}', 'Syk')">Syk</button>
+            </div>
           </div>
         `;
       }).join("");
@@ -1806,6 +2090,13 @@
       const label = appState.bingo.boards[userKey][idx] || "rute";
       const wasFull = appState.bingo.checked[userKey].filter(Boolean).length === 25;
       appState.bingo.checked[userKey][idx] = !prevVal;
+      if (!prevVal) {
+        appState.bingoLog.unshift({ user: userKey, label, date: toLocalIso(new Date()), ts: Date.now() });
+        if (appState.bingoLog.length > 30) appState.bingoLog = appState.bingoLog.slice(0, 30);
+      } else {
+        const remIdx = appState.bingoLog.findIndex(item => item.user === userKey && item.label === label);
+        if (remIdx !== -1) appState.bingoLog.splice(remIdx, 1);
+      }
       const isNowFull = appState.bingo.checked[userKey].filter(Boolean).length === 25;
       lastPoppedCell = `${userKey}_${idx}`;
       saveState();
@@ -1863,6 +2154,19 @@
         `;
       }).join("");
       lastPoppedCell = null;
+      const logEl = document.getElementById("bingoLogList");
+      if (logEl) {
+        const recent = (appState.bingoLog || []).slice(0, 5);
+        logEl.innerHTML = recent.length ? recent.map(item => `
+          <div class="bingo-log-item">
+            <div>
+              <span class="tag ${item.user === 'CasperVik' ? 'tag-casper' : 'tag-frida'}" style="margin-right:6px;">${displayName(item.user)}</span>
+              <strong>${escapeHtml(item.label)}</strong>
+            </div>
+            <span style="font-size:12px; color:var(--text-muted); white-space:nowrap;">${formatDateNO(item.date)}</span>
+          </div>
+        `).join("") : `<p style="font-size:13px; color:var(--text-muted);">Ingen nye kryss logget ennå – neste rute dere krysser av dukker opp her.</p>`;
+      }
     }
 
     // --- FULL BOARD CELEBRATION ---
@@ -1963,6 +2267,7 @@
       document.getElementById("fDate").value = todayIso;
       document.getElementById("tipDate").value = todayIso;
       autoFillDayFromDate();
+      autoFillTipDay();
       const autoDir = getDefaultDirectionByTime();
       setRideDirection(autoDir);
       setTipDirection(autoDir);
@@ -1970,7 +2275,10 @@
 
     function autoFillDayFromDate() {
       const val = document.getElementById("fDate").value;
-      document.getElementById("fDay").value = val ? getDayFromDate(val) : "";
+      const dayName = val ? getDayFromDate(val) : "";
+      document.getElementById("fDay").value = dayName;
+      const txt = document.getElementById("fDayText");
+      if (txt) txt.textContent = dayName || "-";
     }
 
     function getLastCarForDriver(driverName) {
@@ -2094,7 +2402,7 @@
       if (!r) return;
       document.getElementById("editRideId").value = r.id;
       document.getElementById("fDate").value = r.date;
-      document.getElementById("fDay").value = getDayFromDate(r.date) || r.day;
+      autoFillDayFromDate();
       setRidePassenger(r.passenger);
       setRideDirection(r.direction);
       document.getElementById("fDriver").value = r.driver;
@@ -2138,14 +2446,94 @@
       if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
     }
 
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedCalDate = null;
+
+    function shiftCalendarMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      else if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderLogCalendar();
+    }
+
+    function selectCalDate(iso) {
+      selectedCalDate = (selectedCalDate === iso) ? null : iso;
+      renderLogTable();
+    }
+
+    function clearCalDateFilter() {
+      selectedCalDate = null;
+      renderLogTable();
+    }
+
+    function openRideSheetForDate(iso) {
+      openRideSheet(false);
+      if (iso) {
+        document.getElementById("fDate").value = iso;
+        autoFillDayFromDate();
+      }
+    }
+
+    function renderLogCalendar() {
+      const grid = document.getElementById("logCalendarGrid");
+      const titleEl = document.getElementById("calMonthTitle");
+      if (!grid || !titleEl) return;
+
+      const monthNames = ["Januar", "Februar", "Mars", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Desember"];
+      titleEl.textContent = `${monthNames[calMonth]} ${calYear}`;
+
+      const todayIso = toLocalIso(new Date());
+      const firstDay = new Date(calYear, calMonth, 1);
+      const lastDay = new Date(calYear, calMonth + 1, 0);
+
+      // Find first weekday (Mon-Fri) in month and its column offset (0=Mon..4=Fri)
+      let cells = [];
+      let started = false;
+      for (let d = 1; d <= lastDay.getDate(); d++) {
+        const dt = new Date(calYear, calMonth, d, 12, 0, 0);
+        const dow = dt.getDay();
+        if (dow === 0 || dow === 6) continue;
+        if (!started) {
+          for (let pad = 1; pad < dow; pad++) cells.push(`<div class="cal-cell empty"></div>`);
+          started = true;
+        }
+        const iso = toLocalIso(dt);
+        const dayRides = appState.rides.filter(r => r.date === iso).sort((a, b) => getRideSlotOrder(a) - getRideSlotOrder(b));
+        const dots = dayRides.slice(0, 4).map(r => `<span class="cal-dot ${r.passenger === 'CasperVik' ? 'casper' : 'frida'}"></span>`).join("");
+        const isToday = iso === todayIso ? "today" : "";
+        const isSel = iso === selectedCalDate ? "selected" : "";
+        cells.push(`
+          <button type="button" class="cal-cell ${isToday} ${isSel}" onclick="selectCalDate('${iso}')">
+            <span class="cal-day-num">${d}</span>
+            <div class="cal-dots">${dots}</div>
+          </button>
+        `);
+      }
+      grid.innerHTML = cells.join("");
+
+      const bar = document.getElementById("calFilterBar");
+      const lbl = document.getElementById("calFilterLabel");
+      if (bar && lbl) {
+        if (selectedCalDate) {
+          bar.style.display = "flex";
+          lbl.textContent = `Viser ${getDayFromDate(selectedCalDate)} ${formatDateNO(selectedCalDate)}`;
+        } else {
+          bar.style.display = "none";
+        }
+      }
+    }
+
     function renderLogTable() {
       renderDriverQuickButtons();
       populateCarFilterOptions();
+      renderLogCalendar();
       const passFilter = document.getElementById("filterPassenger").value;
       const dayFilter = document.getElementById("filterDay") ? document.getElementById("filterDay").value : "ALL";
       const carFilter = document.getElementById("filterCar") ? document.getElementById("filterCar").value : "ALL";
       const q = document.getElementById("filterSearch").value.trim().toLowerCase();
       const filtered = [...appState.rides].sort(compareRidesDesc).filter(r => {
+        if (selectedCalDate && r.date !== selectedCalDate) return false;
         if (passFilter !== "ALL" && r.passenger !== passFilter) return false;
         const rDay = getDayFromDate(r.date) || r.day;
         if (dayFilter !== "ALL" && rDay !== dayFilter) return false;
@@ -2261,6 +2649,20 @@
         }).join("") : `<p style="font-size:13px; color:var(--text-muted);">Ikke nok turer ennå.</p>`;
       }
 
+      // Sjåfør-duell
+      const selA = document.getElementById("duelDriverA");
+      const selB = document.getElementById("duelDriverB");
+      if (selA && selB && sortedDrivers.length >= 2) {
+        const drvNames = sortedDrivers.map(([n]) => n);
+        const prevA = selA.value, prevB = selB.value;
+        const optsHtml = drvNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        selA.innerHTML = optsHtml;
+        selB.innerHTML = optsHtml;
+        selA.value = drvNames.includes(prevA) ? prevA : (drvNames.includes("Margit") ? "Margit" : drvNames[0]);
+        selB.value = drvNames.includes(prevB) ? prevB : (drvNames.includes("Vidar") && selA.value !== "Vidar" ? "Vidar" : drvNames.find(n => n !== selA.value) || drvNames[1]);
+        renderDriverDuel();
+      }
+
       const allNotes = [...rides].filter(r => r.note && r.note.trim()).sort(compareRidesDesc);
       document.getElementById("quotesWallContainer").innerHTML = allNotes.length
         ? allNotes.slice(0, 12).map(r => `
@@ -2272,8 +2674,46 @@
         : `<p style="font-size:13px; color:var(--text-muted);">Ingen gullkorn lagt inn ennå.</p>`;
     }
 
+    function renderDriverDuel() {
+      const a = document.getElementById("duelDriverA")?.value;
+      const b = document.getElementById("duelDriverB")?.value;
+      const tbl = document.getElementById("driverDuelTable");
+      if (!a || !b || !tbl) return;
+
+      const statsFor = (name) => {
+        const rs = appState.rides.filter(r => r.driver === name).sort(compareRidesDesc);
+        return {
+          total: rs.length,
+          casper: rs.filter(r => r.passenger === "CasperVik").length,
+          frida: rs.filter(r => r.passenger === "Frida").length,
+          morn: rs.filter(r => r.direction === "Til skolen").length,
+          aft: rs.filter(r => r.direction === "Hjem igjen").length,
+          last: rs.length ? formatDateNO(rs[0].date) : "-"
+        };
+      };
+      const sA = statsFor(a), sB = statsFor(b);
+      const row = (label, vA, vB, numA = null, numB = null) => {
+        const winA = numA !== null && numA > numB ? "win" : "";
+        const winB = numB !== null && numB > numA ? "win" : "";
+        return `
+          <div class="duel-row">
+            <span class="duel-val left ${winA}">${vA}</span>
+            <span class="duel-lbl">${label}</span>
+            <span class="duel-val right ${winB}">${vB}</span>
+          </div>`;
+      };
+      tbl.innerHTML = [
+        row("Turer totalt", sA.total, sB.total, sA.total, sB.total),
+        row("Casper", sA.casper, sB.casper, sA.casper, sB.casper),
+        row("Frida", sA.frida, sB.frida, sA.frida, sB.frida),
+        row("Morgen (08:00)", sA.morn, sB.morn, sA.morn, sB.morn),
+        row("Hjem (14:00)", sA.aft, sB.aft, sA.aft, sB.aft),
+        row("Sist sett", sA.last, sB.last)
+      ].join("");
+    }
+
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") { closeDriverModal(); closeCelebration(); closeLoginModal(); closeRideSheet(); }
+      if (e.key === "Escape") { closeDriverModal(); closeCelebration(); closeLoginModal(); closeRideSheet(); closeTipHistoryModal(); }
     });
 
     function renderAll() {
