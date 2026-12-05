@@ -24,8 +24,15 @@
       --accent: #f59e0b;
       --accent-hover: #d97706;
       --accent-soft: rgba(245, 158, 11, 0.14);
-      --blue: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.14);
+      --casper: #4ea8de;
+      --casper-solid: #3898d4;
+      --casper-soft: rgba(78, 168, 222, 0.16);
+      --frida: #e0425f;
+      --frida-solid: #b82442;
+      --frida-soft: rgba(196, 39, 69, 0.20);
+      --teal: #2dd4bf;
+      --morn: #f59e0b;
+      --aft: #a78bfa;
       --green: #30d158;
       --green-soft: rgba(48, 209, 88, 0.16);
       --purple: #bf5af2;
@@ -93,8 +100,8 @@
       background: var(--surface-hover); color: var(--text);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
-    .seg-btn.active.accent-casper { background: var(--accent); color: #09090b; }
-    .seg-btn.active.accent-frida { background: var(--blue); color: #09090b; }
+    .seg-btn.active.accent-casper { background: var(--casper-solid); color: #fafafa; }
+    .seg-btn.active.accent-frida { background: var(--frida-solid); color: #fafafa; }
 
     /* --- LAYOUT & TOPBAR --- */
     .app-container {
@@ -144,7 +151,7 @@
     }
     .cd-mini span { color: var(--text-muted); font-weight: 600; font-size: 11px; margin-left: 3px; }
     .cd-progress-wrap { width: 100%; height: 5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 9px; }
-    .cd-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--blue)); border-radius: 999px; }
+    .cd-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 999px; }
     .cd-details {
       display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
       font-size: 12px; color: var(--text-muted);
@@ -221,21 +228,21 @@
 
     /* --- PROGNOSE --- */
     .pred-item {
-      background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+      background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--casper);
       border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px;
     }
-    .pred-item.frida { border-left-color: var(--blue); }
+    .pred-item.frida { border-left-color: var(--frida); }
     .pred-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
     .pred-role { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
-    .pred-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-    .pred-item.frida .pred-badge { background: var(--blue-soft); color: var(--blue); }
+    .pred-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--casper-soft); color: var(--casper); }
+    .pred-item.frida .pred-badge { background: var(--frida-soft); color: var(--frida); }
     .pred-top3 { display: flex; flex-direction: column; gap: 6px; }
     .pred-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
     .pred-rank { width: 20px; font-size: 11px; font-weight: 800; color: var(--text-muted); }
     .pred-drv-name { width: 92px; flex-shrink: 0; font-weight: 700; }
     .pred-bar-bg { flex: 1; height: 7px; background: var(--bg); border-radius: 999px; overflow: hidden; }
-    .pred-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
-    .pred-item.frida .pred-bar-fill { background: var(--blue); }
+    .pred-bar-fill { height: 100%; border-radius: 999px; background: var(--casper); }
+    .pred-item.frida .pred-bar-fill { background: var(--frida); }
     .pred-row.rank-2 .pred-bar-fill, .pred-row.rank-3 .pred-bar-fill { opacity: 0.45; }
     .pred-pct { width: 38px; text-align: right; font-weight: 800; font-size: 12.5px; }
     .accuracy-pill {
@@ -252,7 +259,7 @@
     .tip-score-box.leader { border-color: var(--accent); }
     .tip-score-name { font-size: 14px; font-weight: 800; }
     .tip-score-sub { font-size: 11.5px; color: var(--text-muted); }
-    .tip-score-pts { font-size: 21px; font-weight: 900; color: var(--accent); }
+    .tip-score-pts { font-size: 21px; font-weight: 900; color: var(--casper); }
     .tip-form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
     .tip-active-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .tip-chip {
@@ -342,8 +349,9 @@
 
     /* --- TAGS, TABLES & MOBILE RIDE CARDS --- */
     .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
-    .tag-casper { background: var(--accent-soft); color: var(--accent); }
-    .tag-frida { background: var(--blue-soft); color: var(--blue); }
+    .tag-accent { background: var(--accent-soft); color: var(--accent); }
+    .tag-casper { background: var(--casper-soft); color: var(--casper); }
+    .tag-frida { background: var(--frida-soft); color: var(--frida); }
     .tag-brand-tesla { background: rgba(255, 69, 58, 0.14); color: #ff6961; }
     .tag-brand-ford { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
     .tag-brand-skoda { background: rgba(48, 209, 88, 0.14); color: #86efac; }
@@ -402,8 +410,8 @@
     .ma-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
     .ma-name { width: 96px; flex-shrink: 0; font-weight: 700; }
     .ma-bar-wrap { flex: 1; height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; display: flex; }
-    .ma-bar-morn { height: 100%; background: var(--accent); }
-    .ma-bar-aft { height: 100%; background: var(--blue); }
+    .ma-bar-morn { height: 100%; background: var(--morn); }
+    .ma-bar-aft { height: 100%; background: var(--aft); }
     .ma-counts { width: 78px; text-align: right; font-size: 12px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
     /* --- PLAIN WEEKDAY TEXT (NO BOX) --- */
@@ -457,13 +465,13 @@
     }
     .cal-cell:hover { border-color: var(--accent); }
     .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
-    .cal-cell.today { border-color: var(--blue); }
+    .cal-cell.today { border-color: rgba(255, 255, 255, 0.35); }
     .cal-cell.selected { border-color: var(--accent); background: var(--accent-soft); }
     .cal-day-num { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .cal-dots { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; min-height: 7px; }
     .cal-dot { width: 6px; height: 6px; border-radius: 50%; }
-    .cal-dot.casper { background: var(--accent); }
-    .cal-dot.frida { background: var(--blue); }
+    .cal-dot.casper { background: var(--casper); }
+    .cal-dot.frida { background: var(--frida); }
 
     /* --- SJÅFØR-DUELL --- */
     .duel-select-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 14px; }
@@ -500,7 +508,7 @@
     .bar-name { width: 105px; font-weight: 600; flex-shrink: 0; }
     .bar-track { flex: 1; height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
-    .bar-fill.blue { background: var(--blue); }
+    .bar-fill.teal { background: var(--teal); }
     .bar-count { width: 30px; text-align: right; font-weight: 700; color: var(--text-muted); }
 
     .quote-item {
@@ -626,7 +634,7 @@
     <div class="modal-card" style="max-width: 400px;">
       <div class="modal-top">
         <div>
-          <span class="tag tag-casper" style="margin-bottom: 8px;">Bø Taxi!</span>
+          <span class="tag tag-accent" style="margin-bottom: 8px;">Bø Taxi!</span>
           <h2 style="font-size: 22px; font-weight: 800;">Logg inn</h2>
         </div>
         <button type="button" class="modal-close" onclick="closeLoginModal()">&times;</button>
@@ -906,8 +914,8 @@
       <div class="card" style="margin-bottom: 16px;">
         <div class="card-header"><h3 class="card-title">Morgen (08:00) vs. Ettermiddag (14:00)</h3></div>
         <div class="ma-legend">
-          <span><span class="ma-dot" style="background:var(--accent);"></span>Til skolen (08:00)</span>
-          <span><span class="ma-dot" style="background:var(--blue);"></span>Hjem igjen (14:00)</span>
+          <span><span class="ma-dot" style="background:var(--morn);"></span>Til skolen (08:00)</span>
+          <span><span class="ma-dot" style="background:var(--aft);"></span>Hjem igjen (14:00)</span>
         </div>
         <div id="mornAftContainer"></div>
       </div>
@@ -1034,7 +1042,7 @@
     <div class="modal-card">
       <div class="modal-top">
         <div>
-          <span class="tag tag-casper" style="margin-bottom: 6px;" id="dmStatusBadge">Aktiv</span>
+          <span class="tag tag-accent" style="margin-bottom: 6px;" id="dmStatusBadge">Aktiv</span>
           <h2 id="dmName" style="font-size: 22px; font-weight: 900;">Sjåførnavn</h2>
           <p id="dmSub" style="font-size: 12.5px; color: var(--text-muted);"></p>
         </div>
@@ -1751,7 +1759,7 @@
       document.getElementById("tipScoreRow").innerHTML = `
         <div class="tip-score-box ${cPts > fPts ? 'leader' : ''}" onclick="openTipHistoryModal('CasperVik')" title="Trykk for alle tips">
           <div>
-            <div class="tip-score-name" style="color:var(--accent);">Casper</div>
+            <div class="tip-score-name" style="color:var(--casper);">Casper</div>
             <div class="tip-score-sub">${cHist.length} tips · ${cPct}%</div>
             <div class="tip-streak-line">${cSt.cur >= 2 ? `<span class="tip-streak-hot">${cSt.cur} på rad</span> · ` : ''}Rekord: ${cSt.best}</div>
           </div>
@@ -1759,11 +1767,11 @@
         </div>
         <div class="tip-score-box ${fPts > cPts ? 'leader' : ''}" onclick="openTipHistoryModal('Frida')" title="Trykk for alle tips">
           <div>
-            <div class="tip-score-name" style="color:var(--blue);">Frida</div>
+            <div class="tip-score-name" style="color:var(--frida);">Frida</div>
             <div class="tip-score-sub">${fHist.length} tips · ${fPct}%</div>
             <div class="tip-streak-line">${fSt.cur >= 2 ? `<span class="tip-streak-hot">${fSt.cur} på rad</span> · ` : ''}Rekord: ${fSt.best}</div>
           </div>
-          <div class="tip-score-pts" style="color:var(--blue);">${fPts} p</div>
+          <div class="tip-score-pts" style="color:var(--frida);">${fPts} p</div>
         </div>
       `;
 
@@ -1843,7 +1851,7 @@
 
       document.getElementById("dmStatsGrid").innerHTML = `
         <div class="modal-stat"><span class="num">${rides.length}</span><span class="lbl">Turer</span></div>
-        <div class="modal-stat"><span class="num" style="color:var(--accent);">${casperCnt} / <span style="color:var(--blue);">${fridaCnt}</span></span><span class="lbl">C / F</span></div>
+        <div class="modal-stat"><span class="num" style="color:var(--casper);">${casperCnt} / <span style="color:var(--frida);">${fridaCnt}</span></span><span class="lbl">C / F</span></div>
         <div class="modal-stat"><span class="num">${mornCnt} / ${aftCnt}</span><span class="lbl">Til / Hjem</span></div>
       `;
 
@@ -2022,8 +2030,8 @@
       document.getElementById("subtitleStats").textContent = `${uniqueDates} dager · ${rides.length} turer`;
       document.getElementById("kpiRow").innerHTML = `
         <div class="stat-card"><div class="stat-label">Turer totalt</div><div class="stat-value">${rides.length}</div><div class="stat-sub">${uniqueDates} skoledager</div></div>
-        <div class="stat-card"><div class="stat-label">Casper</div><div class="stat-value" style="color:var(--accent);">${casperRides}</div><div class="stat-sub">${rides.filter(r=>r.passenger==="CasperVik"&&r.direction==="Til skolen").length} til · ${rides.filter(r=>r.passenger==="CasperVik"&&r.direction==="Hjem igjen").length} hjem</div></div>
-        <div class="stat-card"><div class="stat-label">Frida</div><div class="stat-value" style="color:var(--blue);">${fridaRides}</div><div class="stat-sub">${rides.filter(r=>r.passenger==="Frida"&&r.direction==="Til skolen").length} til · ${rides.filter(r=>r.passenger==="Frida"&&r.direction==="Hjem igjen").length} hjem</div></div>
+        <div class="stat-card"><div class="stat-label">Casper</div><div class="stat-value" style="color:var(--casper);">${casperRides}</div><div class="stat-sub">${rides.filter(r=>r.passenger==="CasperVik"&&r.direction==="Til skolen").length} til · ${rides.filter(r=>r.passenger==="CasperVik"&&r.direction==="Hjem igjen").length} hjem</div></div>
+        <div class="stat-card"><div class="stat-label">Frida</div><div class="stat-value" style="color:var(--frida);">${fridaRides}</div><div class="stat-sub">${rides.filter(r=>r.passenger==="Frida"&&r.direction==="Til skolen").length} til · ${rides.filter(r=>r.passenger==="Frida"&&r.direction==="Hjem igjen").length} hjem</div></div>
         <div class="stat-card"><div class="stat-label">Bingo</div><div class="stat-value" style="color:var(--green); font-size:18px; padding-top:4px;">${getBingoLeaderText()}</div><div class="stat-sub">Mål: 25/25 ruter</div></div>
       `;
       renderDriverStatuses();
@@ -2150,8 +2158,8 @@
       const fLeads = fEval.count > cEval.count;
 
       document.getElementById("bingoScorebar").innerHTML = `
-        <div class="score-box ${cLeads ? 'leading' : ''}">${cLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3 style="color:var(--accent);">Casper</h3><div class="score-metrics"><div class="metric"><span class="num">${cEval.count}/25</span><span class="lbl">Ruter</span></div><div class="metric"><span class="num">${cEval.linesCount}</span><span class="lbl">Rader</span></div><div class="metric"><span class="num">${25 - cEval.count}</span><span class="lbl">Igjen</span></div></div></div>
-        <div class="score-box ${fLeads ? 'leading' : ''}">${fLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3 style="color:var(--blue);">Frida</h3><div class="score-metrics"><div class="metric"><span class="num">${fEval.count}/25</span><span class="lbl">Ruter</span></div><div class="metric"><span class="num">${fEval.linesCount}</span><span class="lbl">Rader</span></div><div class="metric"><span class="num">${25 - fEval.count}</span><span class="lbl">Igjen</span></div></div></div>
+        <div class="score-box ${cLeads ? 'leading' : ''}">${cLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3 style="color:var(--casper);">Casper</h3><div class="score-metrics"><div class="metric"><span class="num">${cEval.count}/25</span><span class="lbl">Ruter</span></div><div class="metric"><span class="num">${cEval.linesCount}</span><span class="lbl">Rader</span></div><div class="metric"><span class="num">${25 - cEval.count}</span><span class="lbl">Igjen</span></div></div></div>
+        <div class="score-box ${fLeads ? 'leading' : ''}">${fLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3 style="color:var(--frida);">Frida</h3><div class="score-metrics"><div class="metric"><span class="num">${fEval.count}/25</span><span class="lbl">Ruter</span></div><div class="metric"><span class="num">${fEval.linesCount}</span><span class="lbl">Rader</span></div><div class="metric"><span class="num">${25 - fEval.count}</span><span class="lbl">Igjen</span></div></div></div>
       `;
 
       const hintEl = document.getElementById("bingoHintText");
@@ -2648,7 +2656,7 @@
       const sortedCars = Object.entries(carCounts).sort((a, b) => b[1] - a[1]);
       const maxCar = sortedCars.length ? sortedCars[0][1] : 1;
       document.getElementById("carChartContainer").innerHTML = sortedCars.map(([label, cnt]) => `
-        <div class="bar-row"><div class="bar-name" style="width:140px;">${escapeHtml(label)}</div><div class="bar-track"><div class="bar-fill blue" style="width:${(cnt / maxCar) * 100}%"></div></div><div class="bar-count">${cnt}</div></div>
+        <div class="bar-row"><div class="bar-name" style="width:140px;">${escapeHtml(label)}</div><div class="bar-track"><div class="bar-fill teal" style="width:${(cnt / maxCar) * 100}%"></div></div><div class="bar-count">${cnt}</div></div>
       `).join("");
 
       let bestStreak = { len: 0, driver: "-", passenger: "-" };
@@ -2707,7 +2715,7 @@
                 <div class="ma-bar-morn" style="width:${mPct}%"></div>
                 <div class="ma-bar-aft" style="width:${aPct}%"></div>
               </div>
-              <div class="ma-counts"><span style="color:var(--accent);">${v.morn}</span> / <span style="color:var(--blue);">${v.aft}</span></div>
+              <div class="ma-counts"><span style="color:var(--morn);">${v.morn}</span> / <span style="color:var(--aft);">${v.aft}</span></div>
             </div>
           `;
         }).join("") : `<p style="font-size:13px; color:var(--text-muted);">Ikke nok turer ennå.</p>`;
