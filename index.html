@@ -511,6 +511,31 @@
       padding: 9px 12px; font-size: 13px;
     }
 
+    /* --- 3-WAY SEGMENTED CONTROL (STATISTIKK FILTER) --- */
+    .seg-control-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+      background: var(--surface); border: 1px solid var(--border-light);
+      border-radius: 11px; padding: 3px; margin-bottom: 16px; max-width: 360px;
+    }
+
+    /* --- UVANLIG BIL & KUN GULLKORN FILTER --- */
+    .tag-unusual {
+      background: var(--indigo-soft); color: var(--indigo);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+    }
+    .btn-secondary.filter-active {
+      background: var(--accent); color: #09090b; border-color: var(--accent);
+    }
+
+    /* --- SJÅFØRNOTAT I MODAL --- */
+    .dm-note-box { display: flex; flex-direction: column; gap: 8px; }
+    .dm-note-textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border-light); color: var(--text);
+      padding: 10px 12px; border-radius: var(--radius-sm); font-size: 14px; font-family: inherit;
+      resize: vertical; min-height: 64px; outline: none;
+    }
+    .dm-note-textarea:focus { border-color: var(--accent); }
+
     /* --- STATS & HALL OF FAME --- */
     .hof-card {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -803,22 +828,27 @@
       </div>
 
       <div class="card">
-        <div class="card-header">
+        <div class="card-header" id="recentRidesHeader">
           <h3 class="card-title">Siste 6 turer</h3>
-          <button type="button" class="btn-secondary" onclick="openRideSheet()">+ Ny tur</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" id="toggleRecentRidesBtn" class="btn-secondary" style="padding:6px 11px; font-size:12.5px;" onclick="toggleRecentRides()">Skjul</button>
+            <button type="button" class="btn-secondary" style="padding:6px 11px; font-size:12.5px;" onclick="openRideSheet()">+ Ny tur</button>
+          </div>
         </div>
-        <div class="table-wrap desktop-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Dato</th><th>Dag</th><th>Passasjer</th><th>Retning</th>
-                <th>Sjåfør</th><th>Bilmerke</th><th>Bilnr.</th><th>Skiltnr.</th><th>Notat</th>
-              </tr>
-            </thead>
-            <tbody id="recentRidesBody"></tbody>
-          </table>
+        <div id="recentRidesContent">
+          <div class="table-wrap desktop-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dato</th><th>Dag</th><th>Passasjer</th><th>Retning</th>
+                  <th>Sjåfør</th><th>Bilmerke</th><th>Bilnr.</th><th>Skiltnr.</th><th>Notat</th>
+                </tr>
+              </thead>
+              <tbody id="recentRidesBody"></tbody>
+            </table>
+          </div>
+          <div class="mobile-rides-list" id="recentRidesCards"></div>
         </div>
-        <div class="mobile-rides-list" id="recentRidesCards"></div>
       </div>
     </section>
 
@@ -881,6 +911,7 @@
             <select id="filterCar" style="width:auto; padding:7px 10px; font-size:13px;" onchange="renderLogTable()">
               <option value="ALL">Alle biler</option>
             </select>
+            <button type="button" id="filterNotesBtn" class="btn-secondary" style="padding:7px 11px; font-size:13px;" onclick="toggleNotesOnlyFilter()">Kun gullkorn</button>
             <input type="text" id="filterSearch" style="width:170px; padding:7px 10px; font-size:13px;" placeholder="Søk sjåfør, bil..." oninput="renderLogTable()" />
             <button type="button" class="btn-secondary" onclick="exportBackupJSON()">Backup</button>
             <button type="button" class="btn-primary" style="width:auto; padding:7px 13px; font-size:13px;" onclick="openRideSheet()">+ Ny tur</button>
@@ -903,6 +934,12 @@
 
     <!-- TAB 4: STATISTIKK -->
     <section id="tab-statistikk" class="tab-panel">
+      <div class="seg-control-3" id="statsFilterSeg">
+        <button type="button" class="seg-btn active" data-val="ALL" onclick="setStatsFilter('ALL')">Alle</button>
+        <button type="button" class="seg-btn" data-val="CasperVik" onclick="setStatsFilter('CasperVik')">Casper</button>
+        <button type="button" class="seg-btn" data-val="Frida" onclick="setStatsFilter('Frida')">Frida</button>
+      </div>
+
       <div class="card" style="margin-bottom: 16px;">
         <div class="card-header"><h3 class="card-title">Rekorder &amp; Hall of Fame</h3></div>
         <div class="grid-3" id="hallOfFameGrid" style="margin-bottom: 0;"></div>
@@ -1071,7 +1108,14 @@
       <div id="dmCarsList"></div>
       <div class="modal-section-title">Ukedager</div>
       <div id="dmDaysList"></div>
-      <div class="modal-section-title">Gullkorn &amp; notater</div>
+      <div class="modal-section-title">Notat om sjåføren</div>
+      <div class="dm-note-box">
+        <textarea id="dmDriverNote" class="dm-note-textarea" placeholder="F.eks. kallenavn, musikksmak, faste vaner..."></textarea>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:12.5px;" onclick="saveDriverNote()">Lagre notat</button>
+        </div>
+      </div>
+      <div class="modal-section-title">Gullkorn &amp; turnotater</div>
       <div id="dmQuotesList"></div>
     </div>
   </div>
@@ -1165,6 +1209,26 @@
     }
 
     function dirShort(dir) { return dir === "Til skolen" ? "↗ Til" : "↙ Hjem"; }
+
+    function isUnusualCarForRide(ride) {
+      if (!ride || !ride.driver || !ride.plate) return false;
+      const drvKey = ride.driver.trim().toLowerCase();
+      const plateCounts = {};
+      let totalWithPlate = 0;
+      appState.rides.forEach(r => {
+        if ((r.driver || "").trim().toLowerCase() === drvKey && r.plate && r.plate.trim()) {
+          const pk = normalizeKey(r.plate);
+          plateCounts[pk] = (plateCounts[pk] || 0) + 1;
+          totalWithPlate++;
+        }
+      });
+      if (totalWithPlate < 3) return false;
+      const sorted = Object.entries(plateCounts).sort((a, b) => b[1] - a[1]);
+      const [usualPlate, usualCount] = sorted[0];
+      // Only flag if the usual car represents at least 55% of their rides and this ride is a different plate
+      if ((usualCount / totalWithPlate) < 0.55) return false;
+      return normalizeKey(ride.plate) !== usualPlate;
+    }
 
     function formatDateNO(iso) {
       if (!iso) return "";
@@ -1264,7 +1328,7 @@
         rides: JSON.parse(JSON.stringify(INITIAL_RIDES)),
         statuses: JSON.parse(JSON.stringify(DEFAULT_STATUSES)),
         bingo: { boards: JSON.parse(JSON.stringify(DEFAULT_BOARDS)), checked: { "CasperVik": c, "Frida": f } },
-        tips: [], tipHistory: [], bingoLog: [], updatedAt: Date.now()
+        tips: [], tipHistory: [], bingoLog: [], driverNotes: {}, updatedAt: Date.now()
       };
     }
 
@@ -1281,6 +1345,7 @@
       if (!Array.isArray(st.tips)) st.tips = [];
       if (!Array.isArray(st.tipHistory)) st.tipHistory = [];
       if (!Array.isArray(st.bingoLog)) st.bingoLog = [];
+      if (!st.driverNotes || typeof st.driverNotes !== "object") st.driverNotes = {};
       return st;
     }
 
@@ -1878,7 +1943,22 @@
     }
 
     // --- DRIVER MODAL (BOTTOM SHEET ON MOBILE) ---
+    let activeModalDriver = null;
+
+    function saveDriverNote() {
+      if (!activeModalDriver) return;
+      const el = document.getElementById("dmDriverNote");
+      if (!el) return;
+      const val = el.value.trim();
+      if (!appState.driverNotes) appState.driverNotes = {};
+      if (val) appState.driverNotes[activeModalDriver] = val;
+      else delete appState.driverNotes[activeModalDriver];
+      saveState();
+      showToast(`Notat for ${activeModalDriver} lagret!`);
+    }
+
     function openDriverModal(driverName) {
+      activeModalDriver = driverName;
       const rides = appState.rides.filter(r => r.driver === driverName).sort(compareRidesDesc);
       const status = appState.statuses[driverName] || "Aktiv";
       const casperCnt = rides.filter(r => r.passenger === "CasperVik").length;
@@ -1925,6 +2005,8 @@
         ? notes.map(r => `<div class="quote-item">«${escapeHtml(r.note)}»<div class="quote-meta">${formatDateNO(r.date)} · ${displayName(r.passenger)} (${dirShort(r.direction)})</div></div>`).join("")
         : `<p style="font-size:13px; color:var(--text-muted);">Ingen gullkorn ennå.</p>`;
 
+      const noteEl = document.getElementById("dmDriverNote");
+      if (noteEl) noteEl.value = (appState.driverNotes && appState.driverNotes[driverName]) ? appState.driverNotes[driverName] : "";
       document.getElementById("driverModal").classList.add("open");
     }
 
@@ -1946,6 +2028,7 @@
             ${r.brand ? `<span class="tag ${bCls}">${escapeHtml(r.brand)}</span>` : ''}
             ${r.plate ? `<span class="rc-meta-pill">${escapeHtml(r.plate)}</span>` : ''}
             ${r.taxinr ? `<span class="rc-meta-pill">${escapeHtml(r.taxinr)}</span>` : ''}
+            ${isUnusualCarForRide(r) ? `<span class="tag tag-unusual">Uvanlig bil</span>` : ''}
           </div>
           ${r.note ? `<div class="rc-note">«${escapeHtml(r.note)}»</div>` : ''}
           ${withActions ? `
@@ -2115,7 +2198,24 @@
       showToast(`${driver}: ${status}`);
     }
 
+    function applyRecentRidesVisibility() {
+      const hidden = localStorage.getItem("bo_taxi_hide_recent") === "1";
+      const content = document.getElementById("recentRidesContent");
+      const btn = document.getElementById("toggleRecentRidesBtn");
+      const hdr = document.getElementById("recentRidesHeader");
+      if (content) content.style.display = hidden ? "none" : "block";
+      if (btn) btn.textContent = hidden ? "Vis" : "Skjul";
+      if (hdr) hdr.style.marginBottom = hidden ? "0" : "14px";
+    }
+
+    function toggleRecentRides() {
+      const hidden = localStorage.getItem("bo_taxi_hide_recent") === "1";
+      localStorage.setItem("bo_taxi_hide_recent", hidden ? "0" : "1");
+      applyRecentRidesVisibility();
+    }
+
     function renderRecentRides() {
+      applyRecentRidesVisibility();
       const sorted = [...appState.rides].sort(compareRidesDesc).slice(0, 6);
       document.getElementById("recentRidesBody").innerHTML = sorted.map(r => `
         <tr>
@@ -2124,7 +2224,7 @@
           <td>${dirShort(r.direction)}</td>
           <td><span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span></td>
           <td><span class="tag ${brandTagClass(r.brand)}">${escapeHtml(r.brand) || '-'}</span></td>
-          <td>${escapeHtml(r.taxinr) || '-'}</td><td>${escapeHtml(r.plate) || '-'}</td>
+          <td>${escapeHtml(r.taxinr) || '-'}</td><td>${escapeHtml(r.plate) || '-'}${isUnusualCarForRide(r) ? ' <span class="tag tag-unusual" style="margin-left:4px;">Uvanlig bil</span>' : ''}</td>
           <td class="note-cell">${r.note ? '«' + escapeHtml(r.note) + '»' : '-'}</td>
         </tr>
       `).join("");
@@ -2530,6 +2630,12 @@
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
     let selectedCalDate = null;
+    let filterNotesOnly = false;
+
+    function toggleNotesOnlyFilter() {
+      filterNotesOnly = !filterNotesOnly;
+      renderLogTable();
+    }
 
     function shiftCalendarMonth(delta) {
       calMonth += delta;
@@ -2653,12 +2759,15 @@
       populateCarFilterOptions();
       renderLogCalendar();
       const passFilter = document.getElementById("filterPassenger").value;
+      const notesBtn = document.getElementById("filterNotesBtn");
+      if (notesBtn) notesBtn.classList.toggle("filter-active", filterNotesOnly);
       const dayFilter = document.getElementById("filterDay") ? document.getElementById("filterDay").value : "ALL";
       const carFilter = document.getElementById("filterCar") ? document.getElementById("filterCar").value : "ALL";
       const q = document.getElementById("filterSearch").value.trim().toLowerCase();
       const filtered = [...appState.rides].sort(compareRidesDesc).filter(r => {
         if (selectedCalDate && r.date !== selectedCalDate) return false;
         if (passFilter !== "ALL" && r.passenger !== passFilter) return false;
+        if (filterNotesOnly && !(r.note && r.note.trim())) return false;
         const rDay = getDayFromDate(r.date) || r.day;
         if (dayFilter !== "ALL" && rDay !== dayFilter) return false;
         if (carFilter.startsWith("BRAND:") && (r.brand || "").trim() !== carFilter.slice(6)) return false;
@@ -2674,7 +2783,7 @@
           <td>${dirShort(r.direction)}</td>
           <td><span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span></td>
           <td><span class="tag ${brandTagClass(r.brand)}">${escapeHtml(r.brand) || '-'}</span></td>
-          <td>${escapeHtml(r.taxinr) || '-'}</td><td>${escapeHtml(r.plate) || '-'}</td>
+          <td>${escapeHtml(r.taxinr) || '-'}</td><td>${escapeHtml(r.plate) || '-'}${isUnusualCarForRide(r) ? ' <span class="tag tag-unusual" style="margin-left:4px;">Uvanlig bil</span>' : ''}</td>
           <td class="note-cell">${r.note ? '«' + escapeHtml(r.note) + '»' : '-'}</td>
           <td>
             <button class="btn-secondary" style="padding:4px 8px; font-size:12px;" onclick="editRide('${r.id}')">Rediger</button>
@@ -2686,8 +2795,23 @@
     }
 
     // --- STATS ---
+    let statsPassengerFilter = "ALL";
+
+    function setStatsFilter(val) {
+      statsPassengerFilter = val;
+      document.querySelectorAll("#statsFilterSeg .seg-btn").forEach(btn => {
+        const active = btn.dataset.val === val;
+        btn.classList.toggle("active", active);
+        btn.classList.toggle("accent-casper", active && val === "CasperVik");
+        btn.classList.toggle("accent-frida", active && val === "Frida");
+      });
+      renderStats();
+    }
+
     function renderStats() {
-      const rides = appState.rides;
+      const rides = statsPassengerFilter === "ALL"
+        ? appState.rides
+        : appState.rides.filter(r => r.passenger === statsPassengerFilter);
       const driverCounts = {}, carCounts = {};
       rides.forEach(r => {
         driverCounts[r.driver] = (driverCounts[r.driver] || 0) + 1;
