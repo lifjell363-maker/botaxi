@@ -841,7 +841,7 @@
               <thead>
                 <tr>
                   <th>Dato</th><th>Dag</th><th>Passasjer</th><th>Retning</th>
-                  <th>Sjåfør</th><th>Bilmerke</th><th>Bilnr.</th><th>Skiltnr.</th><th>Notat</th>
+                  <th>Sjåfør</th><th>Bilmerke</th><th>Skiltnr.</th><th>Bilnr. (Taxinr.)</th><th>Notat</th>
                 </tr>
               </thead>
               <tbody id="recentRidesBody"></tbody>
@@ -922,7 +922,7 @@
             <thead>
               <tr>
                 <th>Dato</th><th>Dag</th><th>Passasjer</th><th>Retning</th>
-                <th>Sjåfør</th><th>Bilmerke</th><th>Bilnr.</th><th>Skiltnr.</th><th>Notat</th><th>Handling</th>
+                <th>Sjåfør</th><th>Bilmerke</th><th>Skiltnr.</th><th>Bilnr. (Taxinr.)</th><th>Notat</th><th>Handling</th>
               </tr>
             </thead>
             <tbody id="fullLogBody"></tbody>
@@ -1065,7 +1065,7 @@
             </datalist>
           </div>
           <div>
-            <label class="field-lbl">Bilnr. (Taxinr.)</label>
+            <label class="field-lbl">Skiltnr.</label>
             <input type="text" id="fTaxinr" list="taxinrSuggestions" placeholder="EN 32016" oninput="syncCarFromTaxinr()" onchange="syncCarFromTaxinr()" />
             <datalist id="taxinrSuggestions">
               <option value="EN 32016"></option><option value="EN 90373"></option><option value="EH 34013"></option>
@@ -1073,7 +1073,7 @@
             </datalist>
           </div>
           <div>
-            <label class="field-lbl">Skiltnr.</label>
+            <label class="field-lbl">Bilnr. (Taxinr.)</label>
             <input type="text" id="fPlate" list="plateSuggestions" placeholder="TE 45" oninput="syncCarFromPlate()" onchange="syncCarFromPlate()" />
             <datalist id="plateSuggestions">
               <option value="TE 45"></option><option value="H- 15"></option><option value="VT 355"></option>
@@ -2621,7 +2621,7 @@
         opts += `<optgroup label="Bilmerke">` + brands.map(b => `<option value="BRAND:${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("") + `</optgroup>`;
       }
       if (plates.length) {
-        opts += `<optgroup label="Skiltnr.">` + plates.map(p => `<option value="PLATE:${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("") + `</optgroup>`;
+        opts += `<optgroup label="Bilnr. (Taxinr.)">` + plates.map(p => `<option value="PLATE:${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("") + `</optgroup>`;
       }
       sel.innerHTML = opts;
       if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
@@ -2815,7 +2815,7 @@
       const driverCounts = {}, carCounts = {};
       rides.forEach(r => {
         driverCounts[r.driver] = (driverCounts[r.driver] || 0) + 1;
-        const carKey = r.plate ? `${r.plate} (${r.brand})` : `${r.brand} (uten skilt)`;
+        const carKey = r.plate ? `${r.plate} (${r.brand})` : `${r.brand} (uten bilnr.)`;
         carCounts[carKey] = (carCounts[carKey] || 0) + 1;
       });
 
