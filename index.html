@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Bø Taxi! — Skoletaxi &amp; Bingo</title>
   <link rel="apple-touch-icon" sizes="180x180" href="https://lifjell363-maker.github.io/botaxi/icon.png?v=5" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif' font-weight='900' font-size='28' fill='%2309090b'%3EB%C3%98%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f4f4f5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif' font-weight='900' font-size='28' fill='%2309090b'%3EB%C3%98%3C/text%3E%3C/svg%3E" />
   <link rel="shortcut icon" href="https://lifjell363-maker.github.io/botaxi/icon.png?v=5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,17 +21,21 @@
       --border-light: rgba(255, 255, 255, 0.14);
       --text: #fafafa;
       --text-muted: #8e8e98;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent: #f4f4f5;
+      --accent-hover: #d4d4d8;
+      --accent-soft: rgba(244, 244, 245, 0.11);
       --casper: #4ea8de;
       --casper-solid: #3898d4;
+      --casper-hover: #2d84bd;
       --casper-soft: rgba(78, 168, 222, 0.16);
       --frida: #e0425f;
       --frida-solid: #b82442;
+      --frida-hover: #9e1d38;
       --frida-soft: rgba(196, 39, 69, 0.20);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
       --teal: #2dd4bf;
-      --morn: #f59e0b;
+      --morn: #2dd4bf;
       --aft: #a78bfa;
       --green: #30d158;
       --green-soft: rgba(48, 209, 88, 0.16);
@@ -74,6 +78,10 @@
       border-radius: var(--radius-sm); font-size: 15px; font-weight: 700; cursor: pointer;
     }
     .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary.btn-casper { background: var(--casper-solid); color: #fafafa; }
+    .btn-primary.btn-casper:hover { background: var(--casper-hover); }
+    .btn-primary.btn-frida { background: var(--frida-solid); color: #fafafa; }
+    .btn-primary.btn-frida:hover { background: var(--frida-hover); }
     .btn-secondary {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border-light);
       padding: 8px 13px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer;
@@ -151,7 +159,7 @@
     }
     .cd-mini span { color: var(--text-muted); font-weight: 600; font-size: 11px; margin-left: 3px; }
     .cd-progress-wrap { width: 100%; height: 5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 9px; }
-    .cd-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 999px; }
+    .cd-progress-bar { height: 100%; background: linear-gradient(90deg, var(--teal), var(--green)); border-radius: 999px; }
     .cd-details {
       display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
       font-size: 12px; color: var(--text-muted);
@@ -196,7 +204,7 @@
       width: 46px; height: 46px; border-radius: 50%;
       background: var(--accent); color: #09090b; border: none;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.16);
       cursor: pointer; margin: -10px 6px 0;
     }
     .tab-bar-plus svg { width: 24px; height: 24px; stroke-width: 2.8; }
@@ -222,7 +230,7 @@
 
     .driver-link {
       color: var(--text); font-weight: 700; cursor: pointer;
-      border-bottom: 1px dashed rgba(245, 158, 11, 0.5);
+      border-bottom: 1px dashed rgba(244, 244, 245, 0.35);
     }
     .driver-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
@@ -256,7 +264,8 @@
       background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
       padding: 11px 13px; display: flex; justify-content: space-between; align-items: center;
     }
-    .tip-score-box.leader { border-color: var(--accent); }
+    .tip-score-box.leader-casper { border-color: var(--casper); }
+    .tip-score-box.leader-frida { border-color: var(--frida); }
     .tip-score-name { font-size: 14px; font-weight: 800; }
     .tip-score-sub { font-size: 11.5px; color: var(--text-muted); }
     .tip-score-pts { font-size: 21px; font-weight: 900; color: var(--casper); }
@@ -278,7 +287,7 @@
     }
     .drought-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
     .drought-high { background: var(--red-soft); color: #ff6961; }
-    .drought-mid { background: var(--accent-soft); color: var(--accent); }
+    .drought-mid { background: var(--indigo-soft); color: var(--indigo); }
     .drought-low { background: var(--green-soft); color: var(--green); }
 
     .status-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 9px; }
@@ -293,11 +302,14 @@
     /* --- BINGO --- */
     .bingo-scorebar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
     .score-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; position: relative; }
-    .score-box.leading { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
+    .score-box.leading-casper { border-color: var(--casper); box-shadow: 0 0 0 1px rgba(78, 168, 222, 0.35); }
+    .score-box.leading-frida { border-color: var(--frida); box-shadow: 0 0 0 1px rgba(224, 66, 95, 0.35); }
     .leader-tag {
       position: absolute; top: 13px; right: 13px; background: var(--accent); color: #09090b;
       font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; text-transform: uppercase;
     }
+    .leader-tag.casper { background: var(--casper-solid); color: #fafafa; }
+    .leader-tag.frida { background: var(--frida-solid); color: #fafafa; }
     .score-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
     .score-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .metric { background: var(--surface-2); padding: 8px 10px; border-radius: 10px; text-align: center; }
@@ -314,8 +326,10 @@
     .bingo-header-row h4 { font-size: 15px; font-weight: 800; }
     .bingo-letters {
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px;
-      text-align: center; font-weight: 900; font-size: 15px; color: var(--accent);
+      text-align: center; font-weight: 900; font-size: 15px; color: var(--text-muted);
     }
+    .bingo-letters.casper { color: var(--casper); }
+    .bingo-letters.frida { color: var(--frida); }
     .bingo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .bingo-cell {
       aspect-ratio: 1 / 1; background: var(--surface-2); border: 1px solid var(--border);
@@ -337,11 +351,11 @@
     .bingo-cell.checked::before { transform: translateY(-50%) rotate(45deg); }
     .bingo-cell.checked::after { transform: translateY(-50%) rotate(-45deg); }
     .bingo-cell.bingo-line {
-      background: rgba(245, 158, 11, 0.16); border-color: var(--accent);
-      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.5);
+      background: rgba(48, 209, 88, 0.24); border-color: #4ade80;
+      box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.65);
     }
     .bingo-cell.bingo-line::before, .bingo-cell.bingo-line::after {
-      background: rgba(245, 158, 11, 0.58);
+      background: rgba(74, 222, 128, 0.72);
     }
     .bingo-cell span { position: relative; z-index: 1; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
     .bingo-cell.just-popped { animation: cellPop 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -403,6 +417,8 @@
     }
     .today-icon.done { background: var(--green-soft); color: var(--green); }
     .today-icon.missing { background: var(--accent-soft); color: var(--accent); }
+    .today-icon.missing.casper { background: var(--casper-soft); color: var(--casper); }
+    .today-icon.missing.frida { background: var(--frida-soft); color: var(--frida); }
 
     /* --- MORGEN VS ETTERMIDDAG --- */
     .ma-legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; }
@@ -432,14 +448,14 @@
       padding: 5px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
     .status-seg-btn.active-aktiv { background: var(--green-soft); color: var(--green); }
-    .status-seg-btn.active-ferie { background: var(--accent-soft); color: var(--accent); }
+    .status-seg-btn.active-ferie { background: var(--indigo-soft); color: var(--indigo); }
     .status-seg-btn.active-syk { background: var(--red-soft); color: #ff6961; }
 
     /* --- TIPPEKONKURRANSE CLICKABLE SCORE + STREAK --- */
     .tip-score-box { cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
     .tip-score-box:hover { background: var(--surface-hover); border-color: var(--border-light); }
     .tip-streak-line { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
-    .tip-streak-hot { color: var(--accent); font-weight: 800; }
+    .tip-streak-hot { color: var(--green); font-weight: 800; }
 
     /* --- TURLOGG TOPP: KALENDER + DAGOVERSIKT SIDE OM SIDE --- */
     .log-top-grid {
@@ -507,7 +523,7 @@
     .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 13px; }
     .bar-name { width: 105px; font-weight: 600; flex-shrink: 0; }
     .bar-track { flex: 1; height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+    .bar-fill { height: 100%; background: var(--indigo); border-radius: 999px; }
     .bar-fill.teal { background: var(--teal); }
     .bar-count { width: 30px; text-align: right; font-weight: 700; color: var(--text-muted); }
 
@@ -529,6 +545,8 @@
       padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .driver-chip.active { background: var(--accent); color: #09090b; border-color: var(--accent); }
+    .driver-chip.active.chip-casper { background: var(--casper-solid); color: #fafafa; border-color: var(--casper-solid); }
+    .driver-chip.active.chip-frida { background: var(--frida-solid); color: #fafafa; border-color: var(--frida-solid); }
     .driver-chip.inactive-drv { opacity: 0.45; }
 
     /* --- MODALS & iOS BOTTOM SHEETS --- */
@@ -591,7 +609,7 @@
     .celeb-card {
       position: relative; z-index: 2002; width: 100%; max-width: 460px; text-align: center;
       background: var(--surface); border: 2px solid var(--accent); border-radius: 24px; padding: 34px 24px;
-      box-shadow: 0 0 60px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 60px rgba(244, 244, 245, 0.22);
       animation: celebPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     @keyframes celebPop { 0% { opacity: 0; transform: scale(0.7) translateY(30px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
@@ -650,7 +668,7 @@
           <input type="password" id="loginPass" placeholder="Skriv inn passord..." autocomplete="current-password" required />
         </div>
         <div id="loginError" class="error-msg">Feil passord. Prøv igjen.</div>
-        <button type="submit" class="btn-primary">Logg inn</button>
+        <button type="submit" class="btn-primary btn-casper" id="loginSubmitBtn">Logg inn</button>
       </form>
     </div>
   </div>
@@ -757,7 +775,7 @@
               <span class="driver-quick-label">Velg sjåførtips</span>
               <div class="driver-quick-bar" id="tipDriverButtons"></div>
             </div>
-            <button type="submit" class="btn-primary" style="padding: 10px;">Lås inn tips</button>
+            <button type="submit" class="btn-primary btn-casper" id="tipSubmitBtn" style="padding: 10px;">Lås inn tips</button>
           </form>
           <div class="tip-active-list" id="activeTipsList"></div>
         </div>
@@ -1030,7 +1048,7 @@
             <input type="text" id="fNote" placeholder="F.eks. Spilte Billy Joel, møtte elg..." />
           </div>
           <div class="full" style="margin-top: 4px;">
-            <button type="submit" class="btn-primary" id="saveRideBtn">Lagre tur</button>
+            <button type="submit" class="btn-primary btn-casper" id="saveRideBtn">Lagre tur</button>
           </div>
         </div>
       </form>
@@ -1185,6 +1203,12 @@
         btn.classList.toggle("accent-casper", active && val === "CasperVik");
         btn.classList.toggle("accent-frida", active && val === "Frida");
       });
+      const saveBtn = document.getElementById("saveRideBtn");
+      if (saveBtn) {
+        saveBtn.classList.toggle("btn-casper", val === "CasperVik");
+        saveBtn.classList.toggle("btn-frida", val === "Frida");
+      }
+      updateDriverQuickHighlight();
     }
 
     function setRideDirection(val) {
@@ -1202,6 +1226,12 @@
         btn.classList.toggle("accent-casper", active && val === "CasperVik");
         btn.classList.toggle("accent-frida", active && val === "Frida");
       });
+      const tipBtn = document.getElementById("tipSubmitBtn");
+      if (tipBtn) {
+        tipBtn.classList.toggle("btn-casper", val === "CasperVik");
+        tipBtn.classList.toggle("btn-frida", val === "Frida");
+      }
+      updateTipDriverHighlight();
     }
 
     function setTipDirection(val) {
@@ -1345,6 +1375,11 @@
         btn.classList.toggle("accent-casper", active && user === "CasperVik");
         btn.classList.toggle("accent-frida", active && user === "Frida");
       });
+      const lBtn = document.getElementById("loginSubmitBtn");
+      if (lBtn) {
+        lBtn.classList.toggle("btn-casper", user === "CasperVik");
+        lBtn.classList.toggle("btn-frida", user === "Frida");
+      }
       document.getElementById("loginError").style.display = "none";
       document.getElementById("loginPass").focus();
     }
@@ -1622,11 +1657,20 @@
       if (el) el.textContent = val ? getDayFromDate(val) : "-";
     }
 
+    function updateTipDriverHighlight() {
+      const cur = document.getElementById("tipDriver").value;
+      const p = document.getElementById("tipPassenger").value;
+      document.querySelectorAll("#tipDriverButtons .driver-chip").forEach(btn => {
+        const isAct = btn.dataset.driver === cur && cur !== "";
+        btn.classList.toggle("active", isAct);
+        btn.classList.toggle("chip-casper", isAct && p === "CasperVik");
+        btn.classList.toggle("chip-frida", isAct && p === "Frida");
+      });
+    }
+
     function selectTipDriver(drv) {
       document.getElementById("tipDriver").value = drv;
-      document.querySelectorAll("#tipDriverButtons .driver-chip").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.driver === drv);
-      });
+      updateTipDriverHighlight();
     }
 
     function renderTipDriverButtons() {
@@ -1641,8 +1685,10 @@
         return (counts[b] || 0) - (counts[a] || 0) || a.localeCompare(b, "no");
       });
       const cur = document.getElementById("tipDriver").value;
+      const p = document.getElementById("tipPassenger").value;
+      const pCls = p === "Frida" ? "chip-frida" : "chip-casper";
       container.innerHTML = drivers.map(drv => `
-        <button type="button" class="driver-chip ${drv === cur ? 'active' : ''} ${appState.statuses[drv] !== 'Aktiv' ? 'inactive-drv' : ''}"
+        <button type="button" class="driver-chip ${drv === cur ? 'active ' + pCls : ''} ${appState.statuses[drv] !== 'Aktiv' ? 'inactive-drv' : ''}"
           data-driver="${escapeHtml(drv)}" onclick="selectTipDriver('${escapeHtml(drv)}')">${escapeHtml(drv)}</button>
       `).join("");
     }
@@ -1757,7 +1803,7 @@
       const fSt = computeTipStreaks("Frida");
 
       document.getElementById("tipScoreRow").innerHTML = `
-        <div class="tip-score-box ${cPts > fPts ? 'leader' : ''}" onclick="openTipHistoryModal('CasperVik')" title="Trykk for alle tips">
+        <div class="tip-score-box ${cPts > fPts ? 'leader-casper' : ''}" onclick="openTipHistoryModal('CasperVik')" title="Trykk for alle tips">
           <div>
             <div class="tip-score-name" style="color:var(--casper);">Casper</div>
             <div class="tip-score-sub">${cHist.length} tips · ${cPct}%</div>
@@ -1765,7 +1811,7 @@
           </div>
           <div class="tip-score-pts">${cPts} p</div>
         </div>
-        <div class="tip-score-box ${fPts > cPts ? 'leader' : ''}" onclick="openTipHistoryModal('Frida')" title="Trykk for alle tips">
+        <div class="tip-score-box ${fPts > cPts ? 'leader-frida' : ''}" onclick="openTipHistoryModal('Frida')" title="Trykk for alle tips">
           <div>
             <div class="tip-score-name" style="color:var(--frida);">Frida</div>
             <div class="tip-score-sub">${fHist.length} tips · ${fPct}%</div>
@@ -2007,7 +2053,7 @@
               <span class="today-slot-title">${s.label}</span>
               <span class="today-slot-sub">Ikke logget</span>
             </div>
-            <span class="today-icon missing">+</span>
+            <span class="today-icon missing ${s.passenger === 'CasperVik' ? 'casper' : 'frida'}">+</span>
           </button>`;
       }).join("");
 
@@ -2158,8 +2204,8 @@
       const fLeads = fEval.count > cEval.count;
 
       document.getElementById("bingoScorebar").innerHTML = `
-        <div class="score-box ${cLeads ? 'leading' : ''}">${cLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3 style="color:var(--casper);">Casper</h3><div class="score-metrics"><div class="metric"><span class="num">${cEval.count}/25</span><span class="lbl">Ruter</span></div><div class="metric"><span class="num">${cEval.linesCount}</span><span class="lbl">Rader</span></div><div class="metric"><span class="num">${25 - cEval.count}</span><span class="lbl">Igjen</span></div></div></div>
-        <div class="score-box ${fLeads ? 'leading' : ''}">${fLeads ? '<span class="leader-tag">Leder</span>' : ''}<h3 style="color:var(--frida);">Frida</h3><div class="score-metrics"><div class="metric"><span class="num">${fEval.count}/25</span><span class="lbl">Ruter</span></div><div class="metric"><span class="num">${fEval.linesCount}</span><span class="lbl">Rader</span></div><div class="metric"><span class="num">${25 - fEval.count}</span><span class="lbl">Igjen</span></div></div></div>
+        <div class="score-box ${cLeads ? 'leading-casper' : ''}">${cLeads ? '<span class="leader-tag casper">Leder</span>' : ''}<h3 style="color:var(--casper);">Casper</h3><div class="score-metrics"><div class="metric"><span class="num">${cEval.count}/25</span><span class="lbl">Ruter</span></div><div class="metric"><span class="num">${cEval.linesCount}</span><span class="lbl">Rader</span></div><div class="metric"><span class="num">${25 - cEval.count}</span><span class="lbl">Igjen</span></div></div></div>
+        <div class="score-box ${fLeads ? 'leading-frida' : ''}">${fLeads ? '<span class="leader-tag frida">Leder</span>' : ''}<h3 style="color:var(--frida);">Frida</h3><div class="score-metrics"><div class="metric"><span class="num">${fEval.count}/25</span><span class="lbl">Ruter</span></div><div class="metric"><span class="num">${fEval.linesCount}</span><span class="lbl">Rader</span></div><div class="metric"><span class="num">${25 - fEval.count}</span><span class="lbl">Igjen</span></div></div></div>
       `;
 
       const hintEl = document.getElementById("bingoHintText");
@@ -2177,7 +2223,7 @@
         return `
           <div class="bingo-card-wrap">
             <div class="bingo-header-row"><h4>Bø Taxi! BINGO — ${displayName(u)}</h4><span class="tag ${u === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${ev.count}/25</span></div>
-            <div class="bingo-letters"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div>
+            <div class="bingo-letters ${u === 'CasperVik' ? 'casper' : 'frida'}"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div>
             <div class="bingo-grid">${cellsHtml}</div>
           </div>
         `;
@@ -2225,7 +2271,7 @@
     }
 
     function spawnConfettiWave(x, y, count) {
-      const colors = ["#f59e0b", "#fbbf24", "#38bdf8", "#30d158", "#bf5af2", "#fafafa", "#ff453a"];
+      const colors = ["#4ea8de", "#e0425f", "#2dd4bf", "#30d158", "#a78bfa", "#fafafa"];
       for (let i = 0; i < count; i++) {
         const a = Math.random() * Math.PI * 2, s = 3.5 + Math.random() * 10;
         confettiParticles.push({
@@ -2342,8 +2388,12 @@
 
     function updateDriverQuickHighlight() {
       const cur = document.getElementById("fDriver").value.trim().toLowerCase();
-      document.querySelectorAll(".driver-chip").forEach(btn => {
-        btn.classList.toggle("active", (btn.dataset.driver || "").toLowerCase() === cur && cur !== "");
+      const p = document.getElementById("fPassenger").value;
+      document.querySelectorAll("#driverQuickButtons .driver-chip").forEach(btn => {
+        const isAct = (btn.dataset.driver || "").toLowerCase() === cur && cur !== "";
+        btn.classList.toggle("active", isAct);
+        btn.classList.toggle("chip-casper", isAct && p === "CasperVik");
+        btn.classList.toggle("chip-frida", isAct && p === "Frida");
       });
     }
 
@@ -2359,8 +2409,10 @@
         return (counts[b] || 0) - (counts[a] || 0) || a.localeCompare(b, "no");
       });
       const cur = document.getElementById("fDriver").value.trim().toLowerCase();
+      const p = document.getElementById("fPassenger").value;
+      const pCls = p === "Frida" ? "chip-frida" : "chip-casper";
       container.innerHTML = drivers.map(drv => `
-        <button type="button" class="driver-chip ${drv.toLowerCase() === cur && cur !== '' ? 'active' : ''} ${appState.statuses[drv] !== 'Aktiv' ? 'inactive-drv' : ''}"
+        <button type="button" class="driver-chip ${drv.toLowerCase() === cur && cur !== '' ? 'active ' + pCls : ''} ${appState.statuses[drv] !== 'Aktiv' ? 'inactive-drv' : ''}"
           data-driver="${escapeHtml(drv)}" onclick="selectQuickDriver('${escapeHtml(drv)}')">${escapeHtml(drv)}</button>
       `).join("");
     }
@@ -2586,7 +2638,7 @@
               <span class="today-slot-title">${s.label}</span>
               <span class="today-slot-sub">Ikke logget</span>
             </div>
-            <span class="today-icon missing">+</span>
+            <span class="today-icon missing ${s.passenger === 'CasperVik' ? 'casper' : 'frida'}">+</span>
           </button>`;
       }).join("");
 
