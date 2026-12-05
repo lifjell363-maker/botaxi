@@ -51,9 +51,14 @@
 
     /* --- BUTTONS & INPUTS --- */
     input, select {
-      width: 100%; background: var(--bg); border: 1px solid var(--border-light); color: var(--text);
+      width: 100%; max-width: 100%; min-width: 0; display: block;
+      background: var(--bg); border: 1px solid var(--border-light); color: var(--text);
       padding: 11px 13px; border-radius: var(--radius-sm); font-size: 15px; font-family: inherit;
       outline: none; transition: border-color 0.15s ease;
+    }
+    input[type="date"] {
+      -webkit-appearance: none; appearance: none;
+      min-height: 44px; padding: 10px 10px; font-size: 14px;
     }
     input:focus, select:focus { border-color: var(--accent); }
     .btn-primary {
@@ -247,7 +252,7 @@
     .tip-score-name { font-size: 14px; font-weight: 800; }
     .tip-score-sub { font-size: 11.5px; color: var(--text-muted); }
     .tip-score-pts { font-size: 21px; font-weight: 900; color: var(--accent); }
-    .tip-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .tip-form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
     .tip-active-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .tip-chip {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -419,10 +424,6 @@
       animation: modalPop 0.2s ease;
     }
     @keyframes modalPop { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-    .sheet-handle {
-      display: none; width: 38px; height: 4px; border-radius: 99px;
-      background: rgba(255, 255, 255, 0.22); margin: 0 auto 14px;
-    }
     .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
     .modal-close {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
@@ -434,7 +435,8 @@
     .modal-stat .num { display: block; font-size: 18px; font-weight: 800; }
     .modal-stat .lbl { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
     .modal-section-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 14px 0 8px; }
-    .sheet-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sheet-form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .sheet-form-grid > div, .tip-form-grid > div { min-width: 0; }
     .sheet-form-grid .full { grid-column: span 2; }
     .field-lbl { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
     .error-msg {
@@ -495,10 +497,9 @@
       .modal-backdrop.sheet-mobile { align-items: flex-end; padding: 0; }
       .modal-backdrop.sheet-mobile .modal-card {
         max-width: 100%; border-radius: 22px 22px 0 0; border-bottom: none;
-        padding: 12px 18px calc(22px + env(safe-area-inset-bottom));
+        padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
         animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .modal-backdrop.sheet-mobile .sheet-handle { display: block; }
       @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
     }
   </style>
@@ -508,7 +509,6 @@
   <!-- LOGIN MODAL -->
   <div id="loginView" class="modal-backdrop sheet-mobile" onclick="if(event.target === this) closeLoginModal()">
     <div class="modal-card" style="max-width: 400px;">
-      <div class="sheet-handle"></div>
       <div class="modal-top">
         <div>
           <span class="tag tag-casper" style="margin-bottom: 8px;">Bø Taxi!</span>
@@ -755,7 +755,6 @@
   <!-- RIDE FORM BOTTOM SHEET / MODAL -->
   <div id="rideSheetModal" class="modal-backdrop sheet-mobile" onclick="if(event.target === this) closeRideSheet()">
     <div class="modal-card">
-      <div class="sheet-handle"></div>
       <div class="modal-top">
         <h2 id="formCardTitle" style="font-size: 20px; font-weight: 800;">Legg til ny taxitur</h2>
         <button type="button" class="modal-close" onclick="closeRideSheet()">&times;</button>
@@ -842,7 +841,6 @@
   <!-- KLIKKBART SJÅFØRKORT (BOTTOM SHEET PÅ MOBIL) -->
   <div id="driverModal" class="modal-backdrop sheet-mobile" onclick="if(event.target === this) closeDriverModal()">
     <div class="modal-card">
-      <div class="sheet-handle"></div>
       <div class="modal-top">
         <div>
           <span class="tag tag-casper" style="margin-bottom: 6px;" id="dmStatusBadge">Aktiv</span>
