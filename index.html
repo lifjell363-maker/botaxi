@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Bø Taxi! — Skoletaxi &amp; Bingo</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="https://lifjell363-maker.github.io/botaxi/ikon.png?v=5" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f4f4f5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif' font-weight='900' font-size='28' fill='%2309090b'%3EB%C3%98%3C/text%3E%3C/svg%3E" />
-  <link rel="shortcut icon" href="https://lifjell363-maker.github.io/botaxi/ikon.png?v=5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lifjell363-maker.github.io/botaxi/ikon.png?v=6" />
+  <link rel="icon" type="image/png" href="https://lifjell363-maker.github.io/botaxi/ikon.png?v=6" />
+  <link rel="shortcut icon" type="image/png" href="https://lifjell363-maker.github.io/botaxi/ikon.png?v=6" />
   <link rel="manifest" href="manifest.json" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -123,9 +123,20 @@
       padding: 8px 4px 12px;
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .taxi-logo {
-      background: var(--accent); color: #09090b; font-weight: 900; font-size: 12px;
-      padding: 6px 9px; border-radius: 8px; letter-spacing: 0.05em; flex-shrink: 0;
+    .taxi-logo-img {
+      width: 38px; height: 38px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      display: block;
+    }
+    .login-brand-row {
+      display: flex; align-items: center; gap: 11px;
+    }
+    .login-logo-img {
+      width: 44px; height: 44px; border-radius: 11px; object-fit: cover; flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      display: block;
     }
     .topbar-title h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
     .topbar-title span { font-size: 12px; color: var(--text-muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -830,9 +841,12 @@
   <div id="loginView" class="modal-backdrop sheet-mobile" onclick="if(event.target === this) closeLoginModal()">
     <div class="modal-card" style="max-width: 400px;">
       <div class="modal-top">
-        <div>
-          <span class="tag tag-accent" style="margin-bottom: 8px;">Bø Taxi!</span>
-          <h2 style="font-size: 22px; font-weight: 800;">Logg inn</h2>
+        <div class="login-brand-row">
+          <img src="ikon.png?v=6" alt="Bø Taxi" class="login-logo-img" />
+          <div>
+            <span class="tag tag-accent" style="margin-bottom: 4px;">Bø Taxi!</span>
+            <h2 style="font-size: 21px; font-weight: 800; line-height: 1.15;">Logg inn</h2>
+          </div>
         </div>
         <button type="button" class="modal-close" onclick="closeLoginModal()">&times;</button>
       </div>
@@ -856,7 +870,7 @@
   <div id="appView" class="app-container">
     <header class="topbar">
       <div class="topbar-left">
-        <div class="taxi-logo">BØ TAXI</div>
+        <img src="ikon.png?v=6" alt="Bø Taxi" class="taxi-logo-img" />
         <div class="topbar-title">
           <h2>Skoletaxi &amp; Bingo</h2>
           <span id="subtitleStats">Laster...</span>
