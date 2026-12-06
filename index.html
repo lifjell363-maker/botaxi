@@ -359,6 +359,37 @@
     .bingo-cell.bingo-line::before, .bingo-cell.bingo-line::after {
       background: rgba(74, 222, 128, 0.72);
     }
+    /* Personfarger på bingobrettet (Casper = blå, Frida = rød/rosa) */
+    .bingo-grid.board-casper .bingo-cell.checked {
+      background: rgba(78, 168, 222, 0.16); border-color: var(--casper); color: #f0f9ff;
+    }
+    .bingo-grid.board-casper .bingo-cell.checked::before,
+    .bingo-grid.board-casper .bingo-cell.checked::after {
+      background: rgba(78, 168, 222, 0.56);
+    }
+    .bingo-grid.board-casper .bingo-cell.bingo-line {
+      background: rgba(78, 168, 222, 0.28); border-color: #7dd3fc;
+      box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.65);
+    }
+    .bingo-grid.board-casper .bingo-cell.bingo-line::before,
+    .bingo-grid.board-casper .bingo-cell.bingo-line::after {
+      background: rgba(125, 211, 252, 0.78);
+    }
+    .bingo-grid.board-frida .bingo-cell.checked {
+      background: rgba(224, 66, 95, 0.16); border-color: var(--frida); color: #fff1f2;
+    }
+    .bingo-grid.board-frida .bingo-cell.checked::before,
+    .bingo-grid.board-frida .bingo-cell.checked::after {
+      background: rgba(224, 66, 95, 0.56);
+    }
+    .bingo-grid.board-frida .bingo-cell.bingo-line {
+      background: rgba(224, 66, 95, 0.28); border-color: #fb7185;
+      box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.65);
+    }
+    .bingo-grid.board-frida .bingo-cell.bingo-line::before,
+    .bingo-grid.board-frida .bingo-cell.bingo-line::after {
+      background: rgba(251, 113, 133, 0.78);
+    }
     .bingo-cell span { position: relative; z-index: 1; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
     .bingo-cell.just-popped { animation: cellPop 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
     @keyframes cellPop { 0% { transform: scale(0.88); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
@@ -474,8 +505,13 @@
     /* --- KALENDERVISNING I TURLOGG --- */
     .cal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .cal-month-title { font-size: 15px; font-weight: 800; text-transform: capitalize; }
-    .cal-weekdays { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); }
-    .cal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .cal-weekdays { display: grid; grid-template-columns: 30px repeat(5, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .cal-grid { display: grid; grid-template-columns: 30px repeat(5, 1fr); gap: 6px; }
+    .cal-week-num {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: var(--text-muted); opacity: 0.72;
+      font-variant-numeric: tabular-nums; user-select: none;
+    }
     .cal-cell {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
       padding: 5px 4px; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
@@ -762,6 +798,11 @@
     /* --- RESPONSIVE MOBILE APP MODE --- */
     @media (max-width: 720px) {
       input, select, textarea { font-size: 16px !important; }
+      .topbar { flex-wrap: wrap; row-gap: 8px; padding: 6px 2px 12px; }
+      .topbar-left { width: 100%; }
+      .topbar-title h2 { font-size: 16.5px; }
+      .topbar-right { width: 100%; justify-content: flex-end; gap: 7px; }
+      #syncStatusPill { margin-right: auto; }
       .nav-tabs { display: none !important; }
       .ios-tab-bar.visible { display: grid; }
       .desktop-table-wrap { display: none; }
@@ -964,7 +1005,7 @@
             <div class="cal-month-title" id="calMonthTitle">Desember 2026</div>
             <button type="button" class="btn-secondary" style="padding:5px 11px;" onclick="shiftCalendarMonth(1)">&rsaquo;</button>
           </div>
-          <div class="cal-weekdays"><div>Man</div><div>Tir</div><div>Ons</div><div>Tor</div><div>Fre</div></div>
+          <div class="cal-weekdays"><div>Uke</div><div>Man</div><div>Tir</div><div>Ons</div><div>Tor</div><div>Fre</div></div>
           <div class="cal-grid" id="logCalendarGrid"></div>
         </div>
 
@@ -2453,7 +2494,7 @@
           <div class="bingo-card-wrap">
             <div class="bingo-header-row"><h4>Bø Taxi! BINGO — ${displayName(u)}</h4><span class="tag ${u === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${ev.count}/25</span></div>
             <div class="bingo-letters ${u === 'CasperVik' ? 'casper' : 'frida'}"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div>
-            <div class="bingo-grid">${cellsHtml}</div>
+            <div class="bingo-grid ${u === 'CasperVik' ? 'board-casper' : 'board-frida'}">${cellsHtml}</div>
           </div>
         `;
       }).join("");
@@ -2806,7 +2847,15 @@
       const firstDay = new Date(calYear, calMonth, 1);
       const lastDay = new Date(calYear, calMonth + 1, 0);
 
-      // Find first weekday (Mon-Fri) in month and its column offset (0=Mon..4=Fri)
+      function getISOWeekNumber(dateObj) {
+        const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+        const dayNum = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      }
+
+      // Build weekday rows (Mon-Fri) with ISO week number in column 1
       let cells = [];
       let started = false;
       for (let d = 1; d <= lastDay.getDate(); d++) {
@@ -2814,8 +2863,11 @@
         const dow = dt.getDay();
         if (dow === 0 || dow === 6) continue;
         if (!started) {
+          cells.push(`<div class="cal-week-num">${getISOWeekNumber(dt)}</div>`);
           for (let pad = 1; pad < dow; pad++) cells.push(`<div class="cal-cell empty"></div>`);
           started = true;
+        } else if (dow === 1) {
+          cells.push(`<div class="cal-week-num">${getISOWeekNumber(dt)}</div>`);
         }
         const iso = toLocalIso(dt);
         const dayRides = appState.rides.filter(r => r.date === iso).sort((a, b) => getRideSlotOrder(a) - getRideSlotOrder(b));
