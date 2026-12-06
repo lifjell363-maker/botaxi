@@ -785,7 +785,7 @@
     }
     .movies-toolbar-left { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1; }
     .movies-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
       gap: 14px;
     }
     .movie-card {
@@ -796,44 +796,39 @@
     .movie-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .movie-title { font-size: 16.5px; font-weight: 800; line-height: 1.25; }
     .movie-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .movie-avg-pill {
+    .movie-dice-pill {
       background: var(--surface-2); border: 1px solid var(--border-light);
-      padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 800;
       white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
+      color: var(--text);
     }
-    .movie-ratings-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    .movie-dice-pill.rated {
+      background: var(--accent-soft); border-color: rgba(244, 244, 245, 0.25); color: var(--accent);
     }
-    .movie-rating-box {
+    .movie-desc-box {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 11px; padding: 9px 11px;
+      border-radius: 11px; padding: 10px 12px; margin-top: 10px;
+      font-size: 13px; color: var(--text-muted); line-height: 1.45; word-break: break-word;
     }
-    .movie-rating-box.casper { border-left: 3px solid var(--casper); }
-    .movie-rating-box.frida { border-left: 3px solid var(--frida); }
-    .mr-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
-    .mr-who { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
-    .mr-dice { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .mr-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.38; word-break: break-word; }
     .movie-actions {
-      display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px;
+      display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px;
       border-top: 1px solid var(--border);
     }
     .dice-picker {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
     }
     .dice-btn {
       background: var(--bg); border: 1px solid var(--border-light); color: var(--text-muted);
-      padding: 8px 4px; border-radius: 8px; font-size: 14px; font-weight: 800;
+      padding: 9px 4px; border-radius: 9px; font-size: 14.5px; font-weight: 800;
       cursor: pointer; text-align: center; font-variant-numeric: tabular-nums;
     }
     .dice-btn:hover { border-color: var(--accent); color: var(--text); }
-    .dice-btn.active-casper { background: var(--casper-solid); border-color: var(--casper); color: #fafafa; }
-    .dice-btn.active-frida { background: var(--frida-solid); border-color: var(--frida); color: #fafafa; }
+    .dice-btn.active { background: var(--accent); border-color: var(--accent); color: #09090b; }
     .dice-btn.active-none { background: var(--surface-hover); border-color: var(--border-light); color: var(--text); }
     .movie-textarea {
       width: 100%; background: var(--bg); border: 1px solid var(--border-light); color: var(--text);
       padding: 10px 12px; border-radius: var(--radius-sm); font-size: 14px; font-family: inherit;
-      resize: vertical; min-height: 62px; outline: none;
+      resize: vertical; min-height: 80px; outline: none;
     }
     .movie-textarea:focus { border-color: var(--accent); }
 
@@ -1196,9 +1191,8 @@
             <input type="text" id="movieSearch" style="width: 210px; padding: 8px 11px; font-size: 13.5px;" placeholder="Søk film eller beskrivelse..." oninput="renderMovies()" />
             <select id="movieSort" style="width: auto; padding: 8px 11px; font-size: 13.5px;" onchange="renderMovies()">
               <option value="order">Nyeste først</option>
-              <option value="avg">Høyest snitt</option>
-              <option value="casper">Casper høyest</option>
-              <option value="frida">Frida høyest</option>
+              <option value="high">Høyest terningkast</option>
+              <option value="low">Lavest terningkast</option>
               <option value="title">A–Å</option>
             </select>
           </div>
@@ -1333,8 +1327,7 @@
       </div>
       <form id="movieForm" onsubmit="saveMovie(event)">
         <input type="hidden" id="editMovieId" value="" />
-        <input type="hidden" id="mCasperDice" value="0" />
-        <input type="hidden" id="mFridaDice" value="0" />
+        <input type="hidden" id="mDice" value="0" />
 
         <div class="sheet-form-grid">
           <div class="full">
@@ -1351,37 +1344,20 @@
           </div>
 
           <div class="full" style="margin-top: 4px;">
-            <label class="field-lbl" style="color: var(--casper); font-weight: 800;">Casper — Terningkast</label>
-            <div class="dice-picker" id="casperDicePicker">
-              <button type="button" class="dice-btn active-none" data-val="0" onclick="setMovieDice('CasperVik', 0)">–</button>
-              <button type="button" class="dice-btn" data-val="1" onclick="setMovieDice('CasperVik', 1)">1</button>
-              <button type="button" class="dice-btn" data-val="2" onclick="setMovieDice('CasperVik', 2)">2</button>
-              <button type="button" class="dice-btn" data-val="3" onclick="setMovieDice('CasperVik', 3)">3</button>
-              <button type="button" class="dice-btn" data-val="4" onclick="setMovieDice('CasperVik', 4)">4</button>
-              <button type="button" class="dice-btn" data-val="5" onclick="setMovieDice('CasperVik', 5)">5</button>
-              <button type="button" class="dice-btn" data-val="6" onclick="setMovieDice('CasperVik', 6)">6</button>
+            <label class="field-lbl" style="font-weight: 800;">Terningkast</label>
+            <div class="dice-picker" id="movieDicePicker">
+              <button type="button" class="dice-btn active-none" data-val="0" onclick="setMovieDice(0)">–</button>
+              <button type="button" class="dice-btn" data-val="1" onclick="setMovieDice(1)">1</button>
+              <button type="button" class="dice-btn" data-val="2" onclick="setMovieDice(2)">2</button>
+              <button type="button" class="dice-btn" data-val="3" onclick="setMovieDice(3)">3</button>
+              <button type="button" class="dice-btn" data-val="4" onclick="setMovieDice(4)">4</button>
+              <button type="button" class="dice-btn" data-val="5" onclick="setMovieDice(5)">5</button>
+              <button type="button" class="dice-btn" data-val="6" onclick="setMovieDice(6)">6</button>
             </div>
           </div>
           <div class="full">
-            <label class="field-lbl" for="mCasperDesc">Casper — Beskrivelse</label>
-            <textarea id="mCasperDesc" class="movie-textarea" placeholder="Hva syntes Casper om filmen?"></textarea>
-          </div>
-
-          <div class="full" style="margin-top: 2px;">
-            <label class="field-lbl" style="color: var(--frida); font-weight: 800;">Frida — Terningkast</label>
-            <div class="dice-picker" id="fridaDicePicker">
-              <button type="button" class="dice-btn active-none" data-val="0" onclick="setMovieDice('Frida', 0)">–</button>
-              <button type="button" class="dice-btn" data-val="1" onclick="setMovieDice('Frida', 1)">1</button>
-              <button type="button" class="dice-btn" data-val="2" onclick="setMovieDice('Frida', 2)">2</button>
-              <button type="button" class="dice-btn" data-val="3" onclick="setMovieDice('Frida', 3)">3</button>
-              <button type="button" class="dice-btn" data-val="4" onclick="setMovieDice('Frida', 4)">4</button>
-              <button type="button" class="dice-btn" data-val="5" onclick="setMovieDice('Frida', 5)">5</button>
-              <button type="button" class="dice-btn" data-val="6" onclick="setMovieDice('Frida', 6)">6</button>
-            </div>
-          </div>
-          <div class="full">
-            <label class="field-lbl" for="mFridaDesc">Frida — Beskrivelse</label>
-            <textarea id="mFridaDesc" class="movie-textarea" placeholder="Hva syntes Frida om filmen?"></textarea>
+            <label class="field-lbl" for="mDesc">Beskrivelse</label>
+            <textarea id="mDesc" class="movie-textarea" placeholder="Hva syntes dere om filmen?"></textarea>
           </div>
 
           <div class="full" style="margin-top: 4px;">
@@ -1478,12 +1454,12 @@
     const INITIAL_RIDES = [{"brand": "Škoda", "date": "2026-09-29", "day": "Tirsdag", "direction": "Til skolen", "driver": "Linda", "id": "r1", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-09-30", "day": "Onsdag", "direction": "Til skolen", "driver": "Elin", "id": "r2", "passenger": "CasperVik", "plate": "", "taxinr": "", "note": ""}, {"brand": "Ford", "date": "2026-09-30", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r3", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Hyundai", "date": "2026-10-01", "day": "Torsdag", "direction": "Til skolen", "driver": "Jonas", "id": "r4", "passenger": "CasperVik", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-10-01", "day": "Torsdag", "direction": "Hjem igjen", "driver": "Geir Olaf", "id": "r5", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Ford", "date": "2026-10-02", "day": "Fredag", "direction": "Til skolen", "driver": "Vidar", "id": "r6", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Hyundai", "date": "2026-10-02", "day": "Fredag", "direction": "Hjem igjen", "driver": "Jonas", "id": "r7", "passenger": "CasperVik", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-10-12", "day": "Mandag", "direction": "Til skolen", "driver": "Geir Olaf", "id": "r8", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Škoda", "date": "2026-10-12", "day": "Mandag", "direction": "Hjem igjen", "driver": "Linda", "id": "r9", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-10-13", "day": "Tirsdag", "direction": "Til skolen", "driver": "Geir Olaf", "id": "r10", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-10-13", "day": "Tirsdag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r11", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-10-14", "day": "Onsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r12", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Tesla", "date": "2026-10-15", "day": "Torsdag", "direction": "Til skolen", "driver": "Andreas S", "id": "r13", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Ford", "date": "2026-10-16", "day": "Fredag", "direction": "Til skolen", "driver": "Vidar", "id": "r14", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Ford", "date": "2026-10-16", "day": "Fredag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r15", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-10-19", "day": "Mandag", "direction": "Til skolen", "driver": "Margit", "id": "r16", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Ford", "date": "2026-10-19", "day": "Mandag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r17", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-10-20", "day": "Tirsdag", "direction": "Til skolen", "driver": "Geir Olaf", "id": "r18", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Hyundai", "date": "2026-10-26", "day": "Mandag", "direction": "Til skolen", "driver": "Jonas", "id": "r19", "passenger": "CasperVik", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-10-26", "day": "Mandag", "direction": "Hjem igjen", "driver": "Margit", "id": "r20", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Hyundai", "date": "2026-10-26", "day": "Mandag", "direction": "Til skolen", "driver": "Jonas", "id": "r21", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-10-26", "day": "Mandag", "direction": "Hjem igjen", "driver": "Andreas S", "id": "r22", "passenger": "Frida", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Tesla", "date": "2026-10-27", "day": "Tirsdag", "direction": "Til skolen", "driver": "Margit", "id": "r23", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-10-27", "day": "Tirsdag", "direction": "Til skolen", "driver": "Margit", "id": "r24", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-10-28", "day": "Onsdag", "direction": "Til skolen", "driver": "Geir Olaf", "id": "r25", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Škoda", "date": "2026-10-28", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Linda", "id": "r26", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-10-28", "day": "Onsdag", "direction": "Til skolen", "driver": "Geir Olaf", "id": "r27", "passenger": "Frida", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Hyundai", "date": "2026-10-28", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Jonas", "id": "r28", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Škoda", "date": "2026-10-29", "day": "Torsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r29", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Ford", "date": "2026-10-29", "day": "Torsdag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r30", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-10-29", "day": "Torsdag", "direction": "Til skolen", "driver": "Torgeir", "id": "r31", "passenger": "Frida", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Ford", "date": "2026-10-30", "day": "Fredag", "direction": "Til skolen", "driver": "Vidar", "id": "r32", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-10-30", "day": "Fredag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r33", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Škoda", "date": "2026-10-30", "day": "Fredag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r34", "passenger": "Frida", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-10-30", "day": "Fredag", "direction": "Hjem igjen", "driver": "Omar", "id": "r35", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-02", "day": "Mandag", "direction": "Til skolen", "driver": "Torgeir", "id": "r36", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-02", "day": "Mandag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r37", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-02", "day": "Mandag", "direction": "Til skolen", "driver": "Torgeir", "id": "r38", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Hyundai", "date": "2026-11-02", "day": "Mandag", "direction": "Hjem igjen", "driver": "Jonas", "id": "r39", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-11-03", "day": "Tirsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r40", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Škoda", "date": "2026-11-04", "day": "Onsdag", "direction": "Til skolen", "driver": "Linda", "id": "r41", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Ford", "date": "2026-11-04", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r42", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-11-05", "day": "Torsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r43", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-11-05", "day": "Torsdag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r44", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Ford", "date": "2026-11-06", "day": "Fredag", "direction": "Til skolen", "driver": "Vidar", "id": "r45", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-11-06", "day": "Fredag", "direction": "Hjem igjen", "driver": "Margit", "id": "r46", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-09", "day": "Mandag", "direction": "Til skolen", "driver": "Elin", "id": "r47", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Ford", "date": "2026-11-09", "day": "Mandag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r48", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Škoda", "date": "2026-11-09", "day": "Mandag", "direction": "Til skolen", "driver": "Linda", "id": "r49", "passenger": "Frida", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Škoda", "date": "2026-11-09", "day": "Mandag", "direction": "Hjem igjen", "driver": "Linda", "id": "r50", "passenger": "Frida", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-11-10", "day": "Tirsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r51", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-11-10", "day": "Tirsdag", "direction": "Til skolen", "driver": "Elin", "id": "r52", "passenger": "Frida", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Hyundai", "date": "2026-11-11", "day": "Onsdag", "direction": "Til skolen", "driver": "Jonas", "id": "r53", "passenger": "CasperVik", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Škoda", "date": "2026-11-11", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Linda", "id": "r54", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Hyundai", "date": "2026-11-11", "day": "Onsdag", "direction": "Til skolen", "driver": "Jonas", "id": "r55", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Ford", "date": "2026-11-11", "day": "Onsdag", "direction": "Hjem igjen", "driver": "Olav 2", "id": "r56", "passenger": "Frida", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Škoda", "date": "2026-11-12", "day": "Torsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r57", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-11-12", "day": "Torsdag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r58", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Tesla", "date": "2026-11-12", "day": "Torsdag", "direction": "Til skolen", "driver": "Margit", "id": "r59", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-13", "day": "Fredag", "direction": "Til skolen", "driver": "Elin", "id": "r60", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Škoda", "date": "2026-11-13", "day": "Fredag", "direction": "Hjem igjen", "driver": "Linda", "id": "r61", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-11-13", "day": "Fredag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r62", "passenger": "Frida", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Ford", "date": "2026-11-16", "day": "Mandag", "direction": "Til skolen", "driver": "Vidar", "id": "r63", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-11-16", "day": "Mandag", "direction": "Hjem igjen", "driver": "Torbjørn", "id": "r64", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-11-16", "day": "Mandag", "direction": "Til skolen", "driver": "Elin", "id": "r65", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Tesla", "date": "2026-11-16", "day": "Mandag", "direction": "Hjem igjen", "driver": "Olav 2", "id": "r66", "passenger": "Frida", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Tesla", "date": "2026-11-17", "day": "Tirsdag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r67", "passenger": "CasperVik", "plate": "VT 355", "taxinr": "EH 34013", "note": ""}, {"brand": "Tesla", "date": "2026-11-17", "day": "Tirsdag", "direction": "Hjem igjen", "driver": "Torgeir", "id": "r68", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Hyundai", "date": "2026-11-17", "day": "Tirsdag", "direction": "Til skolen", "driver": "Jonas", "id": "r69", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Hyundai", "date": "2026-11-17", "day": "Tirsdag", "direction": "Hjem igjen", "driver": "Jonas", "id": "r70", "passenger": "Frida", "plate": "TE59", "taxinr": "EN 92253", "note": ""}, {"brand": "Tesla", "date": "2026-11-19", "day": "Torsdag", "direction": "Til skolen", "driver": "Torgeir", "id": "r71", "passenger": "CasperVik", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Ford", "date": "2026-11-19", "day": "Torsdag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r72", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-11-19", "day": "Torsdag", "direction": "Til skolen", "driver": "Elin", "id": "r73", "passenger": "Frida", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Tesla", "date": "2026-11-20", "day": "Fredag", "direction": "Til skolen", "driver": "Torbjørn", "id": "r74", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}, {"brand": "Ford", "date": "2026-11-20", "day": "Fredag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r75", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Tesla", "date": "2026-11-20", "day": "Fredag", "direction": "Hjem igjen", "driver": "Andreas S", "id": "r76", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Škoda", "date": "2026-11-23", "day": "Mandag", "direction": "Til skolen", "driver": "Linda", "id": "r_1795417802720", "passenger": "CasperVik", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-11-23", "day": "Mandag", "direction": "Hjem igjen", "driver": "Margit", "id": "r_1795439686178", "passenger": "Frida", "plate": "TE 45", "taxinr": "EN 32016", "note": ""}, {"brand": "Ford", "date": "2026-11-23", "day": "Mandag", "direction": "Hjem igjen", "driver": "Vidar", "id": "r_1795453654939", "passenger": "CasperVik", "plate": "H- 15", "taxinr": "EN 90373", "note": ""}, {"brand": "Škoda", "date": "2026-11-24", "day": "Tirsdag", "direction": "Til skolen", "driver": "Linda", "id": "r_1795502924010", "passenger": "Frida", "plate": "VT 3092", "taxinr": "LJ 74828", "note": ""}, {"brand": "Tesla", "date": "2026-11-24", "day": "Tirsdag", "direction": "Til skolen", "driver": "Omar", "id": "r_1795504626203", "passenger": "CasperVik", "plate": "VT-347", "taxinr": "EN 80428", "note": ""}];
     const DEFAULT_BOARDS = { "CasperVik": ["Drikker energi drikk", "Omar", "Billy Joel!", "Samme sjåfør to ganger på rad", "Sjåføren klager på trafikken", "Åpner Bakluka", "Sjåføren nyser", "Andreas S", "Olav", "Linda", "Vidar", "Jonas", "Free!", "Se sin egen sjåfør på utsiden av bilen", "Sette seg framme", "Har på musikk", "Møte dyr", "Telefon samtale", "10 over grensa", "Torbjørn", "Elin", "Torgeir", "Se Vidar ha på beltet", "Geir Olaf", "Margit"], "Frida": ["Møte dyr", "Har på musikk", "Sjåføren klager på trafikken", "Linda", "Åpner Bakluka", "Omar", "Billy Joel!", "Sette seg framme", "Torbjørn", "Geir Olaf", "Andreas S", "Samme sjåfør to ganger på rad", "Free!", "10 over grensa", "Jonas", "Se sin egen sjåfør på utsiden av bilen", "Sjåføren nyser", "Margit", "Elin", "Telefon samtale", "Torgeir", "Se Vidar ha på beltet", "Drikker energi drikk", "Vidar", "Olav"] };
     const INITIAL_MOVIES = [
-      { id: "m_hg1", title: "The Hunger Games", year: "2012", date: "", casperDice: 0, fridaDice: 0, casperDesc: "", fridaDesc: "" },
-      { id: "m_hg2", title: "The Hunger Games: Catching Fire", year: "2013", date: "", casperDice: 0, fridaDice: 0, casperDesc: "", fridaDesc: "" },
-      { id: "m_hg3", title: "The Hunger Games: Mockingjay – Part 1", year: "2014", date: "", casperDice: 0, fridaDice: 0, casperDesc: "", fridaDesc: "" },
-      { id: "m_hg4", title: "The Hunger Games: Mockingjay – Part 2", year: "2015", date: "", casperDice: 0, fridaDice: 0, casperDesc: "", fridaDesc: "" },
-      { id: "m_hg5", title: "The Hunger Games: The Ballad of Songbirds & Snakes", year: "2023", date: "", casperDice: 0, fridaDice: 0, casperDesc: "", fridaDesc: "" },
-      { id: "m_hg6", title: "The Hunger Games: Sunrise on the Reaping", year: "2026", date: "", casperDice: 0, fridaDice: 0, casperDesc: "", fridaDesc: "" }
+      { id: "m_hg1", title: "The Hunger Games", year: "2012", date: "", dice: 0, desc: "" },
+      { id: "m_hg2", title: "The Hunger Games: Catching Fire", year: "2013", date: "", dice: 0, desc: "" },
+      { id: "m_hg3", title: "The Hunger Games: Mockingjay – Part 1", year: "2014", date: "", dice: 0, desc: "" },
+      { id: "m_hg4", title: "The Hunger Games: Mockingjay – Part 2", year: "2015", date: "", dice: 0, desc: "" },
+      { id: "m_hg5", title: "The Hunger Games: The Ballad of Songbirds & Snakes", year: "2023", date: "", dice: 0, desc: "" },
+      { id: "m_hg6", title: "The Hunger Games: Sunrise on the Reaping", year: "2026", date: "", dice: 0, desc: "" }
     ];
     const DEFAULT_STATUSES = {
       "Vidar": "Aktiv", "Torgeir": "Aktiv", "Torbjørn": "Aktiv", "Jonas": "Aktiv",
@@ -1674,6 +1650,16 @@
       if (!Array.isArray(st.bingoLog)) st.bingoLog = [];
       if (!st.driverNotes || typeof st.driverNotes !== "object") st.driverNotes = {};
       if (!Array.isArray(st.movies)) st.movies = JSON.parse(JSON.stringify(INITIAL_MOVIES));
+      st.movies.forEach(m => {
+        if (typeof m.dice !== "number") {
+          const vals = [Number(m.casperDice) || 0, Number(m.fridaDice) || 0].filter(v => v >= 1 && v <= 6);
+          m.dice = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+        }
+        if (typeof m.desc !== "string") {
+          const parts = [m.casperDesc, m.fridaDesc].filter(s => s && s.trim());
+          m.desc = parts.join(" / ");
+        }
+      });
       return st;
     }
 
@@ -3568,25 +3554,15 @@
       return `${DICE_ICONS[n]} ${n}/6`;
     }
 
-    function getMovieAvg(m) {
-      const vals = [Number(m.casperDice) || 0, Number(m.fridaDice) || 0].filter(v => v >= 1 && v <= 6);
-      if (!vals.length) return 0;
-      return vals.reduce((a, b) => a + b, 0) / vals.length;
-    }
-
-    function setMovieDice(who, val) {
+    function setMovieDice(val) {
       const n = Number(val) || 0;
-      const isCasper = who === "CasperVik";
-      document.getElementById(isCasper ? "mCasperDice" : "mFridaDice").value = String(n);
-      const picker = document.getElementById(isCasper ? "casperDicePicker" : "fridaDicePicker");
+      document.getElementById("mDice").value = String(n);
+      const picker = document.getElementById("movieDicePicker");
       if (!picker) return;
       picker.querySelectorAll(".dice-btn").forEach(btn => {
         const bVal = Number(btn.dataset.val);
-        btn.classList.remove("active-casper", "active-frida", "active-none");
-        if (bVal === n) {
-          if (n === 0) btn.classList.add("active-none");
-          else btn.classList.add(isCasper ? "active-casper" : "active-frida");
-        }
+        btn.classList.remove("active", "active-none");
+        if (bVal === n) btn.classList.add(n === 0 ? "active-none" : "active");
       });
     }
 
@@ -3598,10 +3574,8 @@
         document.getElementById("mTitle").value = "";
         document.getElementById("mYear").value = "";
         document.getElementById("mDate").value = toLocalIso(new Date());
-        document.getElementById("mCasperDesc").value = "";
-        document.getElementById("mFridaDesc").value = "";
-        setMovieDice("CasperVik", 0);
-        setMovieDice("Frida", 0);
+        document.getElementById("mDesc").value = "";
+        setMovieDice(0);
       }
       document.getElementById("movieSheetModal").classList.add("open");
     }
@@ -3614,15 +3588,13 @@
       const m = (appState.movies || []).find(item => item.id === id);
       if (!m) return;
       document.getElementById("editMovieId").value = m.id;
-      document.getElementById("movieFormTitle").textContent = "Rediger / vurder film";
+      document.getElementById("movieFormTitle").textContent = "Vurder / rediger film";
       document.getElementById("saveMovieBtn").textContent = "Oppdater film";
       document.getElementById("mTitle").value = m.title || "";
       document.getElementById("mYear").value = m.year || "";
       document.getElementById("mDate").value = m.date || "";
-      document.getElementById("mCasperDesc").value = m.casperDesc || "";
-      document.getElementById("mFridaDesc").value = m.fridaDesc || "";
-      setMovieDice("CasperVik", m.casperDice || 0);
-      setMovieDice("Frida", m.fridaDice || 0);
+      document.getElementById("mDesc").value = m.desc || "";
+      setMovieDice(m.dice || 0);
       openMovieSheet(true);
     }
 
@@ -3635,10 +3607,8 @@
         title: document.getElementById("mTitle").value.trim(),
         year: document.getElementById("mYear").value.trim(),
         date: document.getElementById("mDate").value,
-        casperDice: Number(document.getElementById("mCasperDice").value) || 0,
-        fridaDice: Number(document.getElementById("mFridaDice").value) || 0,
-        casperDesc: document.getElementById("mCasperDesc").value.trim(),
-        fridaDesc: document.getElementById("mFridaDesc").value.trim()
+        dice: Number(document.getElementById("mDice").value) || 0,
+        desc: document.getElementById("mDesc").value.trim()
       };
       if (!obj.title) return;
 
@@ -3669,21 +3639,18 @@
 
     function renderMovies() {
       const movies = Array.isArray(appState.movies) ? appState.movies : [];
-      const cRated = movies.filter(m => Number(m.casperDice) >= 1);
-      const fRated = movies.filter(m => Number(m.fridaDice) >= 1);
-      const cAvg = cRated.length ? (cRated.reduce((s, m) => s + Number(m.casperDice), 0) / cRated.length).toFixed(1) : "–";
-      const fAvg = fRated.length ? (fRated.reduce((s, m) => s + Number(m.fridaDice), 0) / fRated.length).toFixed(1) : "–";
-
-      const ratedAny = movies.filter(m => getMovieAvg(m) > 0).sort((a, b) => getMovieAvg(b) - getMovieAvg(a));
-      const topMovie = ratedAny.length ? ratedAny[0] : null;
+      const rated = movies.filter(m => Number(m.dice) >= 1 && Number(m.dice) <= 6);
+      const avg = rated.length ? (rated.reduce((s, m) => s + Number(m.dice), 0) / rated.length).toFixed(1) : "–";
+      const topMovie = rated.length ? [...rated].sort((a, b) => Number(b.dice) - Number(a.dice))[0] : null;
+      const sixes = rated.filter(m => Number(m.dice) === 6).length;
 
       const kpiEl = document.getElementById("moviesKpiRow");
       if (kpiEl) {
         kpiEl.innerHTML = `
-          <div class="stat-card"><div class="stat-label">Filmer sett</div><div class="stat-value">${movies.length}</div><div class="stat-sub">Logget sammen</div></div>
-          <div class="stat-card"><div class="stat-label">Snitt Casper</div><div class="stat-value" style="color:var(--casper);">${cAvg}</div><div class="stat-sub">${cRated.length} av ${movies.length} vurdert</div></div>
-          <div class="stat-card"><div class="stat-label">Snitt Frida</div><div class="stat-value" style="color:var(--frida);">${fAvg}</div><div class="stat-sub">${fRated.length} av ${movies.length} vurdert</div></div>
-          <div class="stat-card"><div class="stat-label">Toppfilm</div><div class="stat-value" style="font-size:16px; padding-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${topMovie ? escapeHtml(topMovie.title) : "Ikke vurdert"}</div><div class="stat-sub">${topMovie ? `Snitt ${getMovieAvg(topMovie).toFixed(1)} / 6` : "Gi terningkast for å kåre"}</div></div>
+          <div class="stat-card"><div class="stat-label">Filmer sett</div><div class="stat-value">${movies.length}</div><div class="stat-sub">${rated.length} vurdert</div></div>
+          <div class="stat-card"><div class="stat-label">Snitt</div><div class="stat-value">${avg}</div><div class="stat-sub">Av 6 mulige</div></div>
+          <div class="stat-card"><div class="stat-label">Terningkast 6</div><div class="stat-value" style="color:var(--green);">${sixes}</div><div class="stat-sub">Full pott</div></div>
+          <div class="stat-card"><div class="stat-label">Toppfilm</div><div class="stat-value" style="font-size:16px; padding-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${topMovie ? escapeHtml(topMovie.title) : "Ikke vurdert"}</div><div class="stat-sub">${topMovie ? formatDiceBadge(topMovie.dice) : "Gi terningkast for å kåre"}</div></div>
         `;
       }
 
@@ -3692,16 +3659,14 @@
 
       let list = [...movies];
       if (q) {
-        list = list.filter(m => `${m.title} ${m.year || ''} ${m.casperDesc || ''} ${m.fridaDesc || ''}`.toLowerCase().includes(q));
+        list = list.filter(m => `${m.title} ${m.year || ''} ${m.desc || ''}`.toLowerCase().includes(q));
       }
       if (sortMode === "order") {
         list.reverse();
-      } else if (sortMode === "avg") {
-        list.sort((a, b) => getMovieAvg(b) - getMovieAvg(a) || (a.title || "").localeCompare(b.title || "", "no"));
-      } else if (sortMode === "casper") {
-        list.sort((a, b) => (Number(b.casperDice) || 0) - (Number(a.casperDice) || 0));
-      } else if (sortMode === "frida") {
-        list.sort((a, b) => (Number(b.fridaDice) || 0) - (Number(a.fridaDice) || 0));
+      } else if (sortMode === "high") {
+        list.sort((a, b) => (Number(b.dice) || 0) - (Number(a.dice) || 0) || (a.title || "").localeCompare(b.title || "", "no"));
+      } else if (sortMode === "low") {
+        list.sort((a, b) => (Number(a.dice) || 99) - (Number(b.dice) || 99) || (a.title || "").localeCompare(b.title || "", "no"));
       } else if (sortMode === "title") {
         list.sort((a, b) => (a.title || "").localeCompare(b.title || "", "no"));
       }
@@ -3714,7 +3679,7 @@
       }
 
       grid.innerHTML = list.map(m => {
-        const avg = getMovieAvg(m);
+        const hasDice = Number(m.dice) >= 1 && Number(m.dice) <= 6;
         const metaParts = [];
         if (m.year) metaParts.push(escapeHtml(m.year));
         if (m.date) metaParts.push(`Sett ${formatDateNO(m.date)}`);
@@ -3726,23 +3691,10 @@
                   <div class="movie-title">${escapeHtml(m.title)}</div>
                   ${metaParts.length ? `<div class="movie-meta">${metaParts.join(" · ")}</div>` : ''}
                 </div>
-                <span class="movie-avg-pill">${avg > 0 ? `★ ${avg.toFixed(1)}` : "Ikke vurdert"}</span>
+                <span class="movie-dice-pill ${hasDice ? 'rated' : ''}">${formatDiceBadge(m.dice)}</span>
               </div>
-              <div class="movie-ratings-row" style="margin-top: 12px;">
-                <div class="movie-rating-box casper">
-                  <div class="mr-head">
-                    <span class="mr-who" style="color:var(--casper);">Casper</span>
-                    <span class="mr-dice" style="color:var(--casper);">${formatDiceBadge(m.casperDice)}</span>
-                  </div>
-                  <div class="mr-desc">${m.casperDesc ? escapeHtml(m.casperDesc) : '<span style="opacity:0.55;">Ingen beskrivelse ennå</span>'}</div>
-                </div>
-                <div class="movie-rating-box frida">
-                  <div class="mr-head">
-                    <span class="mr-who" style="color:var(--frida);">Frida</span>
-                    <span class="mr-dice" style="color:var(--frida);">${formatDiceBadge(m.fridaDice)}</span>
-                  </div>
-                  <div class="mr-desc">${m.fridaDesc ? escapeHtml(m.fridaDesc) : '<span style="opacity:0.55;">Ingen beskrivelse ennå</span>'}</div>
-                </div>
+              <div class="movie-desc-box">
+                ${m.desc ? escapeHtml(m.desc) : '<span style="opacity:0.55;">Ingen beskrivelse lagt inn ennå.</span>'}
               </div>
             </div>
             <div class="movie-actions">
