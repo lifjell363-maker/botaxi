@@ -624,6 +624,111 @@
       border-radius: 7px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
 
+    /* --- STATISTIKK TOPP-RAD + WRAPPED KNAPP --- */
+    .stats-top-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .stats-top-row .seg-control-3 { margin-bottom: 0; flex: 1; min-width: 220px; }
+    .btn-wrapped {
+      background: linear-gradient(135deg, rgba(78, 168, 222, 0.22), rgba(224, 66, 95, 0.24));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text); padding: 9px 16px; border-radius: 11px;
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+    }
+    .btn-wrapped:hover {
+      background: linear-gradient(135deg, rgba(78, 168, 222, 0.34), rgba(224, 66, 95, 0.36));
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    /* --- BØ TAXI WRAPPED FULLSKJERM --- */
+    .wrapped-overlay {
+      position: fixed; inset: 0; z-index: 2100;
+      background: #070709;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+      user-select: none;
+    }
+    .wrapped-overlay.open { display: flex; }
+    .wrapped-shell {
+      width: 100%; max-width: 430px; height: min(740px, 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-radius: 26px; border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 18px 20px 20px; position: relative; overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      transition: background 0.35s ease;
+    }
+    .wrapped-bg-0 { background: radial-gradient(circle at 20% 15%, rgba(78, 168, 222, 0.30), transparent 55%), radial-gradient(circle at 85% 85%, rgba(224, 66, 95, 0.28), transparent 55%), #111115; }
+    .wrapped-bg-1 { background: radial-gradient(circle at 80% 15%, rgba(129, 140, 248, 0.32), transparent 55%), radial-gradient(circle at 15% 85%, rgba(78, 168, 222, 0.22), transparent 55%), #111115; }
+    .wrapped-bg-2 { background: radial-gradient(circle at 25% 20%, rgba(45, 212, 191, 0.28), transparent 55%), radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.20), transparent 55%), #111115; }
+    .wrapped-bg-3 { background: radial-gradient(circle at 75% 20%, rgba(139, 92, 246, 0.32), transparent 55%), radial-gradient(circle at 20% 85%, rgba(224, 66, 95, 0.22), transparent 55%), #111115; }
+    .wrapped-bg-4 { background: radial-gradient(circle at 20% 20%, rgba(48, 209, 88, 0.28), transparent 55%), radial-gradient(circle at 80% 80%, rgba(45, 212, 191, 0.20), transparent 55%), #111115; }
+    .wrapped-bg-5 { background: radial-gradient(circle at 20% 20%, rgba(78, 168, 222, 0.28), transparent 50%), radial-gradient(circle at 80% 80%, rgba(224, 66, 95, 0.30), transparent 50%), #111115; }
+    .wrapped-bg-6 { background: radial-gradient(circle at 50% 10%, rgba(244, 244, 245, 0.16), transparent 55%), radial-gradient(circle at 20% 90%, rgba(78, 168, 222, 0.22), transparent 50%), radial-gradient(circle at 85% 90%, rgba(224, 66, 95, 0.22), transparent 50%), #111115; }
+
+    .wrapped-progress {
+      display: grid; gap: 5px; margin-bottom: 14px; position: relative; z-index: 3;
+    }
+    .wrapped-seg {
+      height: 3.5px; border-radius: 999px; background: rgba(255, 255, 255, 0.20); overflow: hidden;
+    }
+    .wrapped-seg.done, .wrapped-seg.active { background: #fafafa; }
+    .wrapped-seg.active { box-shadow: 0 0 8px rgba(255, 255, 255, 0.65); }
+
+    .wrapped-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      position: relative; z-index: 3;
+    }
+    .wrapped-brand {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(250, 250, 250, 0.78);
+    }
+    .wrapped-close {
+      background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fafafa; width: 32px; height: 32px; border-radius: 50%;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wrapped-body {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      padding: 16px 4px; position: relative; z-index: 2;
+      animation: wrappedIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes wrappedIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .wrapped-kicker {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 10px;
+    }
+    .wrapped-big {
+      font-size: clamp(32px, 8vw, 44px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.06;
+      margin-bottom: 10px;
+    }
+    .wrapped-sub {
+      font-size: 15px; color: rgba(250, 250, 250, 0.78); line-height: 1.45; margin-bottom: 18px;
+    }
+    .wrapped-stat-list {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .wrapped-stat-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px; padding: 10px 13px; font-size: 13.5px;
+    }
+    .wrapped-stat-pill span { color: var(--text-muted); font-weight: 600; }
+    .wrapped-stat-pill strong { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .wrapped-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      position: relative; z-index: 3; padding-top: 10px;
+    }
+    .wrapped-nav-btn {
+      background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fafafa; padding: 9px 15px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .wrapped-nav-btn.primary { background: #fafafa; color: #09090b; border-color: #fafafa; }
+    .wrapped-nav-btn:disabled { opacity: 0.3; pointer-events: none; }
+    .wrapped-counter { font-size: 12px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
     /* --- FULLT BRETT FEIRING --- */
     .celeb-overlay {
       position: fixed; inset: 0; z-index: 2000;
@@ -829,29 +934,7 @@
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header" id="recentRidesHeader">
-          <h3 class="card-title">Siste 6 turer</h3>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <button type="button" id="toggleRecentRidesBtn" class="btn-secondary" style="padding:6px 11px; font-size:12.5px;" onclick="toggleRecentRides()">Skjul</button>
-            <button type="button" class="btn-secondary" style="padding:6px 11px; font-size:12.5px;" onclick="openRideSheet()">+ Ny tur</button>
-          </div>
-        </div>
-        <div id="recentRidesContent">
-          <div class="table-wrap desktop-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Dato</th><th>Dag</th><th>Passasjer</th><th>Retning</th>
-                  <th>Sjåfør</th><th>Bilmerke</th><th>Skiltnr.</th><th>Bilnr. (Taxinr.)</th><th>Notat</th>
-                </tr>
-              </thead>
-              <tbody id="recentRidesBody"></tbody>
-            </table>
-          </div>
-          <div class="mobile-rides-list" id="recentRidesCards"></div>
-        </div>
-      </div>
+
     </section>
 
     <!-- TAB 2: BINGO -->
@@ -936,10 +1019,13 @@
 
     <!-- TAB 4: STATISTIKK -->
     <section id="tab-statistikk" class="tab-panel">
-      <div class="seg-control-3" id="statsFilterSeg">
-        <button type="button" class="seg-btn active" data-val="ALL" onclick="setStatsFilter('ALL')">Alle</button>
-        <button type="button" class="seg-btn" data-val="CasperVik" onclick="setStatsFilter('CasperVik')">Casper</button>
-        <button type="button" class="seg-btn" data-val="Frida" onclick="setStatsFilter('Frida')">Frida</button>
+      <div class="stats-top-row">
+        <div class="seg-control-3" id="statsFilterSeg">
+          <button type="button" class="seg-btn active" data-val="ALL" onclick="setStatsFilter('ALL')">Alle</button>
+          <button type="button" class="seg-btn" data-val="CasperVik" onclick="setStatsFilter('CasperVik')">Casper</button>
+          <button type="button" class="seg-btn" data-val="Frida" onclick="setStatsFilter('Frida')">Frida</button>
+        </div>
+        <button type="button" class="btn-wrapped" onclick="openWrapped()">&#10024; Bø Taxi Wrapped</button>
       </div>
 
       <div class="card" style="margin-bottom: 16px;">
@@ -1134,6 +1220,25 @@
         <button type="button" class="modal-close" onclick="closeTipHistoryModal()">&times;</button>
       </div>
       <div id="thModalList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- BØ TAXI WRAPPED OVERLAY -->
+  <div id="wrappedOverlay" class="wrapped-overlay" onclick="if(event.target === this) closeWrapped()">
+    <div id="wrappedShell" class="wrapped-shell wrapped-bg-0">
+      <div>
+        <div class="wrapped-progress" id="wrappedProgress"></div>
+        <div class="wrapped-topbar">
+          <span class="wrapped-brand" id="wrappedBrandLabel">BØ TAXI WRAPPED</span>
+          <button type="button" class="wrapped-close" onclick="closeWrapped()">&times;</button>
+        </div>
+      </div>
+      <div id="wrappedBody" class="wrapped-body"></div>
+      <div class="wrapped-footer">
+        <button type="button" id="wrappedPrevBtn" class="wrapped-nav-btn" onclick="stepWrapped(-1)">&lsaquo; Forrige</button>
+        <span id="wrappedCounter" class="wrapped-counter">1 / 7</span>
+        <button type="button" id="wrappedNextBtn" class="wrapped-nav-btn primary" onclick="stepWrapped(1)">Neste &rsaquo;</button>
+      </div>
     </div>
   </div>
 
@@ -1470,6 +1575,7 @@
         document.getElementById("loginPass").value = "";
         closeLoginModal();
         applyAuthUI(true);
+        flushPendingNewRide();
       } else {
         document.getElementById("loginError").style.display = "block";
       }
@@ -1508,10 +1614,37 @@
       showToast("Logget ut.");
     }
 
+    let pendingOpenNewRide = false;
+
+    function checkUrlQuickNewRide() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("ny") === "1") {
+        pendingOpenNewRide = true;
+        try {
+          const cleanUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState({}, document.title, cleanUrl);
+        } catch (e) {}
+      }
+    }
+
+    function flushPendingNewRide() {
+      if (pendingOpenNewRide && currentUser) {
+        pendingOpenNewRide = false;
+        setTimeout(() => openRideSheet(false), 120);
+      }
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
+      checkUrlQuickNewRide();
       const sessUser = localStorage.getItem("bo_taxi_logged_in");
-      if (sessUser && USERS[sessUser]) { currentUser = sessUser; applyAuthUI(true); }
-      else applyAuthUI(false);
+      if (sessUser && USERS[sessUser]) {
+        currentUser = sessUser;
+        applyAuthUI(true);
+        flushPendingNewRide();
+      } else {
+        applyAuthUI(false);
+        if (pendingOpenNewRide) openLoginModal();
+      }
       startCloudSync();
     });
 
@@ -2169,7 +2302,6 @@
       renderPredictions();
       renderTipping();
       renderDroughtTracker();
-      renderRecentRides();
     }
 
     function renderDriverStatuses() {
@@ -2200,38 +2332,7 @@
       showToast(`${driver}: ${status}`);
     }
 
-    function applyRecentRidesVisibility() {
-      const hidden = localStorage.getItem("bo_taxi_hide_recent") === "1";
-      const content = document.getElementById("recentRidesContent");
-      const btn = document.getElementById("toggleRecentRidesBtn");
-      const hdr = document.getElementById("recentRidesHeader");
-      if (content) content.style.display = hidden ? "none" : "block";
-      if (btn) btn.textContent = hidden ? "Vis" : "Skjul";
-      if (hdr) hdr.style.marginBottom = hidden ? "0" : "14px";
-    }
 
-    function toggleRecentRides() {
-      const hidden = localStorage.getItem("bo_taxi_hide_recent") === "1";
-      localStorage.setItem("bo_taxi_hide_recent", hidden ? "0" : "1");
-      applyRecentRidesVisibility();
-    }
-
-    function renderRecentRides() {
-      applyRecentRidesVisibility();
-      const sorted = [...appState.rides].sort(compareRidesDesc).slice(0, 6);
-      document.getElementById("recentRidesBody").innerHTML = sorted.map(r => `
-        <tr>
-          <td>${formatDateNO(r.date)}</td><td>${getDayFromDate(r.date) || r.day}</td>
-          <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${displayName(r.passenger)}</span></td>
-          <td>${dirShort(r.direction)}</td>
-          <td><span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span></td>
-          <td><span class="tag ${brandTagClass(r.brand)}">${escapeHtml(r.brand) || '-'}</span></td>
-          <td>${escapeHtml(r.taxinr) || '-'}</td><td>${escapeHtml(r.plate) || '-'}${isUnusualCarForRide(r) ? ' <span class="tag tag-unusual" style="margin-left:4px;">Uvanlig bil</span>' : ''}</td>
-          <td class="note-cell">${r.note ? '«' + escapeHtml(r.note) + '»' : '-'}</td>
-        </tr>
-      `).join("");
-      document.getElementById("recentRidesCards").innerHTML = sorted.map(r => renderRideCardHTML(r, false)).join("");
-    }
 
     // --- BINGO ---
     const WIN_LINES = [
@@ -2962,8 +3063,245 @@
       ].join("");
     }
 
+    // --- BØ TAXI WRAPPED ---
+    let wrappedSlides = [];
+    let wrappedIdx = 0;
+    let wrappedTouchStartX = 0;
+
+    function buildWrappedData() {
+      const scopeLabel = statsPassengerFilter === "ALL" ? "Alle turer" : displayName(statsPassengerFilter);
+      const rides = statsPassengerFilter === "ALL"
+        ? appState.rides
+        : appState.rides.filter(r => r.passenger === statsPassengerFilter);
+
+      const uniqueDates = new Set(rides.map(r => r.date)).size;
+      const casperCnt = appState.rides.filter(r => r.passenger === "CasperVik").length;
+      const fridaCnt = appState.rides.filter(r => r.passenger === "Frida").length;
+
+      // Top drivers
+      const drvMap = {};
+      rides.forEach(r => { if (r.driver) drvMap[r.driver] = (drvMap[r.driver] || 0) + 1; });
+      const topDrivers = Object.entries(drvMap).sort((a, b) => b[1] - a[1]);
+      const topDrv = topDrivers[0] || ["Ingen ennå", 0];
+      const topDrvPct = rides.length ? Math.round((topDrv[1] / rides.length) * 100) : 0;
+
+      // Top cars
+      const carMap = {};
+      rides.forEach(r => {
+        if (!r.plate && !r.brand) return;
+        const key = r.plate ? `${r.plate} (${r.brand || 'Bil'})` : r.brand;
+        if (!carMap[key]) carMap[key] = { count: 0, taxinr: r.taxinr || "" };
+        carMap[key].count++;
+      });
+      const topCars = Object.entries(carMap).sort((a, b) => b[1].count - a[1].count);
+      const topCar = topCars[0] || ["Ingen ennå", { count: 0, taxinr: "" }];
+
+      // Tipping
+      const cHist = appState.tipHistory.filter(h => h.tipper === "CasperVik");
+      const fHist = appState.tipHistory.filter(h => h.tipper === "Frida");
+      const cPts = cHist.filter(h => h.hit).length;
+      const fPts = fHist.filter(h => h.hit).length;
+      const cPct = cHist.length ? Math.round((cPts / cHist.length) * 100) : 0;
+      const fPct = fHist.length ? Math.round((fPts / fHist.length) * 100) : 0;
+      const cSt = computeTipStreaks("CasperVik");
+      const fSt = computeTipStreaks("Frida");
+      let tipLeader = "Uavgjort";
+      let tipLeaderColor = "#fafafa";
+      if (cPts > fPts) { tipLeader = "Casper"; tipLeaderColor = "var(--casper)"; }
+      else if (fPts > cPts) { tipLeader = "Frida"; tipLeaderColor = "var(--frida)"; }
+
+      // Longest streak
+      let bestStreak = { len: 0, driver: "-", passenger: "-" };
+      const streakTargets = statsPassengerFilter === "ALL" ? ["CasperVik", "Frida"] : [statsPassengerFilter];
+      streakTargets.forEach(p => {
+        const pRides = appState.rides.filter(r => r.passenger === p).sort((a, b) => a.date.localeCompare(b.date) || (a.direction === "Til skolen" ? -1 : 1));
+        let curDrv = "", curLen = 0;
+        pRides.forEach(r => {
+          if (r.driver === curDrv) curLen++; else { curDrv = r.driver; curLen = 1; }
+          if (curLen > bestStreak.len) bestStreak = { len: curLen, driver: curDrv, passenger: p };
+        });
+      });
+
+      // Bingo
+      const cEv = evaluateBoard("CasperVik"), fEv = evaluateBoard("Frida");
+      let bingoLead = "Helt likt!";
+      let bingoColor = "#fafafa";
+      if (cEv.count > fEv.count) { bingoLead = "Casper leder"; bingoColor = "var(--casper)"; }
+      else if (fEv.count > cEv.count) { bingoLead = "Frida leder"; bingoColor = "var(--frida)"; }
+
+      const summaryShareText = [
+        `Bø Taxi Wrapped 2026/27 (${scopeLabel})`,
+        `Turer: ${rides.length} (${uniqueDates} skoledager)`,
+        `Toppsjåfør: ${topDrv[0]} (${topDrv[1]} turer, ${topDrvPct}%)`,
+        `Mest brukte bil: ${topCar[0]} (${topCar[1].count} turer)`,
+        `Lengste rekke: ${bestStreak.len}x ${bestStreak.driver} (${displayName(bestStreak.passenger)})`,
+        `Tipping: Casper ${cPts} p · Frida ${fPts} p`,
+        `Bingo: Casper ${cEv.count}/25 · Frida ${fEv.count}/25`
+      ].join("\n");
+
+      return {
+        scopeLabel,
+        summaryShareText,
+        slides: [
+          {
+            kicker: `Bø Taxi Wrapped · ${scopeLabel}`,
+            html: `
+              <div class="wrapped-big">${rides.length} turer</div>
+              <div class="wrapped-sub">Fordelt på <strong>${uniqueDates} skoledager</strong> i 10. klasse så langt. Klar for å se hvem som har dominert bak rattet?</div>
+              <div class="wrapped-stat-list">
+                <div class="wrapped-stat-pill"><span>Casper</span><strong style="color:var(--casper);">${casperCnt} turer</strong></div>
+                <div class="wrapped-stat-pill"><span>Frida</span><strong style="color:var(--frida);">${fridaCnt} turer</strong></div>
+                <div class="wrapped-stat-pill"><span>Ulike sjåfører</span><strong>${topDrivers.length}</strong></div>
+              </div>
+            `
+          },
+          {
+            kicker: "Toppsjåfør",
+            html: `
+              <div class="wrapped-big">${escapeHtml(topDrv[0])}</div>
+              <div class="wrapped-sub">Har kjørt <strong>${topDrv[1]} turer</strong> — det er <strong>${topDrvPct}%</strong> av alle turene (${scopeLabel.toLowerCase()}).</div>
+              <div class="wrapped-stat-list">
+                ${topDrivers.slice(0, 3).map(([name, cnt], i) => `
+                  <div class="wrapped-stat-pill"><span>#${i + 1} ${escapeHtml(name)}</span><strong>${cnt} turer</strong></div>
+                `).join("")}
+              </div>
+            `
+          },
+          {
+            kicker: "Mest brukte bil",
+            html: `
+              <div class="wrapped-big">${escapeHtml(topCar[0])}</div>
+              <div class="wrapped-sub">${topCar[1].taxinr ? `Skiltnr. <strong>${escapeHtml(topCar[1].taxinr)}</strong> · ` : ""}Logget <strong>${topCar[1].count} ganger</strong> i år.</div>
+              <div class="wrapped-stat-list">
+                ${topCars.slice(0, 3).map(([car, info], i) => `
+                  <div class="wrapped-stat-pill"><span>#${i + 1} ${escapeHtml(car)}</span><strong>${info.count} turer</strong></div>
+                `).join("")}
+              </div>
+            `
+          },
+          {
+            kicker: "Tippemester",
+            html: `
+              <div class="wrapped-big" style="color:${tipLeaderColor};">${tipLeader}</div>
+              <div class="wrapped-sub">${cHist.length + fHist.length ? `Totalt ${cHist.length + fHist.length} avgjorte tips i tippekonkurransen.` : "Ingen avgjorte tips ennå — sett i gang og tipp!"}</div>
+              <div class="wrapped-stat-list">
+                <div class="wrapped-stat-pill"><span style="color:var(--casper);">Casper</span><strong>${cPts} p (${cPct}%) · Rekord ${cSt.best}</strong></div>
+                <div class="wrapped-stat-pill"><span style="color:var(--frida);">Frida</span><strong>${fPts} p (${fPct}%) · Rekord ${fSt.best}</strong></div>
+              </div>
+            `
+          },
+          {
+            kicker: "Lengste rekke",
+            html: `
+              <div class="wrapped-big">${bestStreak.len}x på rad</div>
+              <div class="wrapped-sub"><strong>${escapeHtml(bestStreak.driver)}</strong> kjørte <strong>${displayName(bestStreak.passenger)}</strong> ${bestStreak.len} turer på rad uten avbrudd.</div>
+              <div class="wrapped-stat-list">
+                <div class="wrapped-stat-pill"><span>Sjåfør</span><strong>${escapeHtml(bestStreak.driver)}</strong></div>
+                <div class="wrapped-stat-pill"><span>Passasjer</span><strong>${displayName(bestStreak.passenger)}</strong></div>
+              </div>
+            `
+          },
+          {
+            kicker: "Bingostilling",
+            html: `
+              <div class="wrapped-big" style="color:${bingoColor};">${bingoLead}</div>
+              <div class="wrapped-sub">Kampen om fullt brett (25/25 ruter) i Bø Taxi! BINGO.</div>
+              <div class="wrapped-stat-list">
+                <div class="wrapped-stat-pill"><span style="color:var(--casper);">Casper</span><strong>${cEv.count}/25 ruter · ${cEv.linesCount} rader</strong></div>
+                <div class="wrapped-stat-pill"><span style="color:var(--frida);">Frida</span><strong>${fEv.count}/25 ruter · ${fEv.linesCount} rader</strong></div>
+              </div>
+            `
+          },
+          {
+            kicker: `Oppsummering · ${scopeLabel}`,
+            html: `
+              <div class="wrapped-big" style="font-size:30px;">Bø Taxi 2026/27</div>
+              <div class="wrapped-stat-list" style="margin-bottom:14px;">
+                <div class="wrapped-stat-pill"><span>Turer</span><strong>${rides.length} (${uniqueDates} dager)</strong></div>
+                <div class="wrapped-stat-pill"><span>Toppsjåfør</span><strong>${escapeHtml(topDrv[0])} (${topDrv[1]})</strong></div>
+                <div class="wrapped-stat-pill"><span>Mest brukte bil</span><strong>${escapeHtml(topCar[0])}</strong></div>
+                <div class="wrapped-stat-pill"><span>Lengste rekke</span><strong>${bestStreak.len}x ${escapeHtml(bestStreak.driver)}</strong></div>
+                <div class="wrapped-stat-pill"><span>Tipping</span><strong><span style="color:var(--casper);">${cPts}</span> – <span style="color:var(--frida);">${fPts}</span></strong></div>
+                <div class="wrapped-stat-pill"><span>Bingo</span><strong><span style="color:var(--casper);">${cEv.count}/25</span> · <span style="color:var(--frida);">${fEv.count}/25</span></strong></div>
+              </div>
+              <button type="button" class="btn-primary" style="padding:11px;" onclick="copyWrappedSummary()">Kopier Wrapped-oppsummering</button>
+            `
+          }
+        ]
+      };
+    }
+
+    let lastWrappedShareText = "";
+
+    function copyWrappedSummary() {
+      if (!lastWrappedShareText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastWrappedShareText).then(() => showToast("Wrapped-oppsummering kopiert!")).catch(() => prompt("Kopier:", lastWrappedShareText));
+      } else {
+        prompt("Kopier:", lastWrappedShareText);
+      }
+    }
+
+    function openWrapped() {
+      const data = buildWrappedData();
+      wrappedSlides = data.slides;
+      lastWrappedShareText = data.summaryShareText;
+      wrappedIdx = 0;
+      document.getElementById("wrappedBrandLabel").textContent = `BØ TAXI WRAPPED · ${data.scopeLabel.toUpperCase()}`;
+      renderWrappedSlide();
+      document.getElementById("wrappedOverlay").classList.add("open");
+    }
+
+    function closeWrapped() {
+      document.getElementById("wrappedOverlay").classList.remove("open");
+    }
+
+    function stepWrapped(delta) {
+      const next = wrappedIdx + delta;
+      if (next < 0) return;
+      if (next >= wrappedSlides.length) { closeWrapped(); return; }
+      wrappedIdx = next;
+      renderWrappedSlide();
+    }
+
+    function renderWrappedSlide() {
+      const total = wrappedSlides.length;
+      const s = wrappedSlides[wrappedIdx];
+      const shell = document.getElementById("wrappedShell");
+      shell.className = `wrapped-shell wrapped-bg-${wrappedIdx % 7}`;
+
+      const prog = document.getElementById("wrappedProgress");
+      prog.style.gridTemplateColumns = `repeat(${total}, 1fr)`;
+      prog.innerHTML = wrappedSlides.map((_, i) => `<div class="wrapped-seg ${i < wrappedIdx ? 'done' : (i === wrappedIdx ? 'active' : '')}"></div>`).join("");
+
+      const body = document.getElementById("wrappedBody");
+      body.style.animation = "none";
+      body.offsetHeight;
+      body.style.animation = "";
+      body.innerHTML = `<div class="wrapped-kicker">${s.kicker}</div>${s.html}`;
+
+      document.getElementById("wrappedCounter").textContent = `${wrappedIdx + 1} / ${total}`;
+      document.getElementById("wrappedPrevBtn").disabled = wrappedIdx === 0;
+      document.getElementById("wrappedNextBtn").textContent = wrappedIdx === total - 1 ? "Ferdig" : "Neste ›";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const shell = document.getElementById("wrappedShell");
+      if (shell) {
+        shell.addEventListener("touchstart", e => { wrappedTouchStartX = e.changedTouches[0].clientX; }, { passive: true });
+        shell.addEventListener("touchend", e => {
+          const dx = e.changedTouches[0].clientX - wrappedTouchStartX;
+          if (Math.abs(dx) > 45) stepWrapped(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+    });
+
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") { closeDriverModal(); closeCelebration(); closeLoginModal(); closeRideSheet(); closeTipHistoryModal(); }
+      if (e.key === "Escape") { closeDriverModal(); closeCelebration(); closeLoginModal(); closeRideSheet(); closeTipHistoryModal(); closeWrapped(); }
+      if (document.getElementById("wrappedOverlay")?.classList.contains("open")) {
+        if (e.key === "ArrowRight") stepWrapped(1);
+        else if (e.key === "ArrowLeft") stepWrapped(-1);
+      }
     });
 
     function renderAll() {
