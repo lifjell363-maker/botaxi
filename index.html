@@ -438,23 +438,6 @@
     .rc-actions { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end; }
 
     /* --- SAMKJØRING HJEM (BLI MED I BILEN) --- */
-    .shared-quick-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
-      padding-top: 10px; border-top: 1px solid var(--border);
-    }
-    .shared-quick-btn {
-      background: var(--bg); border: 1px solid var(--border-light); color: var(--text-muted);
-      padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-      text-align: center;
-    }
-    .shared-quick-btn:hover { border-color: var(--accent); color: var(--text); }
-    .shared-quick-btn.active-casper {
-      background: var(--casper-soft); border-color: var(--casper); color: var(--casper);
-    }
-    .shared-quick-btn.active-frida {
-      background: var(--frida-soft); border-color: var(--frida); color: var(--frida);
-    }
     .today-slot.shared-done {
       background: rgba(129, 140, 248, 0.11); border-color: rgba(129, 140, 248, 0.38);
     }
@@ -1002,7 +985,6 @@
           </div>
         </div>
         <div class="today-grid" id="todayCheckGrid"></div>
-        <div class="shared-quick-bar" id="todaySharedBar"></div>
       </div>
 
       <div class="grid-4" id="kpiRow"></div>
@@ -1129,7 +1111,6 @@
               </div>
             </div>
             <div class="cal-day-slots" id="calDetailSlots"></div>
-            <div class="shared-quick-bar" id="calSharedBar"></div>
           </div>
         </div>
       </div>
@@ -1657,46 +1638,6 @@
       pill.textContent = isShared ? "På" : "Av";
       btn.classList.remove("active-casper", "active-frida");
       if (isShared) btn.classList.add(host === "Frida" ? "active-frida" : "active-casper");
-    }
-
-    function toggleSharedRideHome(hostPassenger, targetIso) {
-      const dir = "Hjem igjen";
-      const existing = appState.rides.find(r => r.date === targetIso && r.passenger === hostPassenger && r.direction === dir);
-      const guestName = hostPassenger === "CasperVik" ? "Frida" : "Casper";
-      const hostName = displayName(hostPassenger);
-
-      if (existing) {
-        existing.sharedRide = !existing.sharedRide;
-        if (existing.sharedRide) {
-          // Ensure the other person's home ride isn't also marked shared the opposite way
-          const otherHost = hostPassenger === "CasperVik" ? "Frida" : "CasperVik";
-          const otherRide = appState.rides.find(r => r.date === targetIso && r.passenger === otherHost && r.direction === dir);
-          if (otherRide && otherRide.sharedRide) otherRide.sharedRide = false;
-        }
-        saveState();
-        showToast(existing.sharedRide
-          ? `${guestName} ble med i ${hostName}s bil hjem! (Statistikk uendret)`
-          : `Fjernet at ${guestName} ble med i ${hostName}s bil.`
-        );
-      } else {
-        openRideSheetForSlot(hostPassenger, dir, targetIso, true);
-        showToast(`Velg sjåfør for ${hostName}s bil (${guestName} er markert som med).`);
-      }
-    }
-
-    function renderSharedQuickBarHTML(targetIso) {
-      const cHome = appState.rides.find(r => r.date === targetIso && r.passenger === "CasperVik" && r.direction === "Hjem igjen");
-      const fHome = appState.rides.find(r => r.date === targetIso && r.passenger === "Frida" && r.direction === "Hjem igjen");
-      const fridaWithCasper = Boolean(cHome && cHome.sharedRide);
-      const casperWithFrida = Boolean(fHome && fHome.sharedRide);
-      return `
-        <button type="button" class="shared-quick-btn ${fridaWithCasper ? 'active-casper' : ''}" onclick="toggleSharedRideHome('CasperVik', '${targetIso}')">
-          ${fridaWithCasper ? '✓ ' : ''}Frida i Caspers bil hjem
-        </button>
-        <button type="button" class="shared-quick-btn ${casperWithFrida ? 'active-frida' : ''}" onclick="toggleSharedRideHome('Frida', '${targetIso}')">
-          ${casperWithFrida ? '✓ ' : ''}Casper i Fridas bil hjem
-        </button>
-      `;
     }
 
     function setRideDirection(val) {
@@ -2621,8 +2562,6 @@
 
       const grid = document.getElementById("todayCheckGrid");
       if (grid) grid.innerHTML = htmlSlots;
-      const sharedBar = document.getElementById("todaySharedBar");
-      if (sharedBar) sharedBar.innerHTML = renderSharedQuickBarHTML(targetIso);
       const pill = document.getElementById("todayProgressPill");
       if (pill) {
         pill.textContent = `${doneCount}/4 logget`;
@@ -3252,8 +3191,6 @@
             <span class="today-icon missing ${s.passenger === 'CasperVik' ? 'casper' : 'frida'}">+</span>
           </button>`;
       }).join("");
-      const calSharedBar = document.getElementById("calSharedBar");
-      if (calSharedBar) calSharedBar.innerHTML = renderSharedQuickBarHTML(targetIso);
 
       if (progEl) {
         progEl.textContent = `${doneCount}/4 logget`;
