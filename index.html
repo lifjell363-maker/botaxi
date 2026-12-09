@@ -437,6 +437,50 @@
     }
     .rc-actions { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end; }
 
+    /* --- SAMKJØRING HJEM (BLI MED I BILEN) --- */
+    .shared-quick-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
+      padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .shared-quick-btn {
+      background: var(--bg); border: 1px solid var(--border-light); color: var(--text-muted);
+      padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+      text-align: center;
+    }
+    .shared-quick-btn:hover { border-color: var(--accent); color: var(--text); }
+    .shared-quick-btn.active-casper {
+      background: var(--casper-soft); border-color: var(--casper); color: var(--casper);
+    }
+    .shared-quick-btn.active-frida {
+      background: var(--frida-soft); border-color: var(--frida); color: var(--frida);
+    }
+    .today-slot.shared-done {
+      background: rgba(129, 140, 248, 0.11); border-color: rgba(129, 140, 248, 0.38);
+    }
+    .today-slot.shared-done .today-slot-sub { color: #c7d2fe; font-weight: 600; }
+    .today-icon.shared { background: var(--indigo-soft); color: var(--indigo); font-size: 12px; }
+    .shared-toggle-btn {
+      width: 100%; background: var(--bg); border: 1px solid var(--border-light); color: var(--text);
+      padding: 10px 13px; border-radius: var(--radius-sm); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+    }
+    .shared-toggle-btn:hover { border-color: var(--accent); }
+    .shared-toggle-btn.active-casper {
+      background: var(--casper-soft); border-color: var(--casper);
+    }
+    .shared-toggle-btn.active-frida {
+      background: var(--frida-soft); border-color: var(--frida);
+    }
+    .shared-toggle-title { display: block; font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .shared-toggle-sub { display: block; font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+    .shared-switch-pill {
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: var(--surface-2); color: var(--text-muted); flex-shrink: 0;
+    }
+    .shared-toggle-btn.active-casper .shared-switch-pill { background: var(--casper-solid); color: #fafafa; }
+    .shared-toggle-btn.active-frida .shared-switch-pill { background: var(--frida-solid); color: #fafafa; }
+
     /* --- DAGENS TURER HURTIG-SJEKK --- */
     .today-card { padding: 14px 16px; margin-bottom: 14px; }
     .today-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -958,6 +1002,7 @@
           </div>
         </div>
         <div class="today-grid" id="todayCheckGrid"></div>
+        <div class="shared-quick-bar" id="todaySharedBar"></div>
       </div>
 
       <div class="grid-4" id="kpiRow"></div>
@@ -1084,6 +1129,7 @@
               </div>
             </div>
             <div class="cal-day-slots" id="calDetailSlots"></div>
+            <div class="shared-quick-bar" id="calSharedBar"></div>
           </div>
         </div>
       </div>
@@ -1248,6 +1294,7 @@
         <input type="hidden" id="editRideId" value="" />
         <input type="hidden" id="fPassenger" value="CasperVik" />
         <input type="hidden" id="fDirection" value="Til skolen" />
+        <input type="hidden" id="fSharedRide" value="0" />
 
         <div class="sheet-form-grid">
           <div>
@@ -1305,6 +1352,15 @@
               <option value="TE 45"></option><option value="H- 15"></option><option value="VT 355"></option>
               <option value="VT-347"></option><option value="VT 3092"></option><option value="TE59"></option>
             </datalist>
+          </div>
+          <div class="full">
+            <button type="button" id="fSharedToggleBtn" class="shared-toggle-btn" onclick="toggleFormSharedRide()">
+              <div>
+                <span class="shared-toggle-title" id="fSharedToggleTitle">Frida ble med i Caspers bil</span>
+                <span class="shared-toggle-sub">Fyller ut turen for begge uten å påvirke statistikken</span>
+              </div>
+              <span class="shared-switch-pill" id="fSharedSwitchPill">Av</span>
+            </button>
           </div>
           <div class="full">
             <label class="field-lbl">Gullkorn / turnotat (valgfritt)</label>
@@ -1576,6 +1632,71 @@
         saveBtn.classList.toggle("btn-frida", val === "Frida");
       }
       updateDriverQuickHighlight();
+      updateFormSharedRideUI();
+    }
+
+    function setFormSharedRide(isShared) {
+      const el = document.getElementById("fSharedRide");
+      if (el) el.value = isShared ? "1" : "0";
+      updateFormSharedRideUI();
+    }
+
+    function toggleFormSharedRide() {
+      const el = document.getElementById("fSharedRide");
+      setFormSharedRide(!(el && el.value === "1"));
+    }
+
+    function updateFormSharedRideUI() {
+      const btn = document.getElementById("fSharedToggleBtn");
+      const title = document.getElementById("fSharedToggleTitle");
+      const pill = document.getElementById("fSharedSwitchPill");
+      if (!btn || !title || !pill) return;
+      const host = document.getElementById("fPassenger").value;
+      const isShared = document.getElementById("fSharedRide").value === "1";
+      title.textContent = host === "Frida" ? "Casper ble med i Fridas bil" : "Frida ble med i Caspers bil";
+      pill.textContent = isShared ? "På" : "Av";
+      btn.classList.remove("active-casper", "active-frida");
+      if (isShared) btn.classList.add(host === "Frida" ? "active-frida" : "active-casper");
+    }
+
+    function toggleSharedRideHome(hostPassenger, targetIso) {
+      const dir = "Hjem igjen";
+      const existing = appState.rides.find(r => r.date === targetIso && r.passenger === hostPassenger && r.direction === dir);
+      const guestName = hostPassenger === "CasperVik" ? "Frida" : "Casper";
+      const hostName = displayName(hostPassenger);
+
+      if (existing) {
+        existing.sharedRide = !existing.sharedRide;
+        if (existing.sharedRide) {
+          // Ensure the other person's home ride isn't also marked shared the opposite way
+          const otherHost = hostPassenger === "CasperVik" ? "Frida" : "CasperVik";
+          const otherRide = appState.rides.find(r => r.date === targetIso && r.passenger === otherHost && r.direction === dir);
+          if (otherRide && otherRide.sharedRide) otherRide.sharedRide = false;
+        }
+        saveState();
+        showToast(existing.sharedRide
+          ? `${guestName} ble med i ${hostName}s bil hjem! (Statistikk uendret)`
+          : `Fjernet at ${guestName} ble med i ${hostName}s bil.`
+        );
+      } else {
+        openRideSheetForSlot(hostPassenger, dir, targetIso, true);
+        showToast(`Velg sjåfør for ${hostName}s bil (${guestName} er markert som med).`);
+      }
+    }
+
+    function renderSharedQuickBarHTML(targetIso) {
+      const cHome = appState.rides.find(r => r.date === targetIso && r.passenger === "CasperVik" && r.direction === "Hjem igjen");
+      const fHome = appState.rides.find(r => r.date === targetIso && r.passenger === "Frida" && r.direction === "Hjem igjen");
+      const fridaWithCasper = Boolean(cHome && cHome.sharedRide);
+      const casperWithFrida = Boolean(fHome && fHome.sharedRide);
+      return `
+        <button type="button" class="shared-quick-btn ${fridaWithCasper ? 'active-casper' : ''}" onclick="toggleSharedRideHome('CasperVik', '${targetIso}')">
+          ${fridaWithCasper ? '✓ ' : ''}Frida i Caspers bil hjem
+        </button>
+        <button type="button" class="shared-quick-btn ${casperWithFrida ? 'active-frida' : ''}" onclick="toggleSharedRideHome('Frida', '${targetIso}')">
+          ${casperWithFrida ? '✓ ' : ''}Casper i Fridas bil hjem
+        </button>
+      `;
     }
 
     function setRideDirection(val) {
@@ -1641,6 +1762,7 @@
       if (!Array.isArray(st.rides)) st.rides = def.rides;
       st.rides.forEach(r => {
         if (typeof r.note !== "string") r.note = "";
+        r.sharedRide = Boolean(r.sharedRide);
         if (r.date) { const dName = getDayFromDate(r.date); if (dName) r.day = dName; }
       });
       if (!st.statuses || typeof st.statuses !== "object") st.statuses = def.statuses;
@@ -2365,7 +2487,7 @@
             <span class="rc-date">${getDayFromDate(r.date) || r.day} · ${formatDateNO(r.date)}</span>
           </div>
           <div class="rc-tags">
-            <span class="tag ${pTag}">${displayName(r.passenger)}</span>
+            <span class="tag ${pTag}">${displayName(r.passenger)}</span>${r.sharedRide ? `<span class="tag ${r.passenger === 'CasperVik' ? 'tag-frida' : 'tag-casper'}">+ ${r.passenger === 'CasperVik' ? 'Frida' : 'Casper'}</span>` : ''}
             <span class="rc-meta-pill">${dirShort(r.direction)}</span>
             ${r.brand ? `<span class="tag ${bCls}">${escapeHtml(r.brand)}</span>` : ''}
             ${r.plate ? `<span class="rc-meta-pill">${escapeHtml(r.plate)}</span>` : ''}
@@ -2397,10 +2519,11 @@
       return toLocalIso(d);
     }
 
-    function openRideSheetForSlot(passenger, direction, dateIso = null) {
+    function openRideSheetForSlot(passenger, direction, dateIso = null, isShared = false) {
       openRideSheet(false);
       setRidePassenger(passenger);
       setRideDirection(direction);
+      setFormSharedRide(isShared);
       if (dateIso) {
         document.getElementById("fDate").value = dateIso;
         autoFillDayFromDate();
@@ -2463,13 +2586,27 @@
         const match = appState.rides.find(r => r.date === targetIso && r.passenger === s.passenger && r.direction === s.direction);
         if (match) {
           doneCount++;
+          const guest = s.passenger === "CasperVik" ? "Frida" : "Casper";
           return `
             <button type="button" class="today-slot done" onclick="editRide('${match.id}')">
               <div class="today-slot-info">
                 <span class="today-slot-title">${s.label}</span>
-                <span class="today-slot-sub">${escapeHtml(match.driver)}</span>
+                <span class="today-slot-sub">${escapeHtml(match.driver)}${match.sharedRide ? ' (+ ' + guest + ')' : ''}</span>
               </div>
               <span class="today-icon done">✓</span>
+            </button>`;
+        }
+        const otherPass = s.passenger === "CasperVik" ? "Frida" : "CasperVik";
+        const hostMatch = appState.rides.find(r => r.date === targetIso && r.passenger === otherPass && r.direction === s.direction && r.sharedRide);
+        if (hostMatch) {
+          doneCount++;
+          return `
+            <button type="button" class="today-slot shared-done" onclick="editRide('${hostMatch.id}')">
+              <div class="today-slot-info">
+                <span class="today-slot-title">${s.label}</span>
+                <span class="today-slot-sub">Med ${displayName(otherPass)} (${escapeHtml(hostMatch.driver)})</span>
+              </div>
+              <span class="today-icon shared">✓</span>
             </button>`;
         }
         return `
@@ -2484,6 +2621,8 @@
 
       const grid = document.getElementById("todayCheckGrid");
       if (grid) grid.innerHTML = htmlSlots;
+      const sharedBar = document.getElementById("todaySharedBar");
+      if (sharedBar) sharedBar.innerHTML = renderSharedQuickBarHTML(targetIso);
       const pill = document.getElementById("todayProgressPill");
       if (pill) {
         pill.textContent = `${doneCount}/4 logget`;
@@ -2863,6 +3002,7 @@
         document.getElementById("fTaxinr").value = "";
         document.getElementById("fPlate").value = "";
         document.getElementById("fNote").value = "";
+        setFormSharedRide(false);
         updateDriverQuickHighlight();
       }
       document.getElementById("rideSheetModal").classList.add("open");
@@ -2883,7 +3023,8 @@
         brand: document.getElementById("fBrand").value.trim(),
         taxinr: document.getElementById("fTaxinr").value.trim(),
         plate: document.getElementById("fPlate").value.trim(),
-        note: document.getElementById("fNote").value.trim()
+        note: document.getElementById("fNote").value.trim(),
+        sharedRide: document.getElementById("fSharedRide").value === "1"
       };
 
       if (rideObj.driver && !appState.statuses[rideObj.driver]) appState.statuses[rideObj.driver] = "Aktiv";
@@ -2924,6 +3065,7 @@
       document.getElementById("fTaxinr").value = r.taxinr;
       document.getElementById("fPlate").value = r.plate;
       document.getElementById("fNote").value = r.note || "";
+      setFormSharedRide(Boolean(r.sharedRide));
       document.getElementById("formCardTitle").textContent = "Rediger tur";
       document.getElementById("saveRideBtn").textContent = "Oppdater tur";
       openRideSheet(true);
@@ -3031,7 +3173,12 @@
         }
         const iso = toLocalIso(dt);
         const dayRides = appState.rides.filter(r => r.date === iso).sort((a, b) => getRideSlotOrder(a) - getRideSlotOrder(b));
-        const dots = dayRides.slice(0, 4).map(r => `<span class="cal-dot ${r.passenger === 'CasperVik' ? 'casper' : 'frida'}"></span>`).join("");
+        const dotClasses = [];
+        dayRides.forEach(r => {
+          dotClasses.push(r.passenger === 'CasperVik' ? 'casper' : 'frida');
+          if (r.sharedRide) dotClasses.push(r.passenger === 'CasperVik' ? 'frida' : 'casper');
+        });
+        const dots = dotClasses.slice(0, 4).map(cls => `<span class="cal-dot ${cls}"></span>`).join("");
         const isToday = iso === todayIso ? "today" : "";
         const isSel = iso === selectedCalDate ? "selected" : "";
         cells.push(`
@@ -3073,13 +3220,27 @@
         if (match) {
           doneCount++;
           const carInfo = match.plate ? ` · ${match.plate}` : (match.brand ? ` · ${match.brand}` : "");
+          const guest = s.passenger === "CasperVik" ? "Frida" : "Casper";
           return `
             <button type="button" class="today-slot done" onclick="editRide('${match.id}')">
               <div class="today-slot-info">
                 <span class="today-slot-title">${s.label}</span>
-                <span class="today-slot-sub">${escapeHtml(match.driver)}${escapeHtml(carInfo)}</span>
+                <span class="today-slot-sub">${escapeHtml(match.driver)}${escapeHtml(carInfo)}${match.sharedRide ? ' (+ ' + guest + ')' : ''}</span>
               </div>
               <span class="today-icon done">✓</span>
+            </button>`;
+        }
+        const otherPass = s.passenger === "CasperVik" ? "Frida" : "CasperVik";
+        const hostMatch = appState.rides.find(r => r.date === targetIso && r.passenger === otherPass && r.direction === s.direction && r.sharedRide);
+        if (hostMatch) {
+          doneCount++;
+          return `
+            <button type="button" class="today-slot shared-done" onclick="editRide('${hostMatch.id}')">
+              <div class="today-slot-info">
+                <span class="today-slot-title">${s.label}</span>
+                <span class="today-slot-sub">Med ${displayName(otherPass)} (${escapeHtml(hostMatch.driver)})</span>
+              </div>
+              <span class="today-icon shared">✓</span>
             </button>`;
         }
         return `
@@ -3091,6 +3252,8 @@
             <span class="today-icon missing ${s.passenger === 'CasperVik' ? 'casper' : 'frida'}">+</span>
           </button>`;
       }).join("");
+      const calSharedBar = document.getElementById("calSharedBar");
+      if (calSharedBar) calSharedBar.innerHTML = renderSharedQuickBarHTML(targetIso);
 
       if (progEl) {
         progEl.textContent = `${doneCount}/4 logget`;
@@ -3123,7 +3286,7 @@
       document.getElementById("fullLogBody").innerHTML = filtered.map(r => `
         <tr>
           <td>${formatDateNO(r.date)}</td><td>${getDayFromDate(r.date) || r.day}</td>
-          <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${displayName(r.passenger)}</span></td>
+          <td><span class="tag ${r.passenger === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${displayName(r.passenger)}</span>${r.sharedRide ? ` <span class="tag ${r.passenger === 'CasperVik' ? 'tag-frida' : 'tag-casper'}">+ ${r.passenger === 'CasperVik' ? 'Frida' : 'Casper'}</span>` : ''}</td>
           <td>${dirShort(r.direction)}</td>
           <td><span class="driver-link" onclick="openDriverModal('${escapeHtml(r.driver)}')">${escapeHtml(r.driver)}</span></td>
           <td><span class="tag ${brandTagClass(r.brand)}">${escapeHtml(r.brand) || '-'}</span></td>
