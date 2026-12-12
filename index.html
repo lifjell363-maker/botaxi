@@ -859,6 +859,147 @@
     }
     .movie-textarea:focus { border-color: var(--accent); }
 
+    /* --- 4/4-STREAK BAR --- */
+    .today-streak-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--text-muted);
+    }
+    .today-streak-main {
+      display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--text);
+    }
+    .today-streak-main.hot { color: var(--green); }
+    .today-streak-meta {
+      font-size: 11.5px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums;
+    }
+
+    /* --- FELLES TURER STATISTIKK --- */
+    .shared-stats-kpis {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
+    }
+    .shared-kpi-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+    .shared-kpi-lbl {
+      display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 3px;
+    }
+    .shared-kpi-val {
+      display: block; font-size: 19px; font-weight: 900; color: var(--text);
+      font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .shared-kpi-sub {
+      display: block; font-size: 11.5px; color: var(--text-muted); margin-top: 2px;
+    }
+    .shared-latest-note {
+      margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    @media (max-width: 600px) {
+      .shared-stats-kpis { grid-template-columns: 1fr; }
+    }
+
+    /* --- SJÅFØR-UTMERKELSER / BADGES --- */
+    .driver-badges-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+    }
+    .driver-badges-row:empty { display: none; }
+    .driver-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border-light); color: var(--text);
+    }
+    .driver-badge.b-morn { background: rgba(250, 204, 21, 0.14); border-color: rgba(250, 204, 21, 0.35); color: #fde047; }
+    .driver-badge.b-aft { background: rgba(139, 92, 246, 0.16); border-color: rgba(139, 92, 246, 0.38); color: #c4b5fd; }
+    .driver-badge.b-green { background: var(--green-soft); border-color: rgba(48, 209, 88, 0.38); color: #86efac; }
+    .driver-badge.b-casper { background: var(--casper-soft); border-color: rgba(78, 168, 222, 0.42); color: var(--casper); }
+    .driver-badge.b-frida { background: var(--frida-soft); border-color: rgba(224, 66, 95, 0.42); color: var(--frida); }
+    .driver-badge.b-indigo { background: var(--indigo-soft); border-color: rgba(129, 140, 248, 0.40); color: #a5b4fc; }
+    .driver-badge.b-teal { background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.35); color: var(--teal); }
+    .driver-badge.b-red { background: var(--red-soft); border-color: rgba(255, 69, 58, 0.35); color: #ff6961; }
+
+    /* --- FILMER: SKAL SE & TILFELDIG FILM --- */
+    .movie-card.random-pick {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgba(48, 209, 88, 0.35), 0 12px 30px rgba(48, 209, 88, 0.16);
+      animation: cellPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .movie-status-pill {
+      background: var(--indigo-soft); border: 1px solid rgba(129, 140, 248, 0.35);
+      color: var(--indigo); padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+    }
+    .tip-chip.just-added {
+      animation: cellPop 0.26s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* --- PROFILFARGER (CASPER BLÅ / FRIDA RØD-ROSA) --- */
+    body.user-casper .tab-btn.active,
+    body.user-casper .nav-add-btn,
+    body.user-casper .tab-bar-plus,
+    body.user-casper #saveMovieBtn,
+    body.user-casper #tab-filmer .btn-primary,
+    body.user-casper .dice-btn.active {
+      background: var(--casper-solid); border-color: var(--casper); color: #fafafa;
+    }
+    body.user-casper .tab-bar-item.active { color: var(--casper); }
+    body.user-casper .tab-bar-plus { box-shadow: 0 6px 18px rgba(78, 168, 222, 0.34); }
+    body.user-casper #activeUserLabel {
+      background: var(--casper-soft); border-color: rgba(78, 168, 222, 0.45); color: var(--casper);
+    }
+
+    body.user-frida .tab-btn.active,
+    body.user-frida .nav-add-btn,
+    body.user-frida .tab-bar-plus,
+    body.user-frida #saveMovieBtn,
+    body.user-frida #tab-filmer .btn-primary,
+    body.user-frida .dice-btn.active {
+      background: var(--frida-solid); border-color: var(--frida); color: #fafafa;
+    }
+    body.user-frida .tab-bar-item.active { color: var(--frida); }
+    body.user-frida .tab-bar-plus { box-shadow: 0 6px 18px rgba(224, 66, 95, 0.36); }
+    body.user-frida #activeUserLabel {
+      background: var(--frida-soft); border-color: rgba(224, 66, 95, 0.45); color: var(--frida);
+    }
+
+    /* --- HURTIG-TIPP PÅ PROGNOSE --- */
+    .pred-tip-btn {
+      background: var(--surface); border: 1px solid var(--border-light); color: var(--text);
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .pred-tip-btn:hover { border-color: var(--accent); background: var(--surface-hover); }
+    body.user-casper .pred-tip-btn:hover { border-color: var(--casper); color: var(--casper); }
+    body.user-frida .pred-tip-btn:hover { border-color: var(--frida); color: var(--frida); }
+
+    /* --- HEMMELIG TIPPING --- */
+    .secret-tip-btn {
+      background: var(--surface-2); border: 1px solid var(--border-light); color: var(--text-muted);
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .secret-tip-btn.active {
+      background: var(--indigo-soft); border-color: rgba(129, 140, 248, 0.45); color: var(--indigo);
+    }
+
+    /* --- PULL TO REFRESH --- */
+    .ptr-indicator {
+      position: fixed; top: max(12px, env(safe-area-inset-top)); left: 50%;
+      transform: translate(-50%, -70px); z-index: 1900;
+      background: var(--surface-2); border: 1px solid var(--border-light); color: var(--text);
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      box-shadow: var(--shadow); pointer-events: none; opacity: 0;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .ptr-indicator.visible { opacity: 1; }
+    .ptr-spin {
+      width: 13px; height: 13px; border: 2px solid rgba(255,255,255,0.22);
+      border-top-color: var(--accent); border-radius: 50%; display: inline-block;
+    }
+    .ptr-indicator.loading .ptr-spin { animation: ptrSpin 0.65s linear infinite; }
+    @keyframes ptrSpin { to { transform: rotate(360deg); } }
+
     /* --- FULLT BRETT FEIRING --- */
     .celeb-overlay {
       position: fixed; inset: 0; z-index: 2000;
@@ -943,6 +1084,8 @@
     </div>
   </div>
 
+  <div id="ptrIndicator" class="ptr-indicator"><span class="ptr-spin"></span><span id="ptrText">Dra for å oppdatere</span></div>
+
   <!-- MAIN APP -->
   <div id="appView" class="app-container">
     <header class="topbar">
@@ -985,6 +1128,7 @@
           </div>
         </div>
         <div class="today-grid" id="todayCheckGrid"></div>
+        <div class="today-streak-bar" id="todayStreakBar"></div>
       </div>
 
       <div class="grid-4" id="kpiRow"></div>
@@ -1010,6 +1154,7 @@
         <div class="card">
           <div class="card-header">
             <h3 class="card-title">Tippekonkurranse</h3>
+            <button type="button" id="secretTipsBtn" class="secret-tip-btn" onclick="toggleSecretTips()">&#128274; Hemmelig: Av</button>
           </div>
           <div class="tip-score-row" id="tipScoreRow"></div>
           <form onsubmit="submitTip(event)">
@@ -1184,6 +1329,14 @@
       </div>
 
       <div class="card" style="margin-bottom: 16px;">
+        <div class="card-header">
+          <h3 class="card-title">Felles turer (Samme taxi)</h3>
+          <span id="sharedRidesCountPill" style="font-size:12px; font-weight:700; color:var(--text-muted);"></span>
+        </div>
+        <div id="sharedRidesStatsContainer"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
         <div class="card-header"><h3 class="card-title">Sjåfør-duell</h3></div>
         <div class="duel-select-row">
           <select id="duelDriverA" onchange="renderDriverDuel()"></select>
@@ -1215,7 +1368,11 @@
       <div class="card" style="margin-bottom: 16px;">
         <div class="movies-toolbar" style="margin-bottom: 0;">
           <div class="movies-toolbar-left">
-            <input type="text" id="movieSearch" style="width: 210px; padding: 8px 11px; font-size: 13.5px;" placeholder="Søk film eller beskrivelse..." oninput="renderMovies()" />
+            <div class="seg-control" id="movieListSeg" style="width: 190px; flex-shrink: 0;">
+              <button type="button" class="seg-btn active" data-val="seen" onclick="setMovieListTab('seen')">Sett</button>
+              <button type="button" class="seg-btn" data-val="watchlist" onclick="setMovieListTab('watchlist')">Skal se</button>
+            </div>
+            <input type="text" id="movieSearch" style="width: 190px; padding: 8px 11px; font-size: 13.5px;" placeholder="Søk film..." oninput="renderMovies()" />
             <select id="movieSort" style="width: auto; padding: 8px 11px; font-size: 13.5px;" onchange="renderMovies()">
               <option value="order">Nyeste først</option>
               <option value="high">Høyest terningkast</option>
@@ -1223,7 +1380,10 @@
               <option value="title">A–Å</option>
             </select>
           </div>
-          <button type="button" class="btn-primary" style="width: auto; padding: 8px 15px; font-size: 13.5px;" onclick="openMovieSheet()">+ Ny film</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" id="randomMovieBtn" class="btn-secondary" style="padding: 8px 13px; font-size: 13px;" onclick="pickRandomMovie()">&#127922; Tilfeldig film</button>
+            <button type="button" class="btn-primary" style="width: auto; padding: 8px 15px; font-size: 13.5px;" onclick="openMovieSheet()">+ Ny film</button>
+          </div>
         </div>
       </div>
 
@@ -1365,8 +1525,16 @@
       <form id="movieForm" onsubmit="saveMovie(event)">
         <input type="hidden" id="editMovieId" value="" />
         <input type="hidden" id="mDice" value="0" />
+        <input type="hidden" id="mStatus" value="seen" />
 
         <div class="sheet-form-grid">
+          <div class="full">
+            <label class="field-lbl">Status</label>
+            <div class="seg-control" id="movieStatusSeg">
+              <button type="button" class="seg-btn active" data-val="seen" onclick="setMovieFormStatus('seen')">Sett</button>
+              <button type="button" class="seg-btn" data-val="watchlist" onclick="setMovieFormStatus('watchlist')">Skal se</button>
+            </div>
+          </div>
           <div class="full">
             <label class="field-lbl" for="mTitle">Filmtittel</label>
             <input type="text" id="mTitle" placeholder="F.eks. The Hunger Games" required />
@@ -1380,7 +1548,7 @@
             <input type="date" id="mDate" />
           </div>
 
-          <div class="full" style="margin-top: 4px;">
+          <div class="full" id="movieDiceFieldWrap" style="margin-top: 4px;">
             <label class="field-lbl" style="font-weight: 800;">Terningkast</label>
             <div class="dice-picker" id="movieDicePicker">
               <button type="button" class="dice-btn active-none" data-val="0" onclick="setMovieDice(0)">–</button>
@@ -1416,6 +1584,7 @@
         </div>
         <button type="button" class="modal-close" onclick="closeDriverModal()">&times;</button>
       </div>
+      <div class="driver-badges-row" id="dmBadgesRow"></div>
       <div class="modal-grid" id="dmStatsGrid"></div>
       <div class="modal-section-title">Biler</div>
       <div id="dmCarsList"></div>
@@ -1661,6 +1830,7 @@
         tipBtn.classList.toggle("btn-frida", val === "Frida");
       }
       updateTipDriverHighlight();
+      updateTipLockState();
     }
 
     function setTipDirection(val) {
@@ -1668,6 +1838,7 @@
       document.querySelectorAll("#tipDirSeg .seg-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.val === val);
       });
+      updateTipLockState();
     }
 
     // --- CAR SYNC ---
@@ -1693,7 +1864,7 @@
         rides: JSON.parse(JSON.stringify(INITIAL_RIDES)),
         statuses: JSON.parse(JSON.stringify(DEFAULT_STATUSES)),
         bingo: { boards: JSON.parse(JSON.stringify(DEFAULT_BOARDS)), checked: { "CasperVik": c, "Frida": f } },
-        tips: [], tipHistory: [], bingoLog: [], driverNotes: {}, movies: JSON.parse(JSON.stringify(INITIAL_MOVIES)), updatedAt: Date.now()
+        tips: [], tipHistory: [], secretTips: false, bingoLog: [], driverNotes: {}, movies: JSON.parse(JSON.stringify(INITIAL_MOVIES)), updatedAt: Date.now()
       };
     }
 
@@ -1710,6 +1881,7 @@
       if (!st.bingo || !st.bingo.boards || !st.bingo.checked) st.bingo = def.bingo;
       if (!Array.isArray(st.tips)) st.tips = [];
       if (!Array.isArray(st.tipHistory)) st.tipHistory = [];
+      st.secretTips = Boolean(st.secretTips);
       if (!Array.isArray(st.bingoLog)) st.bingoLog = [];
       if (!st.driverNotes || typeof st.driverNotes !== "object") st.driverNotes = {};
       if (!Array.isArray(st.movies)) st.movies = JSON.parse(JSON.stringify(INITIAL_MOVIES));
@@ -1722,6 +1894,7 @@
           const parts = [m.casperDesc, m.fridaDesc].filter(s => s && s.trim());
           m.desc = parts.join(" / ");
         }
+        if (m.status !== "watchlist" && m.status !== "seen") m.status = "seen";
       });
       return st;
     }
@@ -1853,6 +2026,8 @@
 
     function applyAuthUI(restoreTab = false) {
       const isLoggedIn = Boolean(currentUser);
+      document.body.classList.toggle("user-casper", currentUser === "CasperVik");
+      document.body.classList.toggle("user-frida", currentUser === "Frida");
       document.getElementById("mainNavTabs").style.display = isLoggedIn ? "flex" : "none";
       document.getElementById("iosTabBar").classList.toggle("visible", isLoggedIn);
       document.getElementById("activeUserLabel").style.display = isLoggedIn ? "inline-block" : "none";
@@ -1953,6 +2128,44 @@
       }
       t.classList.add("show");
       toastTimer = setTimeout(() => { t.classList.remove("show"); currentUndoAction = null; }, undoCallback ? 5500 : 3200);
+    }
+
+    // --- HAPTISK TILBAKEMELDING & MYK LYD ---
+    let sharedAudioCtx = null;
+    function triggerHaptic(kind = "light") {
+      try {
+        if (navigator.vibrate) {
+          if (kind === "success") navigator.vibrate([12, 28, 16]);
+          else navigator.vibrate(10);
+        }
+      } catch (e) {}
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+        const now = sharedAudioCtx.currentTime;
+        const osc = sharedAudioCtx.createOscillator();
+        const g = sharedAudioCtx.createGain();
+        osc.type = "sine";
+        if (kind === "success") {
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.exponentialRampToValueAtTime(0.045, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(g); g.connect(sharedAudioCtx.destination);
+          osc.start(now); osc.stop(now + 0.12);
+        } else {
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(560, now + 0.045);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.exponentialRampToValueAtTime(0.032, now + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(g); g.connect(sharedAudioCtx.destination);
+          osc.start(now); osc.stop(now + 0.07);
+        }
+      } catch (e) {}
     }
 
     function exportBackupJSON() {
@@ -2108,11 +2321,15 @@
             <span class="pred-pct">${item.pct}%</span>
           </div>
         `).join("");
+        const topDrv = top3.length ? top3[0].driver : "";
         return `
           <div class="pred-item ${s.cls}" ${sIdx === 3 ? 'style="margin-bottom:0;"' : ''}>
             <div class="pred-top">
               <span class="pred-role">${displayName(s.passenger)} · ${dirShort(s.direction)}</span>
-              <span class="pred-badge">${leadCar}</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${topDrv ? `<button type="button" class="pred-tip-btn" onclick="quickTipFromForecast('${s.passenger}', '${s.direction}', '${escapeHtml(topDrv)}', '${targetDay}')">Tipp #1</button>` : ''}
+                <span class="pred-badge">${leadCar}</span>
+              </div>
             </div>
             <div class="pred-top3">${rowsHtml}</div>
           </div>
@@ -2120,11 +2337,51 @@
       }).join("");
     }
 
+    function getNextDateForWeekday(dayName) {
+      const map = { "Mandag": 1, "Tirsdag": 2, "Onsdag": 3, "Torsdag": 4, "Fredag": 5 };
+      const targetDow = map[dayName];
+      const now = new Date();
+      const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      if (!targetDow) return toLocalIso(base);
+      let diff = (targetDow - base.getDay() + 7) % 7;
+      if (diff === 0 && now.getHours() >= 15) diff = 7;
+      base.setDate(base.getDate() + diff);
+      return toLocalIso(base);
+    }
+
+    function quickTipFromForecast(passenger, direction, driver, dayName) {
+      if (!currentUser) { showToast("Logg inn for å tippe."); return; }
+      const date = getNextDateForWeekday(dayName);
+      const lock = isTipSlotLocked(passenger, direction, date);
+      if (lock.locked) { showToast(lock.reason); return; }
+      document.getElementById("tipDate").value = date;
+      setTipPassenger(passenger);
+      setTipDirection(direction);
+      selectTipDriver(driver);
+      autoFillTipDay();
+      appState.tips = appState.tips.filter(t => !(t.tipper === currentUser && t.passenger === passenger && t.direction === direction && t.date === date));
+      const newTipId = "tip_" + Date.now();
+      appState.tips.push({ id: newTipId, tipper: currentUser, passenger, direction, date, driver });
+      lastAddedTipId = newTipId;
+      triggerHaptic('success');
+      saveState();
+      showToast(`Hurtig-tipp låst: ${driver} (${displayName(passenger)} ${dirShort(direction)} · ${dayName})`);
+    }
+
+    function toggleSecretTips() {
+      appState.secretTips = !appState.secretTips;
+      saveState();
+      showToast(appState.secretTips ? "Hemmelig tipping på: Den andres tips skjules til turen er logget." : "Hemmelig tipping av: Alle tips vises åpent.");
+    }
+
     // --- TIPPEKONKURRANSE ---
+    let lastAddedTipId = null;
+
     function autoFillTipDay() {
       const val = document.getElementById("tipDate").value;
       const el = document.getElementById("tipDayText");
       if (el) el.textContent = val ? getDayFromDate(val) : "-";
+      updateTipLockState();
     }
 
     function updateTipDriverHighlight() {
@@ -2195,12 +2452,15 @@
       let rows = "";
       if (active.length) {
         rows += `<div class="modal-section-title" style="margin-top:4px;">Aktive tips (${active.length})</div>`;
-        rows += active.map(t => `
+        rows += active.map(t => {
+          const hideGuess = Boolean(appState.secretTips) && t.tipper !== currentUser;
+          return `
           <div class="tip-chip">
-            <div><strong>${escapeHtml(t.driver)}</strong> <span style="color:var(--text-muted); font-size:12px;">(${displayName(t.passenger)} · ${dirShort(t.direction)} · ${formatDateNO(t.date)})</span></div>
+            <div>${hideGuess ? '<strong style="color:var(--text-muted); font-style:italic;">&#128274; Skjult til turen er logget</strong>' : `<strong>${escapeHtml(t.driver)}</strong>`} <span style="color:var(--text-muted); font-size:12px;">(${displayName(t.passenger)} · ${dirShort(t.direction)} · ${formatDateNO(t.date)})</span></div>
             <span style="font-size:11.5px; color:var(--accent); font-weight:700;">Venter</span>
           </div>
-        `).join("");
+        `;
+        }).join("");
       }
       rows += `<div class="modal-section-title">Avgjorte tips (${hist.length})</div>`;
       if (hist.length) {
@@ -2222,16 +2482,57 @@
 
     function closeTipHistoryModal() { document.getElementById("tipHistoryModal").classList.remove("open"); }
 
+    function isTipSlotLocked(passenger, direction, date) {
+      if (!date) return { locked: true, btnText: "Velg dato", reason: "Velg en dato først." };
+      const todayIso = toLocalIso(new Date());
+      if (date < todayIso) {
+        return { locked: true, btnText: "Dato har passert", reason: "Kan ikke tippe på tidligere dager." };
+      }
+      const dObj = new Date(date + "T12:00:00");
+      const dow = dObj.getDay();
+      if (dow === 0 || dow === 6) {
+        return { locked: true, btnText: "Helg (ingen taxi)", reason: "Det går ikke skoletaxi i helgene." };
+      }
+      const directRide = appState.rides.find(r => r.date === date && r.passenger === passenger && r.direction === direction);
+      if (directRide) {
+        return { locked: true, btnText: `Allerede logget (${directRide.driver})`, reason: `Turen er allerede logget med ${directRide.driver}.` };
+      }
+      const otherPass = passenger === "CasperVik" ? "Frida" : "CasperVik";
+      const sharedHost = appState.rides.find(r => r.date === date && r.passenger === otherPass && r.direction === direction && r.sharedRide);
+      if (sharedHost) {
+        return { locked: true, btnText: `Allerede logget (med ${displayName(otherPass)})`, reason: `Turen er allerede logget sammen med ${displayName(otherPass)}.` };
+      }
+      return { locked: false, btnText: "Lås inn tips", reason: "" };
+    }
+
+    function updateTipLockState() {
+      const btn = document.getElementById("tipSubmitBtn");
+      const passEl = document.getElementById("tipPassenger");
+      const dirEl = document.getElementById("tipDirection");
+      const dateEl = document.getElementById("tipDate");
+      if (!btn || !passEl || !dirEl || !dateEl) return;
+      const check = isTipSlotLocked(passEl.value, dirEl.value, dateEl.value);
+      btn.disabled = check.locked;
+      btn.textContent = check.btnText;
+      btn.style.opacity = check.locked ? "0.48" : "1";
+      btn.style.cursor = check.locked ? "not-allowed" : "pointer";
+    }
+
     function submitTip(e) {
       e.preventDefault();
       const passenger = document.getElementById("tipPassenger").value;
       const direction = document.getElementById("tipDirection").value;
       const date = document.getElementById("tipDate").value;
+      const lock = isTipSlotLocked(passenger, direction, date);
+      if (lock.locked) { showToast(lock.reason); return; }
       const driver = document.getElementById("tipDriver").value.trim();
       if (!driver) { showToast("Velg en sjåfør først!"); return; }
 
       appState.tips = appState.tips.filter(t => !(t.tipper === currentUser && t.passenger === passenger && t.direction === direction && t.date === date));
-      appState.tips.push({ id: "tip_" + Date.now(), tipper: currentUser, passenger, direction, date, driver });
+      const newTipId = "tip_" + Date.now();
+      appState.tips.push({ id: newTipId, tipper: currentUser, passenger, direction, date, driver });
+      lastAddedTipId = newTipId;
+      triggerHaptic('success');
       saveState();
       showToast(`Tips låst: ${driver} (${displayName(passenger)} ${dirShort(direction)})`);
     }
@@ -2292,17 +2593,28 @@
       `;
 
       let html = "";
+      const secretBtn = document.getElementById("secretTipsBtn");
+      if (secretBtn) {
+        const isSec = Boolean(appState.secretTips);
+        secretBtn.classList.toggle("active", isSec);
+        secretBtn.innerHTML = isSec ? "&#128274; Hemmelig: På" : "&#128275; Hemmelig: Av";
+      }
       if (appState.tips.length) {
-        html += appState.tips.map(t => `
-          <div class="tip-chip">
+        html += appState.tips.map(t => {
+          const hideGuess = Boolean(appState.secretTips) && t.tipper !== currentUser;
+          return `
+          <div class="tip-chip ${t.id === lastAddedTipId ? 'just-added' : ''}">
             <div>
               <span class="tag ${t.tipper === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${displayName(t.tipper)}</span>
-              <strong>${escapeHtml(t.driver)}</strong>
+              ${hideGuess
+                ? `<strong style="color:var(--text-muted); font-style:italic;">&#128274; Har låst inn tips</strong>`
+                : `<strong>${escapeHtml(t.driver)}</strong>`}
               <span style="color:var(--text-muted); font-size:12px;">(${displayName(t.passenger)} · ${dirShort(t.direction)} · ${formatDateNO(t.date)})</span>
             </div>
             ${t.tipper === currentUser ? `<button type="button" class="btn-danger" style="padding:3px 8px;" onclick="deleteTip('${t.id}')">Fjern</button>` : ''}
           </div>
-        `).join("");
+        `;
+        }).join("");
       }
       const recent = appState.tipHistory.slice(0, 3);
       if (recent.length) {
@@ -2362,6 +2674,141 @@
       showToast(`Notat for ${activeModalDriver} lagret!`);
     }
 
+    function computeSharedTogetherRides() {
+      const groups = {};
+      appState.rides.forEach(r => {
+        if (!r.date || !r.direction) return;
+        const key = `${r.date}|${r.direction}`;
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(r);
+      });
+
+      const sharedList = [];
+      Object.values(groups).forEach(list => {
+        const flagged = list.find(r => r.sharedRide);
+        if (flagged) {
+          sharedList.push({
+            date: flagged.date,
+            direction: flagged.direction,
+            driver: flagged.driver || "Ukjent",
+            brand: flagged.brand || "",
+            plate: flagged.plate || "",
+            type: "samkjøring",
+            host: flagged.passenger
+          });
+          return;
+        }
+        const cRide = list.find(r => r.passenger === "CasperVik");
+        const fRide = list.find(r => r.passenger === "Frida");
+        if (cRide && fRide && cRide.driver && fRide.driver &&
+            cRide.driver.trim().toLowerCase() === fRide.driver.trim().toLowerCase()) {
+          sharedList.push({
+            date: cRide.date,
+            direction: cRide.direction,
+            driver: cRide.driver.trim(),
+            brand: cRide.brand || fRide.brand || "",
+            plate: cRide.plate || fRide.plate || "",
+            type: "samme_taxi",
+            host: null
+          });
+        }
+      });
+
+      sharedList.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (a.direction === "Hjem igjen" ? -1 : 1));
+      const driverCounts = {};
+      sharedList.forEach(item => {
+        driverCounts[item.driver] = (driverCounts[item.driver] || 0) + 1;
+      });
+      const sortedDrivers = Object.entries(driverCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "no"));
+      return {
+        list: sharedList,
+        total: sharedList.length,
+        toSchool: sharedList.filter(i => i.direction === "Til skolen").length,
+        home: sharedList.filter(i => i.direction === "Hjem igjen").length,
+        samkjoring: sharedList.filter(i => i.type === "samkjøring").length,
+        sortedDrivers,
+        topDriver: sortedDrivers.length ? sortedDrivers[0] : null,
+        latest: sharedList.length ? sharedList[0] : null
+      };
+    }
+
+    function computeDriverBadges(driverName) {
+      const rides = appState.rides.filter(r => r.driver === driverName);
+      const total = rides.length;
+      const status = appState.statuses[driverName] || "Aktiv";
+      const badges = [];
+      if (!total) return badges;
+
+      const casperCnt = rides.filter(r => r.passenger === "CasperVik").length;
+      const fridaCnt = rides.filter(r => r.passenger === "Frida").length;
+      const mornCnt = rides.filter(r => r.direction === "Til skolen").length;
+      const aftCnt = rides.filter(r => r.direction === "Hjem igjen").length;
+      const notesCnt = rides.filter(r => r.note && r.note.trim()).length;
+
+      // Check if #1 overall
+      const allDrvCounts = {};
+      appState.rides.forEach(r => { if (r.driver) allDrvCounts[r.driver] = (allDrvCounts[r.driver] || 0) + 1; });
+      const maxAll = Math.max(0, ...Object.values(allDrvCounts));
+      if (total >= 3 && total === maxAll) {
+        badges.push({ icon: "🏆", label: "Mest kjørt", cls: "b-green", tip: "Sjåføren med flest turer totalt" });
+      }
+      if (total >= 10) {
+        badges.push({ icon: "⭐", label: "Fast inventar", cls: "b-indigo", tip: "10 eller flere turer totalt" });
+      } else if (total <= 3) {
+        badges.push({ icon: "✨", label: "Sjelden gjest", cls: "b-teal", tip: "Kun 1–3 turer registrert" });
+      }
+
+      if (total >= 3 && (mornCnt / total) >= 0.65) {
+        badges.push({ icon: "☀️", label: "Morgenfugl", cls: "b-morn", tip: `${Math.round((mornCnt/total)*100)}% av turene er 08:00 til skolen` });
+      } else if (total >= 3 && (aftCnt / total) >= 0.65) {
+        badges.push({ icon: "🌇", label: "Hjemkjører", cls: "b-aft", tip: `${Math.round((aftCnt/total)*100)}% av turene er 14:00 hjem igjen` });
+      } else if (total >= 4 && (mornCnt / total) >= 0.4 && (mornCnt / total) <= 0.6) {
+        badges.push({ icon: "⚖️", label: "Allrounder", cls: "b-teal", tip: "Kjører omtrent like ofte morgen og ettermiddag" });
+      }
+
+      if (total >= 4 && (casperCnt / total) >= 0.75) {
+        badges.push({ icon: "●", label: "Caspers faste", cls: "b-casper", tip: `${Math.round((casperCnt/total)*100)}% av turene er med Casper` });
+      } else if (total >= 4 && (fridaCnt / total) >= 0.75) {
+        badges.push({ icon: "●", label: "Fridas faste", cls: "b-frida", tip: `${Math.round((fridaCnt/total)*100)}% av turene er med Frida` });
+      }
+
+      const sharedData = computeSharedTogetherRides();
+      const sharedWithDrv = sharedData.list.filter(item => item.driver.toLowerCase() === driverName.trim().toLowerCase()).length;
+      if (sharedWithDrv >= 2) {
+        badges.push({ icon: "👯", label: "Felles-favoritt", cls: "b-indigo", tip: `Kjørt Casper og Frida sammen ${sharedWithDrv} ganger` });
+      }
+
+      const plateCounts = {};
+      let withPlate = 0;
+      rides.forEach(r => {
+        if (r.plate && r.plate.trim()) {
+          const pk = normalizeKey(r.plate);
+          plateCounts[pk] = (plateCounts[pk] || 0) + 1;
+          withPlate++;
+        }
+      });
+      const uniquePlates = Object.keys(plateCounts).length;
+      const topPlateCnt = uniquePlates ? Math.max(...Object.values(plateCounts)) : 0;
+      if (withPlate >= 4 && (topPlateCnt / withPlate) >= 0.9) {
+        badges.push({ icon: "🚗", label: "Fast bil", cls: "b-green", tip: "Kjører nesten alltid samme taxi" });
+      } else if (uniquePlates >= 3) {
+        badges.push({ icon: "🔀", label: "Bilbytter", cls: "b-aft", tip: `Har kjørt ${uniquePlates} ulike biler` });
+      }
+
+      if (notesCnt >= 2) {
+        badges.push({ icon: "💬", label: "Gullkorn-leverandør", cls: "b-morn", tip: `${notesCnt} lagrede gullkorn / notater` });
+      }
+
+      const uniqueDatesDesc = [...new Set(appState.rides.map(r => r.date))].sort((a, b) => b.localeCompare(a));
+      const lastDate = [...rides].sort(compareRidesDesc)[0]?.date;
+      const daysSince = lastDate ? uniqueDatesDesc.indexOf(lastDate) : 999;
+      if (status === "Aktiv" && daysSince >= 7) {
+        badges.push({ icon: "🏜️", label: "På tørke", cls: "b-red", tip: `${daysSince} skoledager siden sist` });
+      }
+
+      return badges;
+    }
+
     function openDriverModal(driverName) {
       activeModalDriver = driverName;
       const rides = appState.rides.filter(r => r.driver === driverName).sort(compareRidesDesc);
@@ -2379,6 +2826,14 @@
       document.getElementById("dmSub").textContent = lastDate
         ? `Sist sett ${formatDateNO(lastDate)} (${daysSince === 0 ? 'siste skoledag' : daysSince + ' skoledager siden'})`
         : "Ingen registrerte turer ennå";
+
+      const dmBadgesEl = document.getElementById("dmBadgesRow");
+      if (dmBadgesEl) {
+        const drvBadges = computeDriverBadges(driverName);
+        dmBadgesEl.innerHTML = drvBadges.map(b =>
+          `<span class="driver-badge ${b.cls}" title="${escapeHtml(b.tip)}">${b.icon} ${escapeHtml(b.label)}</span>`
+        ).join("");
+      }
 
       document.getElementById("dmStatsGrid").innerHTML = `
         <div class="modal-stat"><span class="num">${rides.length}</span><span class="lbl">Turer</span></div>
@@ -2567,6 +3022,83 @@
         pill.textContent = `${doneCount}/4 logget`;
         pill.style.color = doneCount === 4 ? "var(--green)" : "var(--text-muted)";
       }
+      const streakBar = document.getElementById("todayStreakBar");
+      if (streakBar) {
+        const st = computeFourOfFourStreak();
+        const isHot = st.current >= 2;
+        const streakTxt = st.current === 0
+          ? "Ingen aktiv 4/4-streak"
+          : `${st.current} ${st.current === 1 ? 'skoledag' : 'skoledager'} på rad med 4/4`;
+        const pendingHint = (!st.todayDone && st.current > 0 && !isWeekend) ? " (logg dagens for å øke!)" : "";
+        streakBar.innerHTML = `
+          <span class="today-streak-main ${isHot ? 'hot' : ''}">${st.current > 0 ? '🔥' : '⏱️'} ${streakTxt}<span style="font-weight:600; color:var(--text-muted); font-size:11.5px;">${pendingHint}</span></span>
+          <span class="today-streak-meta">Rekord: ${st.best} d · Totalt ${st.totalDays} d med 4/4</span>
+        `;
+      }
+    }
+
+    function isDayComplete4of4(dateIso) {
+      const slots = [
+        { passenger: "Frida", direction: "Til skolen" },
+        { passenger: "CasperVik", direction: "Til skolen" },
+        { passenger: "CasperVik", direction: "Hjem igjen" },
+        { passenger: "Frida", direction: "Hjem igjen" }
+      ];
+      return slots.every(s => {
+        const direct = appState.rides.some(r => r.date === dateIso && r.passenger === s.passenger && r.direction === s.direction);
+        if (direct) return true;
+        const other = s.passenger === "CasperVik" ? "Frida" : "CasperVik";
+        return appState.rides.some(r => r.date === dateIso && r.passenger === other && r.direction === s.direction && r.sharedRide);
+      });
+    }
+
+    function computeFourOfFourStreak() {
+      const allDates = [...new Set(appState.rides.map(r => r.date).filter(Boolean))].sort();
+      if (!allDates.length) return { current: 0, best: 0, totalDays: 0, todayDone: false };
+
+      const startIso = allDates[0];
+      const activeIso = getActiveSchoolDateIso();
+      const endIso = allDates[allDates.length - 1] > activeIso ? allDates[allDates.length - 1] : activeIso;
+
+      const schoolDays = [];
+      const cursor = new Date(startIso + "T12:00:00");
+      const endDt = new Date(endIso + "T12:00:00");
+      while (cursor <= endDt) {
+        const dow = cursor.getDay();
+        if (dow >= 1 && dow <= 5 && !isNorwegianHolidayOrBreak(cursor)) {
+          schoolDays.push(toLocalIso(cursor));
+        }
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      const doneSet = new Set();
+      let best = 0, run = 0;
+      schoolDays.forEach(iso => {
+        if (isDayComplete4of4(iso)) {
+          doneSet.add(iso);
+          run++;
+          if (run > best) best = run;
+        } else {
+          run = 0;
+        }
+      });
+
+      const activeIdx = schoolDays.lastIndexOf(activeIso);
+      const todayIso = toLocalIso(new Date());
+      const nowDow = new Date().getDay();
+      const isWeekdayToday = nowDow >= 1 && nowDow <= 5;
+      const todayDone = doneSet.has(activeIso);
+
+      let current = 0;
+      if (activeIdx !== -1) {
+        let startCheckIdx = todayDone ? activeIdx : ((isWeekdayToday && activeIso === todayIso) ? activeIdx - 1 : -1);
+        for (let i = startCheckIdx; i >= 0; i--) {
+          if (doneSet.has(schoolDays[i])) current++;
+          else break;
+        }
+      }
+
+      return { current, best, totalDays: doneSet.size, todayDone };
     }
 
     function renderOverview() {
@@ -2677,6 +3209,7 @@
       }
       const isNowFull = appState.bingo.checked[userKey].filter(Boolean).length === 25;
       lastPoppedCell = `${userKey}_${idx}`;
+      triggerHaptic(!prevVal ? 'success' : 'light');
       saveState();
       if (!wasFull && isNowFull) triggerFullBoardCelebration(userKey);
       else {
@@ -2848,15 +3381,36 @@
       return (now.getHours() * 60 + now.getMinutes()) < (11 * 60 + 30) ? "Til skolen" : "Hjem igjen";
     }
 
+    function getDefaultTipSlot() {
+      const now = new Date();
+      const dow = now.getDay();
+      const hr = now.getHours();
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      let dir = getDefaultDirectionByTime();
+      if (dow === 6) {
+        target.setDate(target.getDate() + 2);
+        dir = "Til skolen";
+      } else if (dow === 0) {
+        target.setDate(target.getDate() + 1);
+        dir = "Til skolen";
+      } else if (hr >= 15) {
+        target.setDate(target.getDate() + (dow === 5 ? 3 : 1));
+        dir = "Til skolen";
+      }
+      return { date: toLocalIso(target), direction: dir };
+    }
+
     function setDefaultFormDate() {
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = toLocalIso(new Date());
       document.getElementById("fDate").value = todayIso;
-      document.getElementById("tipDate").value = todayIso;
       autoFillDayFromDate();
+      setRideDirection(getDefaultDirectionByTime());
+
+      const tipSlot = getDefaultTipSlot();
+      document.getElementById("tipDate").value = tipSlot.date;
       autoFillTipDay();
-      const autoDir = getDefaultDirectionByTime();
-      setRideDirection(autoDir);
-      setTipDirection(autoDir);
+      setTipDirection(tipSlot.direction);
+      updateTipLockState();
     }
 
     function autoFillDayFromDate() {
@@ -2949,6 +3503,81 @@
 
     function closeRideSheet() { document.getElementById("rideSheetModal").classList.remove("open"); }
 
+    function autoCheckBingoForRide(ride) {
+      const result = { checkedLabels: [], fullWinner: null };
+      if (!ride || !appState.bingo || !appState.bingo.boards || !appState.bingo.checked) return result;
+
+      const passengersToCheck = [ride.passenger];
+      if (ride.sharedRide) {
+        const other = ride.passenger === "CasperVik" ? "Frida" : "CasperVik";
+        if (!passengersToCheck.includes(other)) passengersToCheck.push(other);
+      }
+
+      const drvNorm = (ride.driver || "").trim().toLowerCase();
+      const noteNorm = (ride.note || "").trim().toLowerCase();
+
+      passengersToCheck.forEach(userKey => {
+        const board = appState.bingo.boards[userKey];
+        const checked = appState.bingo.checked[userKey];
+        if (!Array.isArray(board) || !Array.isArray(checked)) return;
+
+        const wasFull = checked.filter(Boolean).length === 25;
+        const matchedIndices = new Set();
+
+        // 1. Check same driver twice in a row for this passenger
+        const pRides = appState.rides
+          .filter(r => r.passenger === userKey || (r.sharedRide && r.passenger !== userKey))
+          .sort((a, b) => (a.date || "").localeCompare(b.date || "") || getRideSlotOrder(a) - getRideSlotOrder(b));
+        const curPos = pRides.findIndex(r => r.id === ride.id);
+        const sameTwice = curPos > 0 && (pRides[curPos - 1].driver || "").trim().toLowerCase() === drvNorm && drvNorm !== "";
+
+        board.forEach((rawLabel, idx) => {
+          if (checked[idx]) return;
+          const lbl = (rawLabel || "").trim().toLowerCase();
+
+          // Driver name match (including "Olav 2" -> "Olav")
+          if (drvNorm && (lbl === drvNorm || (drvNorm.startsWith("olav") && lbl === "olav"))) {
+            matchedIndices.add(idx);
+          }
+          // Same driver twice in a row
+          if (sameTwice && lbl.includes("samme sjåfør")) {
+            matchedIndices.add(idx);
+          }
+          // Note keyword matches
+          if (noteNorm) {
+            if (lbl.includes("billy joel") && noteNorm.includes("billy joel")) matchedIndices.add(idx);
+            if (lbl.includes("møte dyr") && /(elg|rådyr|hjort|dyr|rev|hare|grevling|sau)/.test(noteNorm)) matchedIndices.add(idx);
+            if (lbl.includes("bakluka") && noteNorm.includes("bakluk")) matchedIndices.add(idx);
+            if (lbl.includes("nyser") && /(nyser|nøs|nyste)/.test(noteNorm)) matchedIndices.add(idx);
+            if (lbl.includes("trafikken") && noteNorm.includes("trafikk")) matchedIndices.add(idx);
+            if (lbl.includes("energi") && /(energi|red bull|monster|battery|burn)/.test(noteNorm)) matchedIndices.add(idx);
+            if (lbl.includes("telefon") && /(telefon|ringte|snakka i tlf|tlf)/.test(noteNorm)) matchedIndices.add(idx);
+            if (lbl.includes("10 over") && /(10 over|fort|fartsgrens)/.test(noteNorm)) matchedIndices.add(idx);
+            if (lbl.includes("musikk") && noteNorm.includes("musikk")) matchedIndices.add(idx);
+            if (lbl.includes("framme") && /(framme|foran)/.test(noteNorm)) matchedIndices.add(idx);
+            if (lbl.includes("beltet") && drvNorm === "vidar" && noteNorm.includes("belte")) matchedIndices.add(idx);
+          }
+        });
+
+        matchedIndices.forEach(idx => {
+          checked[idx] = true;
+          const label = board[idx];
+          appState.bingoLog.unshift({ user: userKey, label, date: ride.date || toLocalIso(new Date()), ts: Date.now() });
+          result.checkedLabels.push(`${label} (${displayName(userKey)})`);
+        });
+
+        if (matchedIndices.size > 0) {
+          sortBingoLog();
+          if (appState.bingoLog.length > 30) appState.bingoLog = appState.bingoLog.slice(0, 30);
+          if (!wasFull && checked.filter(Boolean).length === 25) {
+            result.fullWinner = result.fullWinner || userKey;
+          }
+        }
+      });
+
+      return result;
+    }
+
     function saveRide(e) {
       e.preventDefault();
       const editId = document.getElementById("editRideId").value;
@@ -2984,7 +3613,16 @@
         } else {
           appState.rides.push(rideObj);
           const tipWinners = settleTipsForRide(rideObj);
-          showToast(tipWinners.length ? `Lagret! Tippetreff: ${tipWinners.map(displayName).join(" & ")} (+1 p)!` : "Ny tur lagret!");
+          const autoBingo = autoCheckBingoForRide(rideObj);
+          triggerHaptic('success');
+          if (autoBingo.fullWinner) {
+            setTimeout(() => triggerFullBoardCelebration(autoBingo.fullWinner), 250);
+          } else if (autoBingo.checkedLabels.length) {
+            const tipPart = tipWinners.length ? ` · Tippetreff: ${tipWinners.map(displayName).join(" & ")}!` : "";
+            showToast(`Auto-kryss på Bingo: ${autoBingo.checkedLabels.join(", ")}!${tipPart}`);
+          } else {
+            showToast(tipWinners.length ? `Lagret! Tippetreff: ${tipWinners.map(displayName).join(" & ")} (+1 p)!` : "Ny tur lagret!");
+          }
         }
       }
       closeRideSheet();
@@ -3341,6 +3979,56 @@
         }).join("") : `<p style="font-size:13px; color:var(--text-muted);">Ikke nok turer ennå.</p>`;
       }
 
+      // Felles turer (Samme taxi)
+      const sharedEl = document.getElementById("sharedRidesStatsContainer");
+      const sharedPill = document.getElementById("sharedRidesCountPill");
+      if (sharedEl) {
+        const sh = computeSharedTogetherRides();
+        if (sharedPill) sharedPill.textContent = `${sh.total} tur${sh.total === 1 ? '' : 'er'} sammen`;
+        if (!sh.total) {
+          sharedEl.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">Ingen felles taxiturer registrert ennå.</p>`;
+        } else {
+          const topDrvHtml = sh.topDriver
+            ? `<span class="driver-link" onclick="openDriverModal('${escapeHtml(sh.topDriver[0])}')">${escapeHtml(sh.topDriver[0])}</span>`
+            : "-";
+          const maxShDrv = sh.sortedDrivers.length ? sh.sortedDrivers[0][1] : 1;
+          const barsHtml = sh.sortedDrivers.slice(0, 6).map(([drv, cnt]) => `
+            <div class="bar-row">
+              <div class="bar-name"><span class="driver-link" onclick="openDriverModal('${escapeHtml(drv)}')">${escapeHtml(drv)}</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${(cnt / maxShDrv) * 100}%; background: linear-gradient(90deg, var(--casper), var(--frida));"></div></div>
+              <div class="bar-count">${cnt}</div>
+            </div>
+          `).join("");
+          const latestHtml = sh.latest
+            ? `<div class="shared-latest-note">
+                 <span>Sist sammen: <strong style="color:var(--text);">${formatDateNO(sh.latest.date)}</strong> · <span class="driver-link" onclick="openDriverModal('${escapeHtml(sh.latest.driver)}')">${escapeHtml(sh.latest.driver)}</span> (${dirShort(sh.latest.direction)})</span>
+                 <span>${sh.samkjoring ? `${sh.samkjoring} via samkjøring-knappen` : 'Samme bil og sjåfør'}</span>
+               </div>`
+            : "";
+          sharedEl.innerHTML = `
+            <div class="shared-stats-kpis">
+              <div class="shared-kpi-box">
+                <span class="shared-kpi-lbl">Sammen totalt</span>
+                <span class="shared-kpi-val">${sh.total}</span>
+                <span class="shared-kpi-sub">Felles taxiturer</span>
+              </div>
+              <div class="shared-kpi-box">
+                <span class="shared-kpi-lbl">Til / Hjem</span>
+                <span class="shared-kpi-val">${sh.toSchool} / ${sh.home}</span>
+                <span class="shared-kpi-sub">${sh.samkjoring} samkjøring</span>
+              </div>
+              <div class="shared-kpi-box">
+                <span class="shared-kpi-lbl">Oftest sjåfør</span>
+                <span class="shared-kpi-val" style="font-size:16.5px; padding-top:2px;">${topDrvHtml}</span>
+                <span class="shared-kpi-sub">${sh.topDriver ? `${sh.topDriver[1]} felles tur${sh.topDriver[1] === 1 ? '' : 'er'}` : '-'}</span>
+              </div>
+            </div>
+            ${barsHtml}
+            ${latestHtml}
+          `;
+        }
+      }
+
       // Sjåfør-duell
       const selA = document.getElementById("duelDriverA");
       const selB = document.getElementById("duelDriverB");
@@ -3647,11 +4335,33 @@
 
     // --- FILMER & TERNINGKAST ---
     const DICE_ICONS = ["–", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+    let activeMovieListTab = "seen";
+    let highlightedRandomMovieId = null;
 
     function formatDiceBadge(val) {
       const n = Number(val) || 0;
       if (n < 1 || n > 6) return "Ikke vurdert";
       return `${DICE_ICONS[n]} ${n}/6`;
+    }
+
+    function setMovieListTab(tab) {
+      activeMovieListTab = tab;
+      highlightedRandomMovieId = null;
+      document.querySelectorAll("#movieListSeg .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.val === tab);
+      });
+      renderMovies();
+    }
+
+    function setMovieFormStatus(status) {
+      const st = status === "watchlist" ? "watchlist" : "seen";
+      document.getElementById("mStatus").value = st;
+      document.querySelectorAll("#movieStatusSeg .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.val === st);
+      });
+      const diceWrap = document.getElementById("movieDiceFieldWrap");
+      if (diceWrap) diceWrap.style.display = st === "watchlist" ? "none" : "block";
+      if (st === "watchlist") setMovieDice(0);
     }
 
     function setMovieDice(val) {
@@ -3673,8 +4383,9 @@
         document.getElementById("saveMovieBtn").textContent = "Lagre film";
         document.getElementById("mTitle").value = "";
         document.getElementById("mYear").value = "";
-        document.getElementById("mDate").value = toLocalIso(new Date());
+        document.getElementById("mDate").value = activeMovieListTab === "watchlist" ? "" : toLocalIso(new Date());
         document.getElementById("mDesc").value = "";
+        setMovieFormStatus(activeMovieListTab);
         setMovieDice(0);
       }
       document.getElementById("movieSheetModal").classList.add("open");
@@ -3684,16 +4395,17 @@
       document.getElementById("movieSheetModal").classList.remove("open");
     }
 
-    function editMovie(id) {
+    function editMovie(id, forceSeen = false) {
       const m = (appState.movies || []).find(item => item.id === id);
       if (!m) return;
       document.getElementById("editMovieId").value = m.id;
-      document.getElementById("movieFormTitle").textContent = "Vurder / rediger film";
+      document.getElementById("movieFormTitle").textContent = forceSeen ? "Marker som sett & vurder" : "Vurder / rediger film";
       document.getElementById("saveMovieBtn").textContent = "Oppdater film";
       document.getElementById("mTitle").value = m.title || "";
       document.getElementById("mYear").value = m.year || "";
-      document.getElementById("mDate").value = m.date || "";
+      document.getElementById("mDate").value = forceSeen ? toLocalIso(new Date()) : (m.date || "");
       document.getElementById("mDesc").value = m.desc || "";
+      setMovieFormStatus(forceSeen ? "seen" : (m.status || "seen"));
       setMovieDice(m.dice || 0);
       openMovieSheet(true);
     }
@@ -3702,12 +4414,14 @@
       e.preventDefault();
       if (!Array.isArray(appState.movies)) appState.movies = [];
       const editId = document.getElementById("editMovieId").value;
+      const st = document.getElementById("mStatus").value === "watchlist" ? "watchlist" : "seen";
       const obj = {
         id: editId || ("m_" + Date.now()),
         title: document.getElementById("mTitle").value.trim(),
         year: document.getElementById("mYear").value.trim(),
-        date: document.getElementById("mDate").value,
-        dice: Number(document.getElementById("mDice").value) || 0,
+        date: st === "watchlist" ? "" : document.getElementById("mDate").value,
+        status: st,
+        dice: st === "watchlist" ? 0 : (Number(document.getElementById("mDice").value) || 0),
         desc: document.getElementById("mDesc").value.trim()
       };
       if (!obj.title) return;
@@ -3718,8 +4432,9 @@
         showToast("Filmen ble oppdatert!");
       } else {
         appState.movies.push(obj);
-        showToast("Ny film lagt til!");
+        showToast(st === "watchlist" ? "Lagt til i «Skal se»!" : "Ny film lagt til!");
       }
+      triggerHaptic("success");
       closeMovieSheet();
       saveState();
     }
@@ -3737,19 +4452,44 @@
       });
     }
 
+    function pickRandomMovie() {
+      const movies = Array.isArray(appState.movies) ? appState.movies : [];
+      const watchlist = movies.filter(m => m.status === "watchlist");
+      if (!watchlist.length) {
+        showToast("Legg til noen filmer i «Skal se»-listen først!");
+        return;
+      }
+      if (activeMovieListTab !== "watchlist") {
+        activeMovieListTab = "watchlist";
+        document.querySelectorAll("#movieListSeg .seg-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.val === "watchlist");
+        });
+      }
+      const chosen = watchlist[Math.floor(Math.random() * watchlist.length)];
+      highlightedRandomMovieId = chosen.id;
+      triggerHaptic("success");
+      renderMovies();
+      showToast(`🎲 Dere bør se: «${chosen.title}»!`);
+      setTimeout(() => {
+        const card = document.getElementById("movie-card-" + chosen.id);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+    }
+
     function renderMovies() {
       const movies = Array.isArray(appState.movies) ? appState.movies : [];
-      const rated = movies.filter(m => Number(m.dice) >= 1 && Number(m.dice) <= 6);
+      const seenMovies = movies.filter(m => m.status !== "watchlist");
+      const watchMovies = movies.filter(m => m.status === "watchlist");
+      const rated = seenMovies.filter(m => Number(m.dice) >= 1 && Number(m.dice) <= 6);
       const avg = rated.length ? (rated.reduce((s, m) => s + Number(m.dice), 0) / rated.length).toFixed(1) : "–";
       const topMovie = rated.length ? [...rated].sort((a, b) => Number(b.dice) - Number(a.dice))[0] : null;
-      const sixes = rated.filter(m => Number(m.dice) === 6).length;
 
       const kpiEl = document.getElementById("moviesKpiRow");
       if (kpiEl) {
         kpiEl.innerHTML = `
-          <div class="stat-card"><div class="stat-label">Filmer sett</div><div class="stat-value">${movies.length}</div><div class="stat-sub">${rated.length} vurdert</div></div>
+          <div class="stat-card"><div class="stat-label">Filmer sett</div><div class="stat-value">${seenMovies.length}</div><div class="stat-sub">${rated.length} vurdert</div></div>
+          <div class="stat-card"><div class="stat-label">Skal se</div><div class="stat-value" style="color:var(--indigo);">${watchMovies.length}</div><div class="stat-sub">På ventelisten</div></div>
           <div class="stat-card"><div class="stat-label">Snitt</div><div class="stat-value">${avg}</div><div class="stat-sub">Av 6 mulige</div></div>
-          <div class="stat-card"><div class="stat-label">Terningkast 6</div><div class="stat-value" style="color:var(--green);">${sixes}</div><div class="stat-sub">Full pott</div></div>
           <div class="stat-card"><div class="stat-label">Toppfilm</div><div class="stat-value" style="font-size:16px; padding-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${topMovie ? escapeHtml(topMovie.title) : "Ikke vurdert"}</div><div class="stat-sub">${topMovie ? formatDiceBadge(topMovie.dice) : "Gi terningkast for å kåre"}</div></div>
         `;
       }
@@ -3757,7 +4497,7 @@
       const q = (document.getElementById("movieSearch")?.value || "").trim().toLowerCase();
       const sortMode = document.getElementById("movieSort")?.value || "order";
 
-      let list = [...movies];
+      let list = activeMovieListTab === "watchlist" ? [...watchMovies] : [...seenMovies];
       if (q) {
         list = list.filter(m => `${m.title} ${m.year || ''} ${m.desc || ''}`.toLowerCase().includes(q));
       }
@@ -3774,37 +4514,120 @@
       const grid = document.getElementById("moviesGrid");
       if (!grid) return;
       if (!list.length) {
-        grid.innerHTML = `<div class="card"><p style="font-size:13.5px; color:var(--text-muted);">Ingen filmer funnet.</p></div>`;
+        grid.innerHTML = `<div class="card"><p style="font-size:13.5px; color:var(--text-muted);">${activeMovieListTab === "watchlist" ? "Ingen filmer på «Skal se»-listen ennå. Trykk «+ Ny film» for å legge til!" : "Ingen filmer funnet."}</p></div>`;
         return;
       }
 
       grid.innerHTML = list.map(m => {
-        const hasDice = Number(m.dice) >= 1 && Number(m.dice) <= 6;
+        const isWatch = m.status === "watchlist";
+        const hasDice = !isWatch && Number(m.dice) >= 1 && Number(m.dice) <= 6;
         const metaParts = [];
         if (m.year) metaParts.push(escapeHtml(m.year));
-        if (m.date) metaParts.push(`Sett ${formatDateNO(m.date)}`);
+        if (!isWatch && m.date) metaParts.push(`Sett ${formatDateNO(m.date)}`);
         return `
-          <div class="movie-card">
+          <div id="movie-card-${m.id}" class="movie-card ${highlightedRandomMovieId === m.id ? 'random-pick' : ''}">
             <div>
               <div class="movie-top">
                 <div>
                   <div class="movie-title">${escapeHtml(m.title)}</div>
                   ${metaParts.length ? `<div class="movie-meta">${metaParts.join(" · ")}</div>` : ''}
                 </div>
-                <span class="movie-dice-pill ${hasDice ? 'rated' : ''}">${formatDiceBadge(m.dice)}</span>
+                ${isWatch
+                  ? `<span class="movie-status-pill">Skal se</span>`
+                  : `<span class="movie-dice-pill ${hasDice ? 'rated' : ''}">${formatDiceBadge(m.dice)}</span>`}
               </div>
               <div class="movie-desc-box">
-                ${m.desc ? escapeHtml(m.desc) : '<span style="opacity:0.55;">Ingen beskrivelse lagt inn ennå.</span>'}
+                ${m.desc ? escapeHtml(m.desc) : `<span style="opacity:0.55;">${isWatch ? 'Ingen notat lagt inn ennå.' : 'Ingen beskrivelse lagt inn ennå.'}</span>`}
               </div>
             </div>
             <div class="movie-actions">
-              <button type="button" class="btn-secondary" style="padding:5px 11px; font-size:12px;" onclick="editMovie('${m.id}')">Vurder / Rediger</button>
+              ${isWatch
+                ? `<button type="button" class="btn-secondary" style="padding:5px 11px; font-size:12px; color:var(--green); border-color:rgba(48,209,88,0.35);" onclick="editMovie('${m.id}', true)">✓ Sett</button>`
+                : ''}
+              <button type="button" class="btn-secondary" style="padding:5px 11px; font-size:12px;" onclick="editMovie('${m.id}')">${isWatch ? 'Rediger' : 'Vurder / Rediger'}</button>
               <button type="button" class="btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteMovie('${m.id}')">Slett</button>
             </div>
           </div>
         `;
       }).join("");
     }
+
+    // --- MOBIL-SVEIP MELLOM FANER & PULL-TO-REFRESH ---
+    (function initTouchGestures() {
+      const TAB_ORDER = ["oversikt", "bingo", "logg", "statistikk", "filmer"];
+      let startX = 0, startY = 0, trackingSwipe = false, trackingPtr = false, ptrReady = false;
+
+      function hasOpenOverlay() {
+        return Boolean(document.querySelector(".modal-backdrop.open, .wrapped-overlay.open, .celeb-overlay.open"));
+      }
+
+      document.addEventListener("touchstart", e => {
+        if (!currentUser || e.touches.length !== 1 || hasOpenOverlay()) return;
+        const target = e.target;
+        if (target && target.closest("input, select, textarea, .table-wrap")) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        trackingSwipe = true;
+        trackingPtr = window.scrollY <= 0;
+        ptrReady = false;
+      }, { passive: true });
+
+      document.addEventListener("touchmove", e => {
+        if (!trackingPtr || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - startY;
+        const dx = e.touches[0].clientX - startX;
+        if (dy > 14 && Math.abs(dy) > Math.abs(dx) * 1.4 && window.scrollY <= 0) {
+          const ind = document.getElementById("ptrIndicator");
+          const txt = document.getElementById("ptrText");
+          if (ind && txt) {
+            const pull = Math.min(72, dy * 0.55);
+            ind.classList.add("visible");
+            ind.classList.remove("loading");
+            ind.style.transform = `translate(-50%, ${pull - 48}px)`;
+            ptrReady = dy > 78;
+            txt.textContent = ptrReady ? "Slipp for å oppdatere" : "Dra for å oppdatere";
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener("touchend", e => {
+        const ind = document.getElementById("ptrIndicator");
+        const txt = document.getElementById("ptrText");
+        if (trackingPtr && ptrReady && ind && txt) {
+          ind.classList.add("visible", "loading");
+          ind.style.transform = "translate(-50%, 6px)";
+          txt.textContent = "Oppdaterer...";
+          pullFromCloud(false).finally(() => {
+            setTimeout(() => {
+              ind.classList.remove("visible", "loading");
+              ind.style.transform = "translate(-50%, -70px)";
+            }, 450);
+          });
+        } else if (ind) {
+          ind.classList.remove("visible", "loading");
+          ind.style.transform = "translate(-50%, -70px)";
+        }
+
+        if (trackingSwipe && !ptrReady && e.changedTouches.length === 1 && !hasOpenOverlay()) {
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 68 && Math.abs(dx) > Math.abs(dy) * 1.65) {
+            const activePanel = document.querySelector(".tab-panel.active");
+            const curId = activePanel ? activePanel.id.replace("tab-", "") : "oversikt";
+            const idx = TAB_ORDER.indexOf(curId);
+            if (idx !== -1) {
+              const nextIdx = dx < 0 ? idx + 1 : idx - 1;
+              if (nextIdx >= 0 && nextIdx < TAB_ORDER.length) {
+                switchTab(TAB_ORDER[nextIdx]);
+              }
+            }
+          }
+        }
+        trackingSwipe = false;
+        trackingPtr = false;
+        ptrReady = false;
+      }, { passive: true });
+    })();
 
     function renderAll() {
       renderCountdown();
