@@ -1304,7 +1304,7 @@
         <div class="card">
           <div class="card-header">
             <h3 class="card-title">Tippekonkurranse</h3>
-            <button type="button" id="secretTipsBtn" class="secret-tip-btn" onclick="toggleSecretTips()">&#128274; Hemmelig: Av</button>
+            <button type="button" id="secretTipsBtn" class="secret-tip-btn" onclick="toggleSecretTips()">Hemmelig: Av</button>
           </div>
           <div class="tip-score-row" id="tipScoreRow"></div>
           <form onsubmit="submitTip(event)">
@@ -1459,7 +1459,7 @@
           <button type="button" class="seg-btn" data-val="CasperVik" onclick="setStatsFilter('CasperVik')">Casper</button>
           <button type="button" class="seg-btn" data-val="Frida" onclick="setStatsFilter('Frida')">Frida</button>
         </div>
-        <button type="button" class="btn-wrapped" onclick="openWrapped()">&#10024; Bø Taxi Wrapped</button>
+        <button type="button" class="btn-wrapped" onclick="openWrapped()">Bø Taxi Wrapped</button>
       </div>
 
       <div class="card" style="margin-bottom: 16px;">
@@ -1531,7 +1531,7 @@
             </select>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <button type="button" id="randomMovieBtn" class="btn-secondary" style="padding: 8px 13px; font-size: 13px;" onclick="pickRandomMovie()">&#127922; Tilfeldig film</button>
+            <button type="button" id="randomMovieBtn" class="btn-secondary" style="padding: 8px 13px; font-size: 13px;" onclick="pickRandomMovie()">Tilfeldig film</button>
             <button type="button" class="btn-primary" style="width: auto; padding: 8px 15px; font-size: 13.5px;" onclick="openMovieSheet()">+ Ny film</button>
           </div>
         </div>
@@ -1826,7 +1826,7 @@
   <div id="celebrationOverlay" class="celeb-overlay">
     <canvas id="confettiCanvas"></canvas>
     <div class="celeb-card">
-      <div class="celeb-trophy">&#127942;</div>
+      <div class="celeb-trophy" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
       <div><span class="celeb-kicker">Bø Taxi! BINGO-MESTER</span></div>
       <h2 class="celeb-title" id="celebWinnerTitle">FULLT BRETT!</h2>
       <p class="celeb-sub" id="celebSubText">25 av 25 ruter krysset av!</p>
@@ -2736,7 +2736,7 @@
           const hideGuess = Boolean(appState.secretTips) && t.tipper !== currentUser;
           return `
           <div class="tip-chip">
-            <div>${hideGuess ? '<strong style="color:var(--text-muted); font-style:italic;">&#128274; Skjult til turen er logget</strong>' : `<strong>${escapeHtml(t.driver)}</strong>`} <span style="color:var(--text-muted); font-size:12px;">(${displayName(t.passenger)} · ${dirShort(t.direction)} · ${formatDateNO(t.date)})</span></div>
+            <div>${hideGuess ? '<strong style="color:var(--text-muted); font-style:italic;">Skjult til turen er logget</strong>' : `<strong>${escapeHtml(t.driver)}</strong>`} <span style="color:var(--text-muted); font-size:12px;">(${displayName(t.passenger)} · ${dirShort(t.direction)} · ${formatDateNO(t.date)})</span></div>
             <span style="font-size:11.5px; color:var(--accent); font-weight:700;">Venter</span>
           </div>
         `;
@@ -2877,7 +2877,7 @@
       if (secretBtn) {
         const isSec = Boolean(appState.secretTips);
         secretBtn.classList.toggle("active", isSec);
-        secretBtn.innerHTML = isSec ? "&#128274; Hemmelig: På" : "&#128275; Hemmelig: Av";
+        secretBtn.textContent = isSec ? "Hemmelig: På" : "Hemmelig: Av";
       }
       if (appState.tips.length) {
         html += appState.tips.map(t => {
@@ -2887,7 +2887,7 @@
             <div>
               <span class="tag ${t.tipper === 'CasperVik' ? 'tag-casper' : 'tag-frida'}">${displayName(t.tipper)}</span>
               ${hideGuess
-                ? `<strong style="color:var(--text-muted); font-style:italic;">&#128274; Har låst inn tips</strong>`
+                ? `<strong style="color:var(--text-muted); font-style:italic;">Har låst inn tips</strong>`
                 : `<strong>${escapeHtml(t.driver)}</strong>`}
               <span style="color:var(--text-muted); font-size:12px;">(${displayName(t.passenger)} · ${dirShort(t.direction)} · ${formatDateNO(t.date)})</span>
             </div>
@@ -3030,32 +3030,32 @@
       appState.rides.forEach(r => { if (r.driver) allDrvCounts[r.driver] = (allDrvCounts[r.driver] || 0) + 1; });
       const maxAll = Math.max(0, ...Object.values(allDrvCounts));
       if (total >= 3 && total === maxAll) {
-        badges.push({ icon: "🏆", label: "Mest kjørt", cls: "b-green", tip: "Sjåføren med flest turer totalt" });
+        badges.push({ label: "Mest kjørt", cls: "b-green", tip: "Sjåføren med flest turer totalt" });
       }
       if (total >= 10) {
-        badges.push({ icon: "⭐", label: "Fast inventar", cls: "b-indigo", tip: "10 eller flere turer totalt" });
+        badges.push({ label: "Fast inventar", cls: "b-indigo", tip: "10 eller flere turer totalt" });
       } else if (total <= 3) {
-        badges.push({ icon: "✨", label: "Sjelden gjest", cls: "b-teal", tip: "Kun 1–3 turer registrert" });
+        badges.push({ label: "Sjelden gjest", cls: "b-teal", tip: "Kun 1–3 turer registrert" });
       }
 
       if (total >= 3 && (mornCnt / total) >= 0.65) {
-        badges.push({ icon: "☀️", label: "Morgenfugl", cls: "b-morn", tip: `${Math.round((mornCnt/total)*100)}% av turene er 08:00 til skolen` });
+        badges.push({ label: "Morgenfugl", cls: "b-morn", tip: `${Math.round((mornCnt/total)*100)}% av turene er 08:00 til skolen` });
       } else if (total >= 3 && (aftCnt / total) >= 0.65) {
-        badges.push({ icon: "🌇", label: "Hjemkjører", cls: "b-aft", tip: `${Math.round((aftCnt/total)*100)}% av turene er 14:00 hjem igjen` });
+        badges.push({ label: "Hjemkjører", cls: "b-aft", tip: `${Math.round((aftCnt/total)*100)}% av turene er 14:00 hjem igjen` });
       } else if (total >= 4 && (mornCnt / total) >= 0.4 && (mornCnt / total) <= 0.6) {
-        badges.push({ icon: "⚖️", label: "Allrounder", cls: "b-teal", tip: "Kjører omtrent like ofte morgen og ettermiddag" });
+        badges.push({ label: "Allrounder", cls: "b-teal", tip: "Kjører omtrent like ofte morgen og ettermiddag" });
       }
 
       if (total >= 4 && (casperCnt / total) >= 0.75) {
-        badges.push({ icon: "●", label: "Caspers faste", cls: "b-casper", tip: `${Math.round((casperCnt/total)*100)}% av turene er med Casper` });
+        badges.push({ label: "Caspers faste", cls: "b-casper", tip: `${Math.round((casperCnt/total)*100)}% av turene er med Casper` });
       } else if (total >= 4 && (fridaCnt / total) >= 0.75) {
-        badges.push({ icon: "●", label: "Fridas faste", cls: "b-frida", tip: `${Math.round((fridaCnt/total)*100)}% av turene er med Frida` });
+        badges.push({ label: "Fridas faste", cls: "b-frida", tip: `${Math.round((fridaCnt/total)*100)}% av turene er med Frida` });
       }
 
       const sharedData = computeSharedTogetherRides();
       const sharedWithDrv = sharedData.list.filter(item => item.driver.toLowerCase() === driverName.trim().toLowerCase()).length;
       if (sharedWithDrv >= 2) {
-        badges.push({ icon: "👯", label: "Felles-favoritt", cls: "b-indigo", tip: `Kjørt Casper og Frida sammen ${sharedWithDrv} ganger` });
+        badges.push({ label: "Felles-favoritt", cls: "b-indigo", tip: `Kjørt Casper og Frida sammen ${sharedWithDrv} ganger` });
       }
 
       const plateCounts = {};
@@ -3070,20 +3070,20 @@
       const uniquePlates = Object.keys(plateCounts).length;
       const topPlateCnt = uniquePlates ? Math.max(...Object.values(plateCounts)) : 0;
       if (withPlate >= 4 && (topPlateCnt / withPlate) >= 0.9) {
-        badges.push({ icon: "🚗", label: "Fast bil", cls: "b-green", tip: "Kjører nesten alltid samme taxi" });
+        badges.push({ label: "Fast bil", cls: "b-green", tip: "Kjører nesten alltid samme taxi" });
       } else if (uniquePlates >= 3) {
-        badges.push({ icon: "🔀", label: "Bilbytter", cls: "b-aft", tip: `Har kjørt ${uniquePlates} ulike biler` });
+        badges.push({ label: "Bilbytter", cls: "b-aft", tip: `Har kjørt ${uniquePlates} ulike biler` });
       }
 
       if (notesCnt >= 2) {
-        badges.push({ icon: "💬", label: "Gullkorn-leverandør", cls: "b-morn", tip: `${notesCnt} lagrede gullkorn / notater` });
+        badges.push({ label: "Gullkorn-leverandør", cls: "b-morn", tip: `${notesCnt} lagrede gullkorn / notater` });
       }
 
       const uniqueDatesDesc = [...new Set(appState.rides.map(r => r.date))].sort((a, b) => b.localeCompare(a));
       const lastDate = [...rides].sort(compareRidesDesc)[0]?.date;
       const daysSince = lastDate ? uniqueDatesDesc.indexOf(lastDate) : 999;
       if (status === "Aktiv" && daysSince >= 7) {
-        badges.push({ icon: "🏜️", label: "På tørke", cls: "b-red", tip: `${daysSince} skoledager siden sist` });
+        badges.push({ label: "På tørke", cls: "b-red", tip: `${daysSince} skoledager siden sist` });
       }
 
       return badges;
@@ -3111,7 +3111,7 @@
       if (dmBadgesEl) {
         const drvBadges = computeDriverBadges(driverName);
         dmBadgesEl.innerHTML = drvBadges.map(b =>
-          `<span class="driver-badge ${b.cls}" title="${escapeHtml(b.tip)}">${b.icon} ${escapeHtml(b.label)}</span>`
+          `<span class="driver-badge ${b.cls}" title="${escapeHtml(b.tip)}">${escapeHtml(b.label)}</span>`
         ).join("");
       }
 
@@ -3311,7 +3311,7 @@
           : `${st.current} ${st.current === 1 ? 'skoledag' : 'skoledager'} på rad med 4/4`;
         const pendingHint = (!st.todayDone && st.current > 0 && !isWeekend) ? " (logg dagens for å øke!)" : "";
         streakBar.innerHTML = `
-          <span class="today-streak-main ${isHot ? 'hot' : ''}">${st.current > 0 ? '🔥' : '⏱️'} ${streakTxt}<span style="font-weight:600; color:var(--text-muted); font-size:11.5px;">${pendingHint}</span></span>
+          <span class="today-streak-main ${isHot ? 'hot' : ''}">${streakTxt}<span style="font-weight:600; color:var(--text-muted); font-size:11.5px;">${pendingHint}</span></span>
           <span class="today-streak-meta">Rekord: ${st.best} d · Totalt ${st.totalDays} d med 4/4</span>
         `;
       }
@@ -3909,11 +3909,11 @@
 
       const pills = [];
       if (carLabel) {
-        pills.push(`<span class="ride-sum-pill">&#128663; ${escapeHtml(carLabel)}</span>`);
+        pills.push(`<span class="ride-sum-pill">${escapeHtml(carLabel)}</span>`);
       } else {
-        pills.push(`<span class="ride-sum-pill muted">&#128663; Ingen bil</span>`);
+        pills.push(`<span class="ride-sum-pill muted">Ingen bil valgt</span>`);
       }
-      pills.push(`<span class="ride-sum-pill">&#128197; ${escapeHtml(dateLabel)}</span>`);
+      pills.push(`<span class="ride-sum-pill">${escapeHtml(dateLabel)}</span>`);
       if (isShared) {
         const guest = host === "Frida" ? "Casper" : "Frida";
         pills.push(`<span class="ride-sum-pill shared">+ ${guest}</span>`);
@@ -4956,7 +4956,7 @@
       highlightedRandomMovieId = chosen.id;
       triggerHaptic("success");
       renderMovies();
-      showToast(`🎲 Dere bør se: «${chosen.title}»!`);
+      showToast(`Dere bør se: «${chosen.title}»`);
       setTimeout(() => {
         const card = document.getElementById("movie-card-" + chosen.id);
         if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
