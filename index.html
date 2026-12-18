@@ -560,6 +560,21 @@
     .cal-dot { width: 6px; height: 6px; border-radius: 50%; }
     .cal-dot.casper { background: var(--casper); }
     .cal-dot.frida { background: var(--frida); }
+    .cal-empty-msg {
+      grid-column: 1 / -1; text-align: center; padding: 18px 8px;
+      font-size: 13px; color: var(--text-muted);
+    }
+
+    /* --- FERIER MODAL --- */
+    .holiday-list { display: flex; flex-direction: column; gap: 7px; }
+    .holiday-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .holiday-item-info { min-width: 0; }
+    .holiday-item-name { display: block; font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .holiday-item-dates { display: block; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
     /* --- SJÅFØR-DUELL --- */
     .duel-select-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 14px; }
@@ -1089,6 +1104,7 @@
     body.user-casper .nav-add-btn,
     body.user-casper .tab-bar-plus,
     body.user-casper #saveMovieBtn,
+    body.user-casper #saveHolidayBtn,
     body.user-casper #tab-filmer .btn-primary,
     body.user-casper .dice-btn.active {
       background: var(--casper-solid); border-color: var(--casper); color: #fafafa;
@@ -1103,6 +1119,7 @@
     body.user-frida .nav-add-btn,
     body.user-frida .tab-bar-plus,
     body.user-frida #saveMovieBtn,
+    body.user-frida #saveHolidayBtn,
     body.user-frida #tab-filmer .btn-primary,
     body.user-frida .dice-btn.active {
       background: var(--frida-solid); border-color: var(--frida); color: #fafafa;
@@ -1272,8 +1289,9 @@
       <div class="card today-card">
         <div class="card-header" style="margin-bottom: 10px;">
           <h3 class="card-title"><span id="todayCardHeading">Dagens turer</span> · <span id="todayDateLabel" style="color:var(--text);"></span></h3>
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span id="todayProgressPill" style="font-size:12px; font-weight:700; color:var(--text-muted);">0/4 logget</span>
+            <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="openHolidayModal()">Ferier</button>
             <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="shareWeeklySummary()">Del uka</button>
           </div>
         </div>
@@ -1387,6 +1405,10 @@
     <section id="tab-logg" class="tab-panel">
       <div class="log-top-grid">
         <div class="card">
+          <div class="card-header" style="margin-bottom: 10px;">
+            <h3 class="card-title">Skolekalender</h3>
+            <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="openHolidayModal()">Ferier</button>
+          </div>
           <div class="cal-header">
             <button type="button" class="btn-secondary" style="padding:5px 11px;" onclick="shiftCalendarMonth(-1)">&lsaquo;</button>
             <div class="cal-month-title" id="calMonthTitle">Desember 2026</div>
@@ -1759,6 +1781,44 @@
     </div>
   </div>
 
+  <!-- FERIER & FRIDAGER MODAL -->
+  <div id="holidayModal" class="modal-backdrop sheet-mobile" onclick="if(event.target === this) closeHolidayModal()">
+    <div class="modal-card">
+      <div class="sheet-handle"></div>
+      <div class="modal-top">
+        <div>
+          <h2 style="font-size: 20px; font-weight: 800;">Ferier &amp; fridager</h2>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Fjernes fra kalenderen, bryter ikke rekker og pauser telefonvarsler.</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeHolidayModal()">&times;</button>
+      </div>
+      <form id="holidayForm" onsubmit="addHoliday(event)" style="margin-bottom: 16px;">
+        <div class="sheet-form-grid">
+          <div class="full">
+            <label class="field-lbl" for="hName">Navn på ferie eller fridag</label>
+            <input type="text" id="hName" placeholder="F.eks. Planleggingsdag, Vinterferie..." />
+          </div>
+          <div>
+            <label class="field-lbl" for="hStart">Fra dato</label>
+            <input type="date" id="hStart" required oninput="syncHolidayEndDate()" onchange="syncHolidayEndDate()" />
+          </div>
+          <div>
+            <label class="field-lbl" for="hEnd">Til dato (valgfritt)</label>
+            <input type="date" id="hEnd" />
+          </div>
+          <div class="full" style="margin-top: 2px;">
+            <button type="submit" class="btn-primary" id="saveHolidayBtn">Legg til ferie</button>
+          </div>
+        </div>
+      </form>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom: 8px;">
+        <div class="modal-section-title" style="margin:0;">Registrerte ferier (<span id="holidayCount">0</span>)</div>
+        <button type="button" class="btn-secondary" style="padding:4px 9px; font-size:11.5px;" onclick="resetDefaultHolidays()">Standardferier</button>
+      </div>
+      <div id="holidayList" class="holiday-list"></div>
+    </div>
+  </div>
+
   <!-- KLIKKBART SJÅFØRKORT (BOTTOM SHEET PÅ MOBIL) -->
   <div id="driverModal" class="modal-backdrop sheet-mobile" onclick="if(event.target === this) closeDriverModal()">
     <div class="modal-card">
@@ -1858,6 +1918,15 @@
       "Linda": "Aktiv", "Elin": "Aktiv", "Geir Olaf": "Aktiv", "Margit": "Aktiv",
       "Andreas S": "Aktiv", "Olav": "Aktiv", "Omar": "Aktiv"
     };
+
+    const DEFAULT_HOLIDAYS = [
+      { id: "def_host",  name: "Høstferie",            start: "2026-10-05", end: "2026-10-09" },
+      { id: "def_jul",   name: "Juleferie",            start: "2026-12-21", end: "2027-01-03" },
+      { id: "def_vint",  name: "Vinterferie",          start: "2027-02-22", end: "2027-02-26" },
+      { id: "def_paske", name: "Påskeferie",           start: "2027-03-22", end: "2027-03-29" },
+      { id: "def_krh",   name: "Kristi himmelfart",    start: "2027-05-06", end: "2027-05-07" },
+      { id: "def_17mai", name: "17. mai / 2. pinsedag", start: "2027-05-17", end: "2027-05-17" }
+    ];
 
     const KNOWN_CARS = [
       { plate: "TE 45",   taxinr: "EN 32016", brand: "Tesla" },
@@ -2078,15 +2147,84 @@
     }
 
     // --- STATE & FIREBASE ---
+    function toLocalIsoSimple(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function rebuildNotificationFlags(st) {
+      if (!st || typeof st !== "object") return;
+      const skip = {};
+      const markAllSlots = (iso) => {
+        skip[`${iso}_CasperVik_Til`] = true;
+        skip[`${iso}_CasperVik_Hjem`] = true;
+        skip[`${iso}_Frida_Til`] = true;
+        skip[`${iso}_Frida_Hjem`] = true;
+      };
+
+      const holidays = Array.isArray(st.holidays) ? st.holidays : DEFAULT_HOLIDAYS;
+      const isHol = (iso) => holidays.some(h => h && h.start && iso >= h.start && iso <= (h.end || h.start));
+
+      // 1. All weekends & holidays in the 2026-2027 school year
+      const cur = new Date(2026, 7, 1, 12, 0, 0);
+      const end = new Date(2027, 6, 31, 12, 0, 0);
+      while (cur <= end) {
+        const iso = toLocalIsoSimple(cur);
+        const dow = cur.getDay();
+        if (dow === 0 || dow === 6 || isHol(iso)) {
+          markAllSlots(iso);
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      // 2. Any custom holidays outside 2026-08-01..2027-07-31
+      holidays.forEach(h => {
+        if (!h || !h.start) return;
+        const hEnd = h.end || h.start;
+        if (hEnd < h.start) return;
+        const d = new Date(h.start + "T12:00:00");
+        const dEnd = new Date(hEnd + "T12:00:00");
+        let guard = 0;
+        while (!isNaN(d.getTime()) && !isNaN(dEnd.getTime()) && d <= dEnd && guard < 120) {
+          markAllSlots(toLocalIsoSimple(d));
+          d.setDate(d.getDate() + 1);
+          guard++;
+        }
+      });
+
+      // 3. All logged rides (including sharedRide for the other passenger)
+      if (Array.isArray(st.rides)) {
+        st.rides.forEach(r => {
+          if (!r || !r.date || !r.passenger || !r.direction) return;
+          const dirKey = r.direction === "Til skolen" ? "Til" : "Hjem";
+          skip[`${r.date}_${r.passenger}_${dirKey}`] = true;
+          if (r.sharedRide) {
+            const other = r.passenger === "CasperVik" ? "Frida" : "CasperVik";
+            skip[`${r.date}_${other}_${dirKey}`] = true;
+          }
+        });
+      }
+
+      st.skipNotify = skip;
+    }
+
     function getDefaultState() {
       const c = new Array(25).fill(false); c[12] = true;
       const f = new Array(25).fill(false); f[12] = true;
-      return {
+      const st = {
         rides: JSON.parse(JSON.stringify(INITIAL_RIDES)),
         statuses: JSON.parse(JSON.stringify(DEFAULT_STATUSES)),
         bingo: { boards: JSON.parse(JSON.stringify(DEFAULT_BOARDS)), checked: { "CasperVik": c, "Frida": f } },
-        tips: [], tipHistory: [], secretTips: false, bingoLog: [], driverNotes: {}, movies: JSON.parse(JSON.stringify(INITIAL_MOVIES)), updatedAt: Date.now()
+        tips: [], tipHistory: [], secretTips: false, bingoLog: [], driverNotes: {},
+        movies: JSON.parse(JSON.stringify(INITIAL_MOVIES)),
+        holidays: JSON.parse(JSON.stringify(DEFAULT_HOLIDAYS)),
+        skipNotify: {},
+        updatedAt: Date.now()
       };
+      rebuildNotificationFlags(st);
+      return st;
     }
 
     function cleanDriverName(name) {
@@ -2167,7 +2305,24 @@
         }
         if (m.status !== "watchlist" && m.status !== "seen") m.status = "seen";
       });
+      if (!Array.isArray(st.holidays)) {
+        st.holidays = JSON.parse(JSON.stringify(DEFAULT_HOLIDAYS));
+      } else {
+        st.holidays = st.holidays
+          .filter(h => h && typeof h.start === "string" && /^\d{4}-\d{2}-\d{2}$/.test(h.start))
+          .map((h, i) => {
+            const end = (typeof h.end === "string" && /^\d{4}-\d{2}-\d{2}$/.test(h.end) && h.end >= h.start) ? h.end : h.start;
+            return {
+              id: h.id || ("h_" + i + "_" + h.start),
+              name: (h.name || "Ferie / fri").trim(),
+              start: h.start,
+              end
+            };
+          })
+          .sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
+      }
       migrateOlavName(st);
+      rebuildNotificationFlags(st);
       return st;
     }
 
@@ -2201,9 +2356,10 @@
         const remote = await res.json();
         if (remote && remote.rides && remote.bingo) {
           const remoteHadOlav2 = JSON.stringify(remote).toLowerCase().includes('"olav 2"');
-          if ((remote.updatedAt && remote.updatedAt !== appState.updatedAt) || remoteHadOlav2) {
+          const remoteNeedsSyncFields = !Array.isArray(remote.holidays) || !remote.skipNotify || typeof remote.skipNotify !== "object";
+          if ((remote.updatedAt && remote.updatedAt !== appState.updatedAt) || remoteHadOlav2 || remoteNeedsSyncFields) {
             appState = normalizeState(remote);
-            if (remoteHadOlav2 && currentUser) {
+            if ((remoteHadOlav2 || remoteNeedsSyncFields) && currentUser) {
               appState.updatedAt = Date.now();
               localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
               renderAll();
@@ -2255,6 +2411,7 @@
     });
 
     function saveState() {
+      rebuildNotificationFlags(appState);
       appState.updatedAt = Date.now();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       renderAll();
@@ -2457,18 +2614,134 @@
       showToast("Sikkerhetskopi lastet ned.");
     }
 
-    // --- COUNTDOWN + DAYS SINCE OCT 18 2026 ---
+    // --- FERIER, FRIDAGER & SKOLEDAGER ---
+    function getHolidayForIso(iso) {
+      if (!iso) return null;
+      const list = Array.isArray(appState.holidays) ? appState.holidays : DEFAULT_HOLIDAYS;
+      return list.find(h => h && h.start && iso >= h.start && iso <= (h.end || h.start)) || null;
+    }
+
+    function isSchoolHolidayIso(iso) {
+      return Boolean(getHolidayForIso(iso));
+    }
+
+    function isNonSchoolDayIso(iso) {
+      if (!iso) return true;
+      const d = new Date(iso + "T12:00:00");
+      if (isNaN(d.getTime())) return true;
+      const dow = d.getDay();
+      if (dow === 0 || dow === 6) return true;
+      return isSchoolHolidayIso(iso);
+    }
+
     function isNorwegianHolidayOrBreak(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      const iso = `${y}-${m}-${d}`;
-      if (iso >= "2026-10-05" && iso <= "2026-10-09") return true;
-      if (iso >= "2026-12-21" && iso <= "2027-01-03") return true;
-      if (iso >= "2027-02-22" && iso <= "2027-02-26") return true;
-      if (iso >= "2027-03-22" && iso <= "2027-03-29") return true;
-      if (["2027-05-06", "2027-05-07", "2027-05-17"].includes(iso)) return true;
-      return false;
+      return isSchoolHolidayIso(toLocalIsoSimple(dateObj));
+    }
+
+    function openHolidayModal() {
+      const startEl = document.getElementById("hStart");
+      const endEl = document.getElementById("hEnd");
+      const nameEl = document.getElementById("hName");
+      if (startEl) startEl.value = toLocalIso(new Date());
+      if (endEl) endEl.value = "";
+      if (nameEl) nameEl.value = "";
+      renderHolidayList();
+      document.getElementById("holidayModal").classList.add("open");
+    }
+
+    function closeHolidayModal() {
+      document.getElementById("holidayModal").classList.remove("open");
+    }
+
+    function syncHolidayEndDate() {
+      const s = document.getElementById("hStart").value;
+      const eEl = document.getElementById("hEnd");
+      if (eEl && s && eEl.value && eEl.value < s) {
+        eEl.value = s;
+      }
+      if (eEl && s) eEl.min = s;
+    }
+
+    function addHoliday(e) {
+      e.preventDefault();
+      const start = document.getElementById("hStart").value;
+      const rawEnd = document.getElementById("hEnd").value;
+      const end = (rawEnd && rawEnd >= start) ? rawEnd : start;
+      const name = document.getElementById("hName").value.trim() || "Ferie / fri";
+      if (!start) return;
+      if (!Array.isArray(appState.holidays)) appState.holidays = [];
+      appState.holidays.push({ id: "h_" + Date.now(), name, start, end });
+      appState.holidays.sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
+      if (selectedCalDate && isSchoolHolidayIso(selectedCalDate)) selectedCalDate = null;
+      document.getElementById("hName").value = "";
+      document.getElementById("hEnd").value = "";
+      triggerHaptic("success");
+      saveState();
+      renderHolidayList();
+      showToast(`La til «${name}» i feriekalenderen`);
+    }
+
+    function deleteHoliday(id) {
+      if (!Array.isArray(appState.holidays)) return;
+      const idx = appState.holidays.findIndex(h => h.id === id);
+      if (idx === -1) return;
+      const deleted = JSON.parse(JSON.stringify(appState.holidays[idx]));
+      appState.holidays.splice(idx, 1);
+      saveState();
+      renderHolidayList();
+      showToast(`Fjernet «${deleted.name}»`, () => {
+        appState.holidays.push(deleted);
+        appState.holidays.sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
+        saveState();
+        renderHolidayList();
+        showToast("Ferien ble gjenopprettet.");
+      });
+    }
+
+    function resetDefaultHolidays() {
+      if (!Array.isArray(appState.holidays)) appState.holidays = [];
+      let added = 0;
+      DEFAULT_HOLIDAYS.forEach(def => {
+        const exists = appState.holidays.some(h => h.start === def.start && h.end === def.end);
+        if (!exists) {
+          appState.holidays.push(JSON.parse(JSON.stringify(def)));
+          added++;
+        }
+      });
+      if (!added) {
+        showToast("Alle standardferier ligger allerede inne.");
+        return;
+      }
+      appState.holidays.sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
+      saveState();
+      renderHolidayList();
+      showToast(`La tilbake ${added} standardferie${added === 1 ? '' : 'r'}.`);
+    }
+
+    function renderHolidayList() {
+      const el = document.getElementById("holidayList");
+      const cntEl = document.getElementById("holidayCount");
+      if (!el) return;
+      const list = Array.isArray(appState.holidays) ? [...appState.holidays].sort((a, b) => a.start.localeCompare(b.start)) : [];
+      if (cntEl) cntEl.textContent = list.length;
+      if (!list.length) {
+        el.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">Ingen ferier registrert.</p>`;
+        return;
+      }
+      el.innerHTML = list.map(h => {
+        const dateTxt = h.end && h.end !== h.start
+          ? `${formatDateNO(h.start)} – ${formatDateNO(h.end)}`
+          : `${formatDateNO(h.start)} (${getDayFromDate(h.start)})`;
+        return `
+          <div class="holiday-item">
+            <div class="holiday-item-info">
+              <span class="holiday-item-name">${escapeHtml(h.name || "Ferie / fri")}</span>
+              <span class="holiday-item-dates">${dateTxt}</span>
+            </div>
+            <button type="button" class="btn-danger" onclick="deleteHoliday('${escapeHtml(h.id)}')">Slett</button>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderCountdown() {
@@ -2517,15 +2790,16 @@
     // --- PREDICTIONS ---
     function setDefaultForecastDay() {
       const now = new Date();
-      const dow = now.getDay();
-      const hr = now.getHours();
-      const sameDay = { 1: "Mandag", 2: "Tirsdag", 3: "Onsdag", 4: "Torsdag", 5: "Fredag" };
-      const nextDay = { 1: "Tirsdag", 2: "Onsdag", 3: "Torsdag", 4: "Fredag", 5: "Mandag" };
-      let target = "Mandag";
-      if (dow >= 1 && dow <= 5) {
-        target = hr < 15 ? sameDay[dow] : nextDay[dow];
+      const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      if (now.getHours() >= 15) cursor.setDate(cursor.getDate() + 1);
+      let guard = 0;
+      while (isNonSchoolDayIso(toLocalIsoSimple(cursor)) && guard < 60) {
+        cursor.setDate(cursor.getDate() + 1);
+        guard++;
       }
-      document.getElementById("forecastDaySelect").value = target;
+      const dayName = getDayFromDate(toLocalIsoSimple(cursor));
+      const valid = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag"];
+      document.getElementById("forecastDaySelect").value = valid.includes(dayName) ? dayName : "Mandag";
     }
 
     function computeTop3Drivers(passenger, direction, targetDay, ridesSource, statusesSource) {
@@ -2626,6 +2900,11 @@
       let diff = (targetDow - base.getDay() + 7) % 7;
       if (diff === 0 && now.getHours() >= 15) diff = 7;
       base.setDate(base.getDate() + diff);
+      let guard = 0;
+      while (isSchoolHolidayIso(toLocalIso(base)) && guard < 10) {
+        base.setDate(base.getDate() + 7);
+        guard++;
+      }
       return toLocalIso(base);
     }
 
@@ -2772,6 +3051,10 @@
       const dow = dObj.getDay();
       if (dow === 0 || dow === 6) {
         return { locked: true, btnText: "Helg (ingen taxi)", reason: "Det går ikke skoletaxi i helgene." };
+      }
+      const hol = getHolidayForIso(date);
+      if (hol) {
+        return { locked: true, btnText: "Ferie / fri (ingen taxi)", reason: `Det går ikke skoletaxi på ${hol.name || "ferie- og fridager"}.` };
       }
       const directRide = appState.rides.find(r => r.date === date && r.passenger === passenger && r.direction === direction);
       if (directRide) {
@@ -3189,9 +3472,12 @@
 
     function getActiveSchoolDateIso() {
       const d = new Date();
-      const dow = d.getDay();
-      if (dow === 6) d.setDate(d.getDate() - 1); // Lørdag -> Fredag
-      else if (dow === 0) d.setDate(d.getDate() - 2); // Søndag -> Fredag
+      d.setHours(12, 0, 0, 0);
+      let guard = 0;
+      while (isNonSchoolDayIso(toLocalIso(d)) && guard < 60) {
+        d.setDate(d.getDate() - 1);
+        guard++;
+      }
       return toLocalIso(d);
     }
 
@@ -3241,12 +3527,12 @@
     }
 
     function renderTodayCheck() {
-      const nowDow = new Date().getDay();
-      const isWeekend = nowDow === 0 || nowDow === 6;
+      const todayIsoNow = toLocalIso(new Date());
+      const isNonSchoolToday = isNonSchoolDayIso(todayIsoNow);
       const targetIso = getActiveSchoolDateIso();
       const dayName = getDayFromDate(targetIso);
       const head = document.getElementById("todayCardHeading");
-      if (head) head.textContent = isWeekend ? "Siste skoledag" : "Dagens turer";
+      if (head) head.textContent = isNonSchoolToday ? "Siste skoledag" : "Dagens turer";
       const lbl = document.getElementById("todayDateLabel");
       if (lbl) lbl.textContent = `${dayName} ${formatDateNO(targetIso)}`;
 
@@ -3309,7 +3595,7 @@
         const streakTxt = st.current === 0
           ? "Ingen aktiv 4/4-streak"
           : `${st.current} ${st.current === 1 ? 'skoledag' : 'skoledager'} på rad med 4/4`;
-        const pendingHint = (!st.todayDone && st.current > 0 && !isWeekend) ? " (logg dagens for å øke!)" : "";
+        const pendingHint = (!st.todayDone && st.current > 0 && !isNonSchoolToday) ? " (logg dagens for å øke!)" : "";
         streakBar.innerHTML = `
           <span class="today-streak-main ${isHot ? 'hot' : ''}">${streakTxt}<span style="font-weight:600; color:var(--text-muted); font-size:11.5px;">${pendingHint}</span></span>
           <span class="today-streak-meta">Rekord: ${st.best} d · Totalt ${st.totalDays} d med 4/4</span>
@@ -3365,13 +3651,12 @@
 
       const activeIdx = schoolDays.lastIndexOf(activeIso);
       const todayIso = toLocalIso(new Date());
-      const nowDow = new Date().getDay();
-      const isWeekdayToday = nowDow >= 1 && nowDow <= 5;
+      const isSchoolDayToday = !isNonSchoolDayIso(todayIso);
       const todayDone = doneSet.has(activeIso);
 
       let current = 0;
       if (activeIdx !== -1) {
-        let startCheckIdx = todayDone ? activeIdx : ((isWeekdayToday && activeIso === todayIso) ? activeIdx - 1 : -1);
+        let startCheckIdx = todayDone ? activeIdx : ((isSchoolDayToday && activeIso === todayIso) ? activeIdx - 1 : -1);
         for (let i = startCheckIdx; i >= 0; i--) {
           if (doneSet.has(schoolDays[i])) current++;
           else break;
@@ -3663,21 +3948,22 @@
 
     function getDefaultTipSlot() {
       const now = new Date();
-      const dow = now.getDay();
-      const hr = now.getHours();
+      const todayIso = toLocalIso(now);
       const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
       let dir = getDefaultDirectionByTime();
-      if (dow === 6) {
-        target.setDate(target.getDate() + 2);
-        dir = "Til skolen";
-      } else if (dow === 0) {
+      if (now.getHours() >= 15) {
         target.setDate(target.getDate() + 1);
         dir = "Til skolen";
-      } else if (hr >= 15) {
-        target.setDate(target.getDate() + (dow === 5 ? 3 : 1));
-        dir = "Til skolen";
       }
-      return { date: toLocalIso(target), direction: dir };
+      let guard = 0;
+      while (isNonSchoolDayIso(toLocalIso(target)) && guard < 60) {
+        target.setDate(target.getDate() + 1);
+        dir = "Til skolen";
+        guard++;
+      }
+      const targetIso = toLocalIso(target);
+      if (targetIso !== todayIso) dir = "Til skolen";
+      return { date: targetIso, direction: dir };
     }
 
     function setDefaultFormDate() {
@@ -4221,38 +4507,55 @@
         return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
       }
 
-      // Build weekday rows (Mon-Fri) with ISO week number in column 1
-      let cells = [];
-      let started = false;
+      // Build weekday rows (Mon-Fri) grouped by ISO week, omitting school holidays like weekends
+      const weekRows = [];
+      let currentWeek = null;
       for (let d = 1; d <= lastDay.getDate(); d++) {
         const dt = new Date(calYear, calMonth, d, 12, 0, 0);
         const dow = dt.getDay();
         if (dow === 0 || dow === 6) continue;
-        if (!started) {
-          cells.push(`<div class="cal-week-num">${getISOWeekNumber(dt)}</div>`);
-          for (let pad = 1; pad < dow; pad++) cells.push(`<div class="cal-cell empty"></div>`);
-          started = true;
-        } else if (dow === 1) {
-          cells.push(`<div class="cal-week-num">${getISOWeekNumber(dt)}</div>`);
+        const wkNum = getISOWeekNumber(dt);
+        if (!currentWeek || currentWeek.wkNum !== wkNum || dow === 1) {
+          currentWeek = { wkNum, slots: [null, null, null, null, null] };
+          weekRows.push(currentWeek);
         }
         const iso = toLocalIso(dt);
-        const dayRides = appState.rides.filter(r => r.date === iso).sort((a, b) => getRideSlotOrder(a) - getRideSlotOrder(b));
-        const dotClasses = [];
-        dayRides.forEach(r => {
-          dotClasses.push(r.passenger === 'CasperVik' ? 'casper' : 'frida');
-          if (r.sharedRide) dotClasses.push(r.passenger === 'CasperVik' ? 'frida' : 'casper');
-        });
-        const dots = dotClasses.slice(0, 4).map(cls => `<span class="cal-dot ${cls}"></span>`).join("");
-        const isToday = iso === todayIso ? "today" : "";
-        const isSel = iso === selectedCalDate ? "selected" : "";
-        cells.push(`
-          <button type="button" class="cal-cell ${isToday} ${isSel}" onclick="selectCalDate('${iso}')">
-            <span class="cal-day-num">${d}</span>
-            <div class="cal-dots">${dots}</div>
-          </button>
-        `);
+        if (!isSchoolHolidayIso(iso)) {
+          currentWeek.slots[dow - 1] = { d, iso };
+        }
       }
-      grid.innerHTML = cells.join("");
+
+      const cells = [];
+      weekRows.forEach(row => {
+        if (!row.slots.some(Boolean)) return; // Skip full holiday weeks completely
+        cells.push(`<div class="cal-week-num">${row.wkNum}</div>`);
+        row.slots.forEach(slot => {
+          if (!slot) {
+            cells.push(`<div class="cal-cell empty"></div>`);
+            return;
+          }
+          const { d, iso } = slot;
+          const dayRides = appState.rides.filter(r => r.date === iso).sort((a, b) => getRideSlotOrder(a) - getRideSlotOrder(b));
+          const dotClasses = [];
+          dayRides.forEach(r => {
+            dotClasses.push(r.passenger === 'CasperVik' ? 'casper' : 'frida');
+            if (r.sharedRide) dotClasses.push(r.passenger === 'CasperVik' ? 'frida' : 'casper');
+          });
+          const dots = dotClasses.slice(0, 4).map(cls => `<span class="cal-dot ${cls}"></span>`).join("");
+          const isToday = iso === todayIso ? "today" : "";
+          const isSel = iso === selectedCalDate ? "selected" : "";
+          cells.push(`
+            <button type="button" class="cal-cell ${isToday} ${isSel}" onclick="selectCalDate('${iso}')">
+              <span class="cal-day-num">${d}</span>
+              <div class="cal-dots">${dots}</div>
+            </button>
+          `);
+        });
+      });
+
+      grid.innerHTML = cells.length
+        ? cells.join("")
+        : `<div class="cal-empty-msg">Ingen skoledager denne måneden.</div>`;
 
       renderCalDetailPanel();
     }
@@ -4813,7 +5116,7 @@
     });
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") { closeDriverModal(); closeCelebration(); closeLoginModal(); closeRideSheet(); closeTipHistoryModal(); closeWrapped(); closeMovieSheet(); }
+      if (e.key === "Escape") { closeDriverModal(); closeCelebration(); closeLoginModal(); closeRideSheet(); closeTipHistoryModal(); closeWrapped(); closeMovieSheet(); closeHolidayModal(); }
       if (document.getElementById("wrappedOverlay")?.classList.contains("open")) {
         if (e.key === "ArrowRight") stepWrapped(1);
         else if (e.key === "ArrowLeft") stepWrapped(-1);
